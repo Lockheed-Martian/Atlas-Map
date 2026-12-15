@@ -2,7 +2,7 @@
 
 ## Where Atlas comes from
 
-Atlas Map is a modified version of [Vela Maps](https://github.com/PimpinPumpkin/Vela), by PimpinPumpkin and the Vela contributors. The [application base](https://github.com/PimpinPumpkin/Vela/tree/003af1046718c2df3df5a7e9ed2b0a998522e850) and the [core module](https://github.com/PimpinPumpkin/Vela/tree/db633eebe9b39b9879585ac693e47ab2f16f1924/core) come from different Vela revisions. Atlas 0.5.1 keeps Vela’s core source and build file at the latter revision.
+Atlas Map is a modified version of [Vela Maps](https://github.com/PimpinPumpkin/Vela), by PimpinPumpkin and the Vela contributors. The [application base](https://github.com/PimpinPumpkin/Vela/tree/003af1046718c2df3df5a7e9ed2b0a998522e850) and the [core module](https://github.com/PimpinPumpkin/Vela/tree/db633eebe9b39b9879585ac693e47ab2f16f1924/core) come from different Vela revisions. Atlas 0.5.2 keeps Vela’s core source and build file at the latter revision.
 
 Changes dated December 14, 2026 include the Atlas name, application ID, launcher artwork, typography, map controls, search and place cards, Street View layout and support for wide screens. See the [GPLv3 license](../LICENSE).
 

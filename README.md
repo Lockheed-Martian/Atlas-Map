@@ -6,7 +6,7 @@
 
 Atlas Map is an **Apple Maps alternative for Android**. It’s a fork of [Vela Maps](https://github.com/PimpinPumpkin/Vela) with a new interface inspired by Apple Maps. Vela handles search, routing and turn-by-turn guidance. The search field and place details sit in a card you can reach with your thumb. Unfold your phone and the card moves to the left, leaving the rest of the screen for the map.
 
-**[Download Atlas-Map-0.5.1.apk](https://github.com/Lockheed-Martian/Atlas-Map/releases/download/v0.5.1/Atlas-Map-0.5.1.apk)** · [Release notes](https://github.com/Lockheed-Martian/Atlas-Map/releases/tag/v0.5.1) · [Build from source](docs/BUILDING.md)
+**[Download Atlas-Map-0.5.2.apk](https://github.com/Lockheed-Martian/Atlas-Map/releases/download/v0.5.2/Atlas-Map-0.5.2.apk)** · [Release notes](https://github.com/Lockheed-Martian/Atlas-Map/releases/tag/v0.5.2) · [Build from source](docs/BUILDING.md)
 
 <p align="center">
   <img src="docs/screenshots/phone-place.png" width="35%" alt="Ferry Building place card with directions, Go, 360° and opening hours">
@@ -18,7 +18,7 @@ Atlas Map is an **Apple Maps alternative for Android**. It’s a fork of [Vela M
 
 Tap **Search Maps** to type an address, or pull up the card to browse nearby cafés, restaurants and gas stations. Tap a place to see its details. **Directions** lets you compare routes. **Go** starts guidance.
 
-If you’re trying to find the right entrance, tap **360°** where imagery is available. You can look around in Google Street View and still see which way you’re facing on the map below. Tap the compass to face north again.
+If you’re trying to find the right entrance, tap **360°** where imagery is available. You can look around in Google Street View and still see which way you’re facing on the map below. Tap the compass to return the map to north up.
 
 Drag the card down to see more of the map. If you use larger text, it makes room for extra rows of buttons.
 
@@ -46,7 +46,7 @@ Online searches and directions can send your query, map area or trip endpoints t
 
 [Report a problem](https://github.com/Lockheed-Martian/Atlas-Map/issues/new/choose) with your Android version, device model and the steps that led to it. For layout issues, mention your text size and which screen you used. Please hide home addresses and other personal details in screenshots.
 
-[Contributing](CONTRIBUTING.md) · [Changes in 0.5.1](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Changes in 0.5.2](CHANGELOG.md)
 
 ## Credits and license
 

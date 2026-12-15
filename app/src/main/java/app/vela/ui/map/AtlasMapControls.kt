@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.vela.R
@@ -92,7 +93,8 @@ internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapVie
             }
         }
         val heading = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")[(bearing / 45f).roundToInt().mod(8)]
-        ControlCapsule {
+        // The scroll viewport ends flush with the compass and would cut off a drop shadow.
+        ControlCapsule(elevation = 0.dp) {
             RailButton(stringResource(R.string.atlas_reset_compass), { controller.onResetCompass?.invoke() },
                 Modifier.semantics { stateDescription = heading }) {
                 val ticks = MaterialTheme.colorScheme.onSurface.copy(alpha = .68f)
@@ -132,8 +134,12 @@ internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapVie
 }
 
 @Composable
-private fun ControlCapsule(horizontal: Boolean = false, content: @Composable () -> Unit) {
-    Box(Modifier.shadow(3.dp, CircleShape)) {
+private fun ControlCapsule(
+    horizontal: Boolean = false,
+    elevation: Dp = 3.dp,
+    content: @Composable () -> Unit,
+) {
+    Box(Modifier.shadow(elevation, CircleShape, clip = true)) {
         AtlasGlass(Modifier.matchParentSize(), shape = CircleShape) {}
         if (horizontal) Row { content() } else Column { content() }
     }
