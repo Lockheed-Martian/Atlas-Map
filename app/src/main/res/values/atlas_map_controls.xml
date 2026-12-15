@@ -1,0 +1,6 @@
+<resources>
+    <string name="atlas_reset_compass">Reset map to north</string>
+    <string name="atlas_tilt">View in 3D</string>
+    <string name="atlas_flat">View in 2D</string>
+    <string name="atlas_submit_search">Search places</string>
+</resources>

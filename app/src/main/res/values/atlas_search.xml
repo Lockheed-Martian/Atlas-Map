@@ -1,0 +1,7 @@
+<resources>
+    <string name="atlas_expand_menu">Expand map menu</string>
+    <string name="atlas_collapse_menu">Collapse map menu</string>
+    <string name="atlas_library">Library</string>
+    <string name="atlas_find_nearby">Find Nearby</string>
+    <string name="atlas_suggestions">Suggestions</string>
+</resources>

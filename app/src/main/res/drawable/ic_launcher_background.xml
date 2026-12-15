@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Full-bleed map. The launcher supplies the exterior mask. -->
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="36" android:startY="12" android:endX="63" android:endY="94"
+                android:startColor="#F9F6EF" android:endColor="#DDDADE" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0H54L48,38L0,57Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="28" android:startY="16" android:endX="43" android:endY="47"
+                android:startColor="#A9EF71" android:endColor="#48CA68" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M108,17L67,36L90,108H108Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="67" android:startY="33" android:endX="97" android:endY="84"
+                android:startColor="#83E6FE" android:endColor="#3EB8FF" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,72L63,47M38,108L24,52M0,91L74,62M81,108L58,37"
+        android:strokeColor="#F7FFFFFF" android:strokeWidth="3.8" />
+    <path android:pathData="M68,31L94,108" android:strokeColor="#FFFFFFFF" android:strokeWidth="4.7" />
+    <!-- A rising cross street, beneath the northbound route. -->
+    <path android:pathData="M-4,63L112,14" android:strokeColor="#2006407C" android:strokeWidth="15" />
+    <path android:pathData="M-4,62L112,13" android:strokeColor="#FFFFFF" android:strokeWidth="14.5" />
+    <path android:pathData="M-4,62L112,13" android:strokeWidth="8.2">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:startX="18" android:startY="54" android:endX="85" android:endY="26"
+                android:startColor="#FFAC17" android:endColor="#FFDA3B" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M54,-4V112" android:strokeColor="#1300275E" android:strokeWidth="17" />
+    <path android:pathData="M54,-4V112" android:strokeColor="#FFFFFF" android:strokeWidth="15" />
+    <path android:pathData="M54,-4V60" android:strokeWidth="8">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:startX="54" android:startY="15" android:endX="54" android:endY="54"
+                android:startColor="#55BCFF" android:endColor="#0068ED" />
+        </aapt:attr>
+    </path>
+</vector>

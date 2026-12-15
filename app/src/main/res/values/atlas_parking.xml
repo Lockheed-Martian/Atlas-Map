@@ -1,0 +1,6 @@
+<resources>
+    <string name="atlas_library_parking_action">Parking in Library</string>
+    <string name="atlas_library_parking_hint">Show Save parking spot in the map menu. A saved car stays in Library until you clear it.</string>
+    <string name="atlas_library_parking_empty">No saved parking spots. Pull up the map menu and choose Save parking spot in Library.</string>
+    <string name="atlas_map_button_shape_hint">Choose the shape of map controls that use your preferred button style.</string>
+</resources>

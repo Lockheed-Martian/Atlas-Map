@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Lift the position marker separately from the cartography during launcher motion. -->
+    <path android:pathData="M31,37H77V83H31Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="60" android:gradientRadius="22.5">
+                <item android:offset="0.70" android:color="#67043988" />
+                <item android:offset="1" android:color="#00043988" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,39a19,19 0,1 0,0 38a19,19 0,1 0,0 -38Z" />
+    <path android:pathData="M54,41.5a16.5,16.5 0,1 0,0 33a16.5,16.5 0,1 0,0 -33Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="50" android:startY="42" android:endX="55" android:endY="74">
+                <item android:offset="0" android:color="#42BBFF" />
+                <item android:offset="0.56" android:color="#0576FF" />
+                <item android:offset="1" android:color="#0051EB" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#5FFFFFFF" android:strokeWidth=".7" android:fillColor="#00000000"
+        android:pathData="M54,41.9a16.1,16.1 0,1 0,0 32.2a16.1,16.1 0,1 0,0 -32.2Z" />
+    <path android:fillColor="#26002280" android:pathData="M53,48Q54,45.9 55,48L64,67.4Q64.6,69.4 62.7,68.4L54,64L45.3,68.4Q43.4,69.4 44,67.4Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M53,46.9Q54,44.8 55,46.9L64,66.3Q64.6,68.3 62.7,67.3L54,62.9L45.3,67.3Q43.4,68.3 44,66.3Z" />
+</vector>
