@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a change to Atlas Map
+about: Suggest a change to Orestro Maps
 title: ''
 ---
 

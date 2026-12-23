@@ -1,4 +1,4 @@
-# Atlas Map tuning reference
+# Orestro Maps tuning reference
 
 This table comes from [Vela v0.5.3476](https://github.com/PimpinPumpkin/Vela/blob/v0.5.3476/SPEC.md). The core tests compare it with the tuning defaults in the source.
 

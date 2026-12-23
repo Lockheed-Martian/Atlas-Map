@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Describe a problem with Atlas Map
+about: Describe a problem with Orestro Maps
 title: ''
 ---
 
@@ -14,7 +14,7 @@ Use a public landmark if the issue depends on a particular location.
 
 ## Device and app
 
-- Atlas Map version
+- Orestro Maps version
 - Android version and device model
 - Phone, tablet or foldable screen
 - Text size and light or dark mode, if the problem affects the layout

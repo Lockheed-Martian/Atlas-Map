@@ -6,7 +6,7 @@
     <string name="settings_follow_system">Seguir el sistema</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
-    <string name="settings_appearance_hint">Solo se aplica a Atlas Map.</string>
+    <string name="settings_appearance_hint">Solo se aplica a Orestro Maps.</string>
     <string name="settings_dynamic_color">Colores Material You</string>
     <string name="settings_dynamic_color_hint">Tiñe botones y acentos según tu fondo de pantalla. El mapa se mantiene neutro.</string>
     <string name="settings_map_style">Estilo del mapa</string>
@@ -57,13 +57,13 @@
     <string name="settings_transit_layer">Resaltar líneas de transporte</string>
     <string name="settings_transit_layer_hint">Dibuja las líneas de tren y metro en el mapa, cada una con su propio color cuando los datos abiertos de transporte lo indican.</string>
     <string name="settings_bike_share_layer">Estaciones de bici pública</string>
-    <string name="settings_bike_share_layer_hint">Muestra las estaciones de bici pública con sus bicis libres a partir del zoom de calle, con datos del servicio abierto Transitous. Toca una para ver sus anclajes libres. Las cifras se actualizan cada minuto mientras Vela está abierta.</string>
+    <string name="settings_bike_share_layer_hint">Muestra las estaciones de bici pública con sus bicis libres a partir del zoom de calle, con datos del servicio abierto Transitous. Toca una para ver sus anclajes libres. Las cifras se actualizan cada minuto mientras Orestro Maps está abierta.</string>
     <string name="settings_read_all_reviews">Botón «Leer todas las reseñas»</string>
-    <string name="settings_read_all_reviews_hint">Añade un botón que abre la página completa de reseñas de Google dentro de la app, con todas las reseñas. Desactivado = solo la lista propia de Atlas Map.</string>
+    <string name="settings_read_all_reviews_hint">Añade un botón que abre la página completa de reseñas de Google dentro de la app, con todas las reseñas. Desactivado = solo la lista propia de Orestro Maps.</string>
     <string name="settings_buildings_3d">Edificios en 3D</string>
     <string name="settings_buildings_3d_hint">Edificios en relieve al acercar con el mapa inclinado. Desactivarlo puede suavizar el desplazamiento en móviles antiguos.</string>
     <string name="settings_show_reviews">Mostrar reseñas</string>
-    <string name="settings_show_reviews_hint">Desactivado = las páginas de sitios no muestran reseñas y Atlas Map nunca las descarga.</string>
+    <string name="settings_show_reviews_hint">Desactivado = las páginas de sitios no muestran reseñas y Orestro Maps nunca las descarga.</string>
     <string name="settings_load_photos">Cargar fotos</string>
     <string name="settings_load_photos_hint">Desactivado = las páginas de sitios no muestran fotos y no se descarga nada. Ahorra datos.</string>
     <string name="settings_hide_adult">Ocultar categorías para adultos</string>
@@ -71,7 +71,7 @@
     <string name="settings_hide_external_links">Ocultar sitio web y enlaces externos</string>
     <string name="settings_hide_external_links_hint">Activado = las páginas de lugar no muestran los botones Sitio web, Street View ni Reservar / Pedir (no se abren sitios externos arbitrarios).</string>
     <string name="settings_offline">Mapas sin conexión</string>
-    <string name="settings_offline_hint">Dos formas de usar Vela sin conexión: guarda la zona en la que estás para trayectos cortos, o un estado o país entero más abajo para los largos.</string>
+    <string name="settings_offline_hint">Dos formas de usar Orestro Maps sin conexión: guarda la zona en la que estás para trayectos cortos, o un estado o país entero más abajo para los largos.</string>
     <string name="settings_offline_map_area">Zona local</string>
     <string name="settings_offline_download_viewport">Descargar la zona que estás viendo</string>
     <string name="settings_offline_download_viewport_hint">Guarda el mapa que estás viendo, con sus calles y direcciones, para que esta zona siga funcionando sin señal.</string>
@@ -100,10 +100,10 @@
     <string name="settings_no_saved_places">Aún no hay lugares guardados</string>
     <string name="settings_export">Exportar</string>
     <string name="settings_import">Importar</string>
-    <string name="settings_data_privacy_hint">Vela habla con los endpoints públicos de Google directamente desde este dispositivo: sin backend, sin cuenta, sin clave de API. Google ve tu IP, la búsqueda y la zona del mapa, no quién eres.</string>
+    <string name="settings_data_privacy_hint">Orestro Maps habla con los endpoints públicos de Google directamente desde este dispositivo: sin backend, sin cuenta, sin clave de API. Google ve tu IP, la búsqueda y la zona del mapa, no quién eres.</string>
     <string name="settings_privacy_button">Qué datos recibe Google</string>
     <string name="settings_diagnostics">Diagnóstico</string>
-    <string name="settings_diagnostics_hint">Desactivado por defecto. Al activarlo, Atlas Map guarda un breve registro local que puedes exportar y dar a un desarrollador. No se sube nada, y desactivarlo lo borra.</string>
+    <string name="settings_diagnostics_hint">Desactivado por defecto. Al activarlo, Orestro Maps guarda un breve registro local que puedes exportar y dar a un desarrollador. No se sube nada, y desactivarlo lo borra.</string>
     <string name="settings_share_diagnostics">Compartir diagnóstico</string>
     <string name="settings_diag_nothing">Aún no hay nada registrado: usa la app y luego exporta.</string>
     <string name="settings_diag_export">Exportar sesión de depuración</string>
@@ -117,23 +117,23 @@
     <string name="settings_trip_delete">Eliminar trayecto</string>
     <string name="settings_no_trips_hint">Aún no hay trayectos grabados: navega a algún sitio con esto activado y aparecerá aquí para reproducirlo.</string>
     <string name="settings_trip_consent_title">¿Guardar tus trayectos?</string>
-    <string name="settings_trip_consent_body">Atlas Map grabará el rastro GPS de cada navegación en este teléfono, para que un trayecto pueda reproducirse en pruebas sin volver a conducirlo. Esto revela más que el diagnóstico (captura tus rutas exactas), pero permanece en el teléfono y nunca se sube. Puedes desactivarlo cuando quieras.</string>
+    <string name="settings_trip_consent_body">Orestro Maps grabará el rastro GPS de cada navegación en este teléfono, para que un trayecto pueda reproducirse en pruebas sin volver a conducirlo. Esto revela más que el diagnóstico (captura tus rutas exactas), pero permanece en el teléfono y nunca se sube. Puedes desactivarlo cuando quieras.</string>
     <string name="settings_turn_on">Activar</string>
     <string name="settings_cancel">Cancelar</string>
-    <string name="settings_crash_hint">Atlas Map se cerró de forma inesperada hace poco. Enviar el informe de fallo (traza de la pila) ayuda a corregirlo: es un archivo de texto plano, sin datos personales.</string>
+    <string name="settings_crash_hint">Orestro Maps se cerró de forma inesperada hace poco. Enviar el informe de fallo (traza de la pila) ayuda a corregirlo: es un archivo de texto plano, sin datos personales.</string>
     <string name="settings_crash_export">Exportar informe de fallo</string>
     <string name="settings_crash_discard">Descartar</string>
     <string name="settings_crash_diag_offer">El diagnóstico está desactivado, así que no se registró nada previo a esto. Actívalo para captar más detalles si vuelve a ocurrir.</string>
     <string name="settings_crash_enable_diag">Activar diagnóstico</string>
     <string name="settings_diag_consent_title">¿Activar el diagnóstico?</string>
-    <string name="settings_diag_consent_body">Atlas Map guardará un breve registro local de tus búsquedas, rutas y cualquier error. Nunca sale del teléfono salvo que toques Exportar y elijas a dónde enviarlo. Desactívalo cuando quieras para borrar el registro.</string>
+    <string name="settings_diag_consent_body">Orestro Maps guardará un breve registro local de tus búsquedas, rutas y cualquier error. Nunca sale del teléfono salvo que toques Exportar y elijas a dónde enviarlo. Desactívalo cuando quieras para borrar el registro.</string>
     <string name="settings_about">Acerca de</string>
-    <string name="settings_about_hint">Vela es un cliente de mapas sin Google: mosaicos abiertos para el mapa base, datos de Google extraídos para los puntos de interés, rutas y ETA con tráfico, y una voz Piper que corre en el teléfono. GPLv3. No requiere Play Services.</string>
+    <string name="settings_about_hint">Orestro Maps es un cliente de mapas sin Google: mosaicos abiertos para el mapa base, datos de Google extraídos para los puntos de interés, rutas y ETA con tráfico, y una voz Piper que corre en el teléfono. GPLv3. No requiere Play Services.</string>
     <string name="settings_support">Apoyar</string>
     <string name="settings_support_hint">Vela es gratis y sin anuncios. Si te resulta útil, una donación ayuda a mantener el desarrollo en marcha, completamente opcional.</string>
     <string name="settings_support_button">Apoyar a Vela</string>
     <string name="settings_version">Versión</string>
-    <string name="settings_version_line">Atlas Map %1$s  (compilación %2$d)</string>
+    <string name="settings_version_line">Orestro Maps %1$s  (compilación %2$d)</string>
     <string name="settings_version_copied">Versión copiada</string>
     <string name="settings_collapse">Contraer</string>
     <string name="settings_expand">Expandir</string>
@@ -360,7 +360,7 @@
     <string name="welcome_feature_open_source_title">Gratis y de código abierto</string>
     <string name="welcome_feature_open_source_body">GPLv3, creada para GrapheneOS y otros teléfonos sin Google.</string>
     <string name="welcome_get_started">Empezar</string>
-    <string name="welcome_donate_title">¿Te gusta Vela?</string>
+    <string name="welcome_donate_title">¿Te gusta Orestro Maps?</string>
     <string name="welcome_donate_body">Vela es gratis y sin anuncios, hecha con muy pocos recursos. Si te resulta útil, una pequeña donación única ayuda a mantenerla en marcha, completamente opcional, y es la única vez que se te pedirá. Siempre habrá también una opción de Apoyar en Ajustes.</string>
     <string name="welcome_donate_confirm">Apoyar a Vela</string>
     <string name="welcome_donate_dismiss">Quizá más tarde</string>
@@ -391,9 +391,9 @@
     <string name="mapvm_voice_lang_missing">Las indicaciones por voz necesitan una voz en %1$s. Consíguela en Ajustes → Voz</string>
     <string name="mapvm_no_track_to_replay">Ese trayecto no tiene rastro para reproducir</string>
     <string name="mapvm_replaying">Reproduciendo %1$s…</string>
-    <string name="mapvm_export_saved_subject">Lugares guardados de Atlas Map (%1$d)</string>
+    <string name="mapvm_export_saved_subject">Lugares guardados de Orestro Maps (%1$d)</string>
     <string name="mapvm_export_saved_chooser">Exportar lugares guardados</string>
-    <string name="mapvm_export_trip_subject">Trayecto de Atlas Map: %1$s (%2$d puntos)</string>
+    <string name="mapvm_export_trip_subject">Trayecto de Orestro Maps: %1$s (%2$d puntos)</string>
     <string name="mapvm_share_trip_chooser">Compartir trayecto</string>
     <string name="mapvm_voice_sample">En cuatrocientos metros, gira a la derecha hacia la calle Mayor.</string>
     <string name="mapvm_not_enough_space">No hay espacio libre suficiente para %1$s (%2$d MB)</string>
@@ -431,7 +431,7 @@
     <string name="mapscreen_your_destination">tu destino</string>
     <string name="mapvm_resume_waiting_gps">Esperando el GPS para reanudar la navegación…</string>
     <string name="mapvm_resume_failed">No se pudo reanudar la navegación</string>
-    <string name="update_available_title">Vela %1$s está disponible</string>
+    <string name="update_available_title">Orestro Maps %1$s está disponible</string>
     <string name="update_downloading">Descargando… %1$d%%</string>
     <string name="update_later">Ahora no</string>
     <string name="update_install">Actualizar</string>
@@ -531,7 +531,7 @@
     <string name="settings_places_imported">%1$d lugar(es) importado(s)</string>
     <!-- format -->
     <string name="settings_no_lists">Aún no hay listas para exportar</string>
-    <string name="mapvm_export_lists_subject">Listas de Vela (%1$d)</string>
+    <string name="mapvm_export_lists_subject">Listas de Orestro Maps (%1$d)</string>
     <string name="mapvm_export_lists_chooser">Exportar listas</string>
     <string name="lists_empty_hint">Aún no hay listas. Toca Nueva o guarda un lugar desde su página.</string>
     <plurals name="lists_place_count">
@@ -571,18 +571,18 @@
     <string name="map_asr_offer_title">Búsqueda por voz</string>
     <string name="map_asr_offer_body">Descarga la voz de Vela para dictar tus búsquedas. Funciona por completo en tu teléfono y no sube nada.</string>
     <string name="nav_precise_title">Se necesita ubicación precisa</string>
-    <string name="nav_precise_body">La navegación te sigue por GPS, y eso requiere la ubicación precisa. Ahora mismo Atlas Map solo conoce tu zona aproximada.</string>
+    <string name="nav_precise_body">La navegación te sigue por GPS, y eso requiere la ubicación precisa. Ahora mismo Orestro Maps solo conoce tu zona aproximada.</string>
     <string name="nav_precise_allow">Permitir precisa</string>
     <string name="nav_precise_toast">La navegación necesita la ubicación precisa</string>
     <string name="loc_off_title">La ubicación está desactivada</string>
-    <string name="loc_off_body">Vela no tiene acceso a la ubicación. Puedes permitirlo en los ajustes del sistema.</string>
+    <string name="loc_off_body">Orestro Maps no tiene acceso a la ubicación. Puedes permitirlo en los ajustes del sistema.</string>
     <string name="loc_off_settings">Abrir ajustes</string>
     <string name="loc_approx_title">Ubicación aproximada</string>
-    <string name="loc_approx_body">Vela solo conoce tu zona aproximada, no dónde estás. El mapa muestra un círculo amplio en vez de un punto, y la navegación no funcionará. Puedes cambiar a la ubicación precisa cuando quieras.</string>
+    <string name="loc_approx_body">Orestro Maps solo conoce tu zona aproximada, no dónde estás. El mapa muestra un círculo amplio en vez de un punto, y la navegación no funcionará. Puedes cambiar a la ubicación precisa cuando quieras.</string>
     <string name="loc_approx_allow">Permitir precisa</string>
     <string name="loc_approx_keep">Mantener aproximada</string>
     <string name="notif_ask_title">¿Omitir las notificaciones?</string>
-    <string name="notif_ask_body">La navegación mantiene tu próximo giro en una notificación, para que las indicaciones te acompañen con la pantalla apagada o en otra app. Sin ella, solo hay indicaciones dentro de Vela.</string>
+    <string name="notif_ask_body">La navegación mantiene tu próximo giro en una notificación, para que las indicaciones te acompañen con la pantalla apagada o en otra app. Sin ella, solo hay indicaciones dentro de Orestro Maps.</string>
     <string name="notif_ask_allow">Permitir</string>
     <string name="notif_ask_skip">Omitir</string>
     <string name="place_time_past_toast">Esa hora ya pasó. Ajustado a ahora.</string>
@@ -635,7 +635,7 @@
     <string name="mapscreen_filter_top_rated">4,0★</string>
     <string name="mapscreen_section_recent_searches">Búsquedas recientes</string>
     <string name="mapscreen_clear_recent_searches">Borrar búsquedas recientes</string>
-    <string name="root_diag_title">¿Ayudar a mejorar Vela?</string>
+    <string name="root_diag_title">¿Ayudar a mejorar Orestro Maps?</string>
     <string name="root_diag_body">Ambos permanecen en tu teléfono: no se envía nada salvo que lo exportes. Cambia cualquiera cuando quieras en Ajustes.</string>
     <string name="root_diag_share_title">Compartir diagnóstico</string>
     <string name="root_diag_share_desc">Un breve registro local de búsquedas, rutas y errores.</string>
@@ -650,7 +650,7 @@
     <!-- format -->
     <string name="root_voice_none_picked">Marca una opción o elige Ahora no.</string>
     <string name="root_offline_title">Mapas sin conexión</string>
-    <string name="root_offline_body">Vela obtiene lugares, búsqueda e indicaciones de Google, así que sin señal solo funcionarán las zonas que hayas descargado. Configura una zona ahora para estar cubierto cuando pierdas la conexión.</string>
+    <string name="root_offline_body">Orestro Maps obtiene lugares, búsqueda e indicaciones de Google, así que sin señal solo funcionarán las zonas que hayas descargado. Configura una zona ahora para estar cubierto cuando pierdas la conexión.</string>
     <string name="root_offline_setup">Configurar sin conexión</string>
     <string name="mapvm_stop_added">Parada añadida</string>
     <string name="shortcut_home">Casa</string>
@@ -658,7 +658,7 @@
     <string name="settings_asr_engines_hint">La voz se convierte en busqueda en el telefono. Nada se sube. Elige el motor del microfono.</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>
     <!-- format -->
-    <string name="settings_asr_langs_whisper">Todos los idiomas que admite Vela</string>
+    <string name="settings_asr_langs_whisper">Todos los idiomas que admite Orestro Maps</string>
     <string name="settings_asr_langs_sensevoice">Inglés, chino, japonés, coreano, cantonés</string>
     <string name="settings_asr_langs_moonshine">Solo inglés</string>
     <string name="settings_asr_active">Activo</string>
@@ -679,9 +679,9 @@
     <string name="voice_error_title">La búsqueda por voz no se inició</string>
     <string name="voice_error_retry">Reintentar</string>
     <string name="voice_error_model">El modelo de voz no está listo. Vuelve a descargarlo en Ajustes \u2192 Búsqueda.</string>
-    <string name="voice_error_permission">Vela necesita permiso de micrófono para escuchar. Concédelo en los ajustes de la aplicación de Android.</string>
+    <string name="voice_error_permission">Orestro Maps necesita permiso de micrófono para escuchar. Concédelo en los ajustes de la aplicación de Android.</string>
     <string name="voice_error_vad">Falta parte del modelo de voz. Vuelve a descargarlo en Ajustes \u2192 Búsqueda.</string>
-    <string name="voice_error_audio">Este teléfono no abrió su micrófono para Vela. Cierra cualquier otra app que grabe audio e inténtalo de nuevo.</string>
+    <string name="voice_error_audio">Este teléfono no abrió su micrófono para Orestro Maps. Cierra cualquier otra app que grabe audio e inténtalo de nuevo.</string>
     <string name="voice_error_recording">La grabación se detuvo inesperadamente. Inténtalo de nuevo.</string>
     <string name="place_tab_reviews">Reseñas</string>
     <string name="place_tab_about">Información</string>
@@ -708,7 +708,7 @@
     <string name="settings_search_none">Sin coincidencias</string>
     <string name="settings_app_name_title">Nombre de la app</string>
     <string name="settings_app_name_generic">Llámalo solo «Mapas»</string>
-    <string name="settings_app_name_generic_hint">Muestra el icono del lanzador como «Mapas» en vez de «Atlas Map», para un aspecto de serie. Puede que tengas que volver a añadir el acceso directo en la pantalla de inicio después del cambio.</string>
+    <string name="settings_app_name_generic_hint">Muestra el icono del lanzador como «Mapas» en vez de «Orestro Maps», para un aspecto de serie. Puede que tengas que volver a añadir el acceso directo en la pantalla de inicio después del cambio.</string>
     <string name="settings_contacts_search">Buscar en tus contactos</string>
     <string name="settings_contacts_search_hint">Al escribir el nombre de un contacto se sugieren sus direcciones guardadas, con su foto y la etiqueta de la dirección de tu agenda. Tus contactos no salen de este teléfono; al elegir uno, esa dirección se busca como cualquier consulta escrita y se abre con el nombre del contacto.</string>
     <string name="suggestion_contact_badge">Contacto</string>
@@ -746,7 +746,7 @@
     <string name="settings_map_cache_cleared">Caché del mapa borrada</string>
     <string name="settings_import_nothing_new">Todo lo que hay en ese archivo ya está guardado.</string>
     <string name="settings_import_unreadable">No se pudo abrir ese archivo.</string>
-    <string name="settings_import_wrong_format">No se encontraron lugares en ese archivo. Atlas Map lee sus propias exportaciones y los archivos GPX, KML o GeoJSON guardados desde otras apps de mapas.</string>
+    <string name="settings_import_wrong_format">No se encontraron lugares en ese archivo. Orestro Maps lee sus propias exportaciones y los archivos GPX, KML o GeoJSON guardados desde otras apps de mapas.</string>
     <string name="settings_import_wrong_format_named">No se encontraron lugares en ese archivo %1$s.</string>
     <string name="settings_import_no_picker">Este dispositivo no tiene selector de archivos, así que no se puede elegir ninguno.</string>
     <string name="nav_overview">Vista general de la ruta</string>
@@ -768,7 +768,7 @@
     <string name="settings_places_source_more">Más información</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Buscar en Google los lugares que tocas</string>
-    <string name="settings_places_lookup_hint">Al tocar un lugar se obtienen su horario, sus reseñas y sus fotos de Google, y Vela recuerda la coincidencia para que el siguiente toque sea instantáneo. Desactivado = un lugar que toques muestra solo lo que tienen los datos de Vela (nombre, tipo, dirección, teléfono, sitio web) y nada de ese toque llega a Google. La búsqueda y las indicaciones siguen usando Google.</string>
+    <string name="settings_places_lookup_hint">Al tocar un lugar se obtienen su horario, sus reseñas y sus fotos de Google, y Orestro Maps recuerda la coincidencia para que el siguiente toque sea instantáneo. Desactivado = un lugar que toques muestra solo lo que tienen los datos de Vela (nombre, tipo, dirección, teléfono, sitio web) y nada de ese toque llega a Google. La búsqueda y las indicaciones siguen usando Google.</string>
     <string name="settings_places_source_more_title">De dónde vienen los datos de lugares de Vela</string>
     <string name="settings_places_source_more_body">Los datos de lugares de Vela son de Overture Maps, un conjunto de datos abierto de negocios mantenido por Meta, Microsoft y otros. Vela los sirve desde su propio repositorio de GitHub, así que nada sobre dónde miras llega a Meta ni a Google.\n\nSe cargan a medida que exploras y se descargan junto con una región para usarlos sin conexión. Donde Vela aún no tiene datos de una zona, el mapa recurre a Google.\n\nLa búsqueda, los detalles de los lugares, el horario, las reseñas y las fotos siempre vienen de Google, elijas la opción que elijas.</string>
     <string name="settings_show_civic">Parques, escuelas y lugares públicos</string>
@@ -781,7 +781,7 @@
     <string name="settings_poi_size_large">Grande</string>
     <string name="settings_poi_icon_size_hint">El tamaño pequeño va bien en pantallas de baja resolución, como las de los equipos de coche, donde los iconos predeterminados se ven enormes.</string>
     <string name="settings_live_rechecks">Consultar el tráfico en directo al navegar</string>
-    <string name="settings_live_rechecks_hint">Cada pocos minutos durante un trayecto, Vela pide a Google el tráfico actualizado desde tu posición. Eso permite ofrecerte rutas más rápidas y la hora de llegada en directo, pero también le indica a Google por qué punto de la ruta vas. Desactivado: tu ruta se sigue recalculando si te sales de ella.</string>
+    <string name="settings_live_rechecks_hint">Cada pocos minutos durante un trayecto, Orestro Maps pide a Google el tráfico actualizado desde tu posición. Eso permite ofrecerte rutas más rápidas y la hora de llegada en directo, pero también le indica a Google por qué punto de la ruta vas. Desactivado: tu ruta se sigue recalculando si te sales de ella.</string>
     <string name="settings_clear_history">Borrar el historial</string>
     <string name="settings_clear_history_hint">Búsquedas recientes, lugares recientes, historial de aparcamiento y trayectos grabados. Los lugares guardados y las listas se conservan.</string>
     <string name="settings_clear_history_action">Borrar</string>
@@ -805,7 +805,7 @@
     <string name="settings_trip_share_selected">Compartir %1$d</string>
     <string name="settings_trip_select_all">Seleccionar todo</string>
     <string name="settings_name_trips">Poner nombre a cada trayecto al guardarlo</string>
-    <string name="settings_name_trips_hint">Cuando termina un trayecto grabado, Vela te pregunta cómo llamarlo. Desactivado por defecto; siempre puedes renombrar un trayecto más tarde en la lista de abajo.</string>
+    <string name="settings_name_trips_hint">Cuando termina un trayecto grabado, Orestro Maps te pregunta cómo llamarlo. Desactivado por defecto; siempre puedes renombrar un trayecto más tarde en la lista de abajo.</string>
     <string name="trip_name_prompt_title">Ponle nombre a este trayecto</string>
     <string name="trip_name_prompt_save">Guardar nombre</string>
     <string name="trip_name_prompt_skip">Ahora no</string>
@@ -835,13 +835,13 @@
     <string name="whatsnew_full_notes">Notas completas</string>
     <string name="settings_whatsnew">Novedades de esta versión</string>
     <string name="settings_whatsnew_hint">Las notas de la versión que tienes instalada.</string>
-    <string name="mapvm_export_trips_subject">Trayectos de Atlas Map: %1$d recorridos (%2$d puntos)</string>
-    <string name="mapvm_export_trip_scrubbed_subject">Trayecto de Atlas Map: %1$d puntos, extremos recortados</string>
+    <string name="mapvm_export_trips_subject">Trayectos de Orestro Maps: %1$d recorridos (%2$d puntos)</string>
+    <string name="mapvm_export_trip_scrubbed_subject">Trayecto de Orestro Maps: %1$d puntos, extremos recortados</string>
     <string name="mapvm_area_uses_pack">Los lugares y las direcciones de esta zona vienen con la descarga de %1$s</string>
     <string name="navservice_channel_turns_name">Avisos hablados de giro</string>
     <string name="download_notif_channel">Descargas</string>
     <string name="download_notif_title">Descargando %1$s</string>
-    <string name="download_label_update">actualización de Vela</string>
+    <string name="download_label_update">actualización de Orestro Maps</string>
     <string name="download_label_map_data">datos del mapa</string>
     <string name="download_label_offline_places">lugares sin conexión</string>
     <string name="map_area_downloading">Guardando esta zona para usarla sin conexión · %1$d%%</string>
@@ -905,7 +905,7 @@
     <string name="settings_bike_safe">Las rutas en bici prefieren carriles bici y calles tranquilas</string>
     <string name="settings_bike_safe_hint">Las rutas en bicicleta favorecen las vías ciclistas señalizadas, los carriles bici y las calles residenciales frente a la carretera más rápida, igual que Google con las bicis. Usa el mapa sin conexión si tienes uno descargado; si no, un servicio de rutas abierto con conexión. Desactivado da la ruta en bici más rápida sin más.</string>
     <string name="settings_route_bar">Barra del camino por delante</string>
-    <string name="settings_route_bar_hint">Una franja junto al mapa que muestra el tráfico y lo que viene en el resto de tu ruta. Solo muestra lo que Vela sabe de verdad: retenciones, semáforos, señales de stop, pasos a nivel, badenes y cámaras de vigilancia. Solo en vertical.</string>
+    <string name="settings_route_bar_hint">Una franja junto al mapa que muestra el tráfico y lo que viene en el resto de tu ruta. Solo muestra lo que Orestro Maps sabe de verdad: retenciones, semáforos, señales de stop, pasos a nivel, badenes y cámaras de vigilancia. Solo en vertical.</string>
     <string name="settings_font">Fuente</string>
     <string name="settings_font_system">Fuente del sistema</string>
     <string name="settings_font_choose">Elegir un archivo de fuente…</string>
@@ -965,17 +965,17 @@
     <string name="nav_stop_offer_remove">Quitar parada</string>
     <string name="settings_google_session">Sesión de Google</string>
     <string name="settings_block_google_telemetry">Bloquear la telemetría de las páginas de Google</string>
-    <string name="settings_block_google_telemetry_hint">Atlas Map nunca deja que las páginas de Google envíen sus pings de registro ni sus peticiones de anuncios. Actívalo para responder también en el teléfono a las llamadas en segundo plano de la barra de la cuenta.</string>
+    <string name="settings_block_google_telemetry_hint">Orestro Maps nunca deja que las páginas de Google envíen sus pings de registro ni sus peticiones de anuncios. Actívalo para responder también en el teléfono a las llamadas en segundo plano de la barra de la cuenta.</string>
     <string name="settings_google_session_limited">Ahora mismo Google le da a este teléfono una vista limitada: menos fotos por página, sin horas populares en algunos lugares, y «Más reseñas» no carga nada. Suele pasarse sola al cabo de un rato. Una sesión nueva también empieza limitada, así que iniciar una rara vez ayuda.</string>
     <string name="place_limited_view">Ahora mismo Google muestra una vista limitada, así que aquí pueden faltar las horas populares y más reseñas.</string>
-    <string name="settings_google_session_hint">Google reconoce este teléfono por una cookie, así que lo que Vela consulta mientras dura puede vincularse, sin nombre ni cuenta. Iniciar una nueva lo limita. Una sesión nueva recibe de Google una vista reducida durante un tiempo (menos reseñas, sin horas populares en algunos lugares).</string>
+    <string name="settings_google_session_hint">Google reconoce este teléfono por una cookie, así que lo que Orestro Maps consulta mientras dura puede vincularse, sin nombre ni cuenta. Iniciar una nueva lo limita. Una sesión nueva recibe de Google una vista reducida durante un tiempo (menos reseñas, sin horas populares en algunos lugares).</string>
     <string name="settings_google_session_week">Iniciar una nueva cada semana (recomendado)</string>
     <string name="settings_google_session_day">Iniciar una nueva cada día</string>
-    <string name="settings_google_session_launch">Iniciar una nueva cada vez que se abre Atlas Map (más privado)</string>
+    <string name="settings_google_session_launch">Iniciar una nueva cada vez que se abre Orestro Maps (más privado)</string>
     <string name="settings_google_session_launch_hint">Lo que cuesta: Google trata cada sesión como un visitante nuevo, así que casi siempre recibes su vista reducida (unas cinco reseñas, a menudo sin horas populares). Los lugares cargan algo más lento y gastan más datos, porque las primeras respuestas de una sesión nueva llegan recortadas y se vuelven a pedir. Android reinicia las apps en segundo plano, así que esto puede suponer varias sesiones nuevas al día, y muchos visitantes nuevos desde una misma conexión pueden provocar más comprobaciones antibots de Google. Google sigue viendo tu dirección IP, que de todos modos vincula las sesiones de una misma conexión durante un tiempo corto.</string>
     <string name="settings_google_session_now">Iniciar una sesión nueva ahora</string>
     <string name="settings_google_session_done">Nueva sesión de Google iniciada</string>
-    <string name="settings_google_free">Usar Atlas Map sin Google</string>
+    <string name="settings_google_free">Usar Orestro Maps sin Google</string>
     <string name="settings_google_free_hint">No se envía nada a Google. La búsqueda usa OpenStreetMap y tus regiones descargadas, los lugares del mapa vienen de los datos propios de Vela y las rutas vienen del servicio de rutas abierto, sin tráfico en directo. Pierdes las reseñas, las fotos, los horarios de Google, las horas de llegada en directo, Street View y los primeros planos por satélite. Las indicaciones en transporte público vienen del planificador abierto. Las regiones descargadas siguen funcionando por completo sin conexión.</string>
     <string name="settings_diag_redact_trips_hint">Oculta búsquedas, destinos, enlaces y nombres de lugares en la exportación de diagnóstico y redondea sus coordenadas a unos 10 km. Los tiempos, recuentos y errores se mantienen. Los trayectos compartidos empiezan con la distancia de recorte más grande.</string>
     <string name="settings_trip_more">Más opciones del trayecto</string>
@@ -1011,8 +1011,8 @@
     <string name="mapvm_graphs_retired">Las rutas sin conexión usan ahora un formato más pequeño. Vuelve a descargar tus regiones en Ajustes, Mapas sin conexión.</string>
     <string name="navservice_notif_action_pause">Pausar</string>
     <string name="navservice_notif_action_resume">Reanudar</string>
-    <string name="update_car_title">Esta actualización quitará Vela de Android Auto</string>
-    <string name="update_car_body">Vela se instaló de la forma que acepta Android Auto. Instalar esta actualización aquí lo reemplaza, y el coche dejará de mostrar Vela hasta que instales el archivo con la herramienta que usaste la primera vez (AAEnabler, King Installer).\n\nGuarda el archivo e instálalo de esa forma para que siga funcionando en el coche.</string>
+    <string name="update_car_title">Esta actualización quitará Orestro Maps de Android Auto</string>
+    <string name="update_car_body">Orestro Maps se instaló de la forma que acepta Android Auto. Instalar esta actualización aquí lo reemplaza, y el coche dejará de mostrar Orestro Maps hasta que instales el archivo con la herramienta que usaste la primera vez (AAEnabler, King Installer).\n\nGuarda el archivo e instálalo de esa forma para que siga funcionando en el coche.</string>
     <string name="update_car_save">Guardar el archivo</string>
     <string name="update_car_anyway">Actualizar igualmente</string>
     <string name="place_transit_cached">Última actualización: %1$s. Sin conexión, así que los horarios pueden haber cambiado.</string>
@@ -1022,7 +1022,7 @@
     <string name="car_along_route">Buscar por la ruta</string>
     <string name="car_along_none">No se encontró nada cerca</string>
     <string name="car_stop_added">Siguiente parada añadida: %1$s</string>
-    <string name="map_import_needs_google">Una lista compartida de Google Maps no se puede abrir mientras Vela funciona sin Google.</string>
+    <string name="map_import_needs_google">Una lista compartida de Google Maps no se puede abrir mientras Orestro Maps funciona sin Google.</string>
     <string name="map_link_needs_google">«Abrir enlaces compartidos de Google Maps» está desactivado en Ajustes ▸ Privacidad.</string>
     <string name="map_link_unreadable">No se pudo abrir ese enlace.</string>
     <string name="settings_performance">Rendimiento</string>
@@ -1031,10 +1031,10 @@
     <string name="settings_full_place_load">Cargar todas las fotos y reseñas</string>
     <string name="settings_full_place_load_hint">Si está desactivado, un lugar carga sus primeras fotos y la primera página de reseñas, y «Más fotos» o «Todas las reseñas» traen el resto. Si está activado, cada lugar que abres recorre toda su galería de fotos y hasta 50 reseñas, lo que es más lento y envía muchas más peticiones a Google.</string>
     <string name="settings_speech_preload">Cargar la búsqueda por voz al iniciar</string>
-    <string name="settings_speech_preload_hint">Carga el modelo de búsqueda por voz al abrir Vela, para que el micrófono escuche al instante. Ocupa unos 300 MB hasta que pasan dos minutos sin uso. Si está desactivado, se carga al tocar el cuadro de búsqueda. Activado por defecto en teléfonos con unos 8 GB de memoria o más.</string>
+    <string name="settings_speech_preload_hint">Carga el modelo de búsqueda por voz al abrir Orestro Maps, para que el micrófono escuche al instante. Ocupa unos 300 MB hasta que pasan dos minutos sin uso. Si está desactivado, se carga al tocar el cuadro de búsqueda. Activado por defecto en teléfonos con unos 8 GB de memoria o más.</string>
     <string name="settings_google_free_links">Abrir enlaces compartidos de Google Maps</string>
-    <string name="settings_google_free_links_hint">Un enlace corto de Google Maps (maps.app.goo.gl) no dice adónde lleva. Con esto activado, Vela consulta una vez al acortador de enlaces de Google, sin cookies, y abre el lugar con las fuentes abiertas. Los enlaces completos de google.com/maps se abren sin consultar. Las listas compartidas siguen necesitando Google.</string>
-    <string name="place_avoid_not_honored">Estas rutas pueden seguir usando peajes, autopistas o ferris: no se pudo contactar con Google para evitarlos, y el servicio de rutas abierto no puede hacerlo. En una zona descargada, Atlas Map los evita sin conexión.</string>
+    <string name="settings_google_free_links_hint">Un enlace corto de Google Maps (maps.app.goo.gl) no dice adónde lleva. Con esto activado, Orestro Maps consulta una vez al acortador de enlaces de Google, sin cookies, y abre el lugar con las fuentes abiertas. Los enlaces completos de google.com/maps se abren sin consultar. Las listas compartidas siguen necesitando Google.</string>
+    <string name="place_avoid_not_honored">Estas rutas pueden seguir usando peajes, autopistas o ferris: no se pudo contactar con Google para evitarlos, y el servicio de rutas abierto no puede hacerlo. En una zona descargada, Orestro Maps los evita sin conexión.</string>
     <string name="settings_road_label_inbar">Dentro de la barra inferior</string>
     <string name="settings_faster_auto">Tomar rutas más rápidas automáticamente</string>
     <string name="settings_faster_auto_hint">Cuando aparece una ruta más rápida durante el trayecto, se toma si no respondes en unos segundos. Si lo desactivas, una oferta sin respuesta se descarta. En ambos casos, la oferta nunca se queda esperando en el mapa.</string>
@@ -1042,7 +1042,7 @@
     <string name="settings_pause_in_bar_hint">Pone la pausa junto a los datos del trayecto, donde iría el botón de la lista de pasos, y deja el silencio con los botones del mapa. Si está desactivado, ambos van en un solo botón a la derecha del mapa. En cualquier caso, desliza hacia arriba o usa la flecha para abrir la lista de pasos.</string>
     <string name="settings_pause_in_bar_hint_buttons">Con «Preferir botones antes que gestos» activado, la barra lleva la pausa y el botón de la lista de pasos uno al lado del otro, y los datos del trayecto se reducen para caber.</string>
     <string name="settings_route_picker">Selector de rutas al estilo de Google</string>
-    <string name="settings_route_picker_hint">Muestra una ruta cada vez, con las demás a un toque y sus tiempos en el mapa, e Iniciar en la parte inferior. Desactívalo para usar el panel clásico de Vela, que muestra todas las rutas a la vez.</string>
+    <string name="settings_route_picker_hint">Muestra una ruta cada vez, con las demás a un toque y sus tiempos en el mapa, e Iniciar en la parte inferior. Desactívalo para usar el panel clásico de Orestro Maps, que muestra todas las rutas a la vez.</string>
     <string name="nav_hold_controls">Pausar o silenciar</string>
     <string name="nav_stop_offer_detour">+%1$s</string>
     <plurals name="exp_chooser_alts">
@@ -1064,7 +1064,7 @@
     <string name="settings_photos_on_tap">Cargar fotos solo al tocar</string>
     <string name="settings_photos_on_tap_hint">Un lugar muestra un botón Mostrar fotos en vez de cargarlas. Ahorra una petición a Google por lugar.</string>
     <string name="settings_details_retry">Esperar las horas de mayor afluencia</string>
-    <string name="settings_details_retry_hint">Google suele omitir la afluencia en su primera respuesta, así que Vela vuelve a preguntar hasta dos veces. Desactivado = una petición por lugar, y puede faltar la afluencia.</string>
+    <string name="settings_details_retry_hint">Google suele omitir la afluencia en su primera respuesta, así que Orestro Maps vuelve a preguntar hasta dos veces. Desactivado = una petición por lugar, y puede faltar la afluencia.</string>
     <string name="place_show_photos">Mostrar fotos</string>
     <string name="place_no_photos">Aún no hay fotos</string>
     <string name="place_all_n_reviews_open">Las %1$d reseñas</string>
@@ -1124,9 +1124,9 @@
     <string name="settings_storage_no_space">No hay espacio suficiente: los datos sin conexión necesitan unos %1$d MB.</string>
     <string name="settings_storage_moved">Datos sin conexión movidos.</string>
     <string name="settings_storage_failed">No se completó el traslado; los datos sin conexión siguen donde estaban.</string>
-    <string name="settings_maps_links_on">Los enlaces de Google Maps se abren en Vela.</string>
-    <string name="settings_maps_links_partial">Algunos enlaces de Google Maps se abren en Vela. Añade el resto en Abrir de forma predeterminada para que se abran todos.</string>
-    <string name="settings_maps_links_off">Android abre los enlaces de Google Maps en el navegador. Para abrirlos en Vela, activa Abrir enlaces compatibles y añade los enlaces en Abrir de forma predeterminada.</string>
+    <string name="settings_maps_links_on">Los enlaces de Google Maps se abren en Orestro Maps.</string>
+    <string name="settings_maps_links_partial">Algunos enlaces de Google Maps se abren en Orestro Maps. Añade el resto en Abrir de forma predeterminada para que se abran todos.</string>
+    <string name="settings_maps_links_off">Android abre los enlaces de Google Maps en el navegador. Para abrirlos en Orestro Maps, activa Abrir enlaces compatibles y añade los enlaces en Abrir de forma predeterminada.</string>
     <string name="settings_maps_links_open">Ajustes de Abrir de forma predeterminada</string>
     <string name="mapvm_cells_progress">%1$s, parte %2$d de %3$d</string>
     <string name="mapvm_cells_ready">Las rutas y los lugares de esta parte de %1$s funcionan sin conexión</string>
@@ -1212,7 +1212,7 @@
     <string name="settings_link_action_place">Mostrar el lugar</string>
     <string name="settings_link_action_directions">Abrir indicaciones</string>
     <string name="settings_link_action_start">Iniciar la navegación</string>
-    <string name="settings_link_action_hint">Qué ocurre cuando otra app le pasa una ubicación a Atlas Map. Iniciar la navegación va bien con las apps de reparto que envían una parada tras otra.</string>
+    <string name="settings_link_action_hint">Qué ocurre cuando otra app le pasa una ubicación a Orestro Maps. Iniciar la navegación va bien con las apps de reparto que envían una parada tras otra.</string>
     <string name="car_nearby">Cerca</string>
     <string name="car_more_nearby">Más cerca</string>
     <string name="car_saved">Guardados</string>
@@ -1225,8 +1225,8 @@
     <string name="car_setting_avoid_highways">Evitar autopistas</string>
     <string name="car_setting_avoid_ferries">Evitar ferris</string>
     <string name="car_location_title">Permitir ubicación</string>
-    <string name="car_location_body">Atlas Map la necesita para mostrar dónde estás y darte indicaciones</string>
-    <string name="car_location_denied">La ubicación está desactivada. Actívala para Atlas Map en los ajustes de tu teléfono.</string>
+    <string name="car_location_body">Orestro Maps la necesita para mostrar dónde estás y darte indicaciones</string>
+    <string name="car_location_denied">La ubicación está desactivada. Actívala para Orestro Maps en los ajustes de tu teléfono.</string>
     <string name="settings_page_transitions">Transiciones de página</string>
     <string name="settings_page_transitions_hint">Anima las páginas y los paneles inferiores al abrirse y cerrarse, y muestra una vista previa de la página anterior al deslizar para volver.</string>
     <string name="place_avoid_label">Evitar</string>
@@ -1321,18 +1321,18 @@
     <string name="settings_map_names_local_english">Local e inglés</string>
     <string name="settings_map_names_hint">Los nombres romanizados se generan a máquina donde OpenStreetMap no tiene nombre en inglés, y se leen mal en hebreo y en otros alfabetos. El idioma de la app y la voz no cambian.</string>
     <string name="settings_project">Proyecto</string>
-    <string name="settings_project_hint">La web tiene la presentación y la página de prensa. El código fuente, los informes de errores y las discusiones están en GitHub.</string>
-    <string name="settings_project_github_button">Vela en GitHub</string>
+    <string name="settings_project_hint">Consulta el sitio web para saber más sobre Orestro Maps. En GitHub puedes ver el código fuente y notificar errores.</string>
+    <string name="settings_project_github_button">GitHub</string>
     <string name="mapvm_rechecking_connection">Comprobando la conexión…</string>
     <string name="mapvm_back_online">Conexión recuperada</string>
-    <string name="mapvm_still_offline">Sigues sin conexión. Atlas Map lo notará en cuanto vuelva.</string>
+    <string name="mapvm_still_offline">Sigues sin conexión. Orestro Maps lo notará en cuanto vuelva.</string>
     <string name="search_offline_recheck">Sin conexión. Toca para volver a comprobar</string>
     <string name="settings_turn_declutter">Simplificar el mapa en los giros</string>
     <string name="settings_turn_declutter_hint">Mientras el mapa gira en una curva, solo quedan los nombres de las calles. Los lugares, las señales y las cámaras vuelven en cuanto se estabiliza. Mantiene los giros fluidos en teléfonos más lentos.</string>
     <string name="settings_softkeys">Teclas de función físicas</string>
     <string name="settings_softkeys_hint">Acerca y aleja el mapa con las dos teclas de función del teléfono. Solo en teléfonos con teclado.</string>
     <string name="settings_softkeys_calibrate">Calibrar teclas de función</string>
-    <string name="settings_softkeys_calibrate_hint">Si las teclas de función no hacen zoom, toca aquí y pulsa la tecla de función izquierda y luego la derecha para que Vela aprenda sus códigos.</string>
+    <string name="settings_softkeys_calibrate_hint">Si las teclas de función no hacen zoom, toca aquí y pulsa la tecla de función izquierda y luego la derecha para que Orestro Maps aprenda sus códigos.</string>
     <string name="map_zoom_mode_hint">Zoom:  ◀ alejar   ·   acercar ▶      ATRÁS para salir</string>
     <string name="map_move_mode_hint">Mover mapa:  ◀ ▲ ▼ ▶      ATRÁS para salir</string>
     <string name="softkey_zoom_menu">Zoom (◀ − ▶ +)</string>
@@ -1382,10 +1382,10 @@
     <string name="settings_area_confirm_region_outlines">Descargar también %1$s para tener rutas, lugares y mapa sin conexión más allá de esta zona: unos %2$s, más unos %3$s de contornos de edificios. Solo se descargan como región completa.</string>
     <string name="settings_region_updated_on">actualizado el %1$s</string>
     <string name="settings_auto_parking">Guardar dónde aparco</string>
-    <string name="settings_auto_parking_hint">Tras un trayecto, el sitio se guarda solo cuando te alejas a pie del coche, cuando Android Auto se desconecta o cuando sales de Atlas Map en tu destino.</string>
+    <string name="settings_auto_parking_hint">Tras un trayecto, el sitio se guarda solo cuando te alejas a pie del coche, cuando Android Auto se desconecta o cuando sales de Orestro Maps en tu destino.</string>
     <string name="settings_auto_parking_bt">También cuando se desconecta el Bluetooth del coche</string>
-    <string name="settings_auto_parking_bt_hint">Pide el permiso de dispositivos cercanos, para distinguir tu coche de unos auriculares, y la ubicación todo el tiempo, para funcionar con Atlas Map cerrada.</string>
-    <string name="settings_auto_parking_bt_denied">Sin el permiso de dispositivos cercanos, Atlas Map no puede distinguir el Bluetooth de tu coche del de unos auriculares.</string>
+    <string name="settings_auto_parking_bt_hint">Pide el permiso de dispositivos cercanos, para distinguir tu coche de unos auriculares, y la ubicación todo el tiempo, para funcionar con Orestro Maps cerrada.</string>
+    <string name="settings_auto_parking_bt_denied">Sin el permiso de dispositivos cercanos, Orestro Maps no puede distinguir el Bluetooth de tu coche del de unos auriculares.</string>
     <string name="settings_smooth_zoom">Zoom suave</string>
     <string name="settings_smooth_zoom_hint">Pellizcar hace zoom a cualquier velocidad y sigue deslizándose tras un gesto rápido. Desactivado: los gestos anteriores.</string>
     <string name="settings_keep_north_up">Mantener el norte arriba</string>
@@ -1398,10 +1398,10 @@
     <string name="settings_start_view_place">Un lugar que elijo</string>
     <string name="settings_start_view_use_current">Usar la vista actual del mapa</string>
     <string name="settings_start_view_drive">Modo conducción</string>
-    <string name="settings_start_view_hint">Dónde está el mapa al abrir Atlas Map. El modo conducción es el mapa solo, con la disposición de un trayecto, para un móvil o una tableta en soporte. Un enlace de otra app sigue abriéndose en su propio lugar.</string>
+    <string name="settings_start_view_hint">Dónde está el mapa al abrir Orestro Maps. El modo conducción es el mapa solo, con la disposición de un trayecto, para un móvil o una tableta en soporte. Un enlace de otra app sigue abriéndose en su propio lugar.</string>
     <string name="driving_mode">Modo conducción</string>
     <string name="driving_mode_leave">Salir del modo conducción</string>
-    <string name="settings_start_view_saved">Atlas Map se abrirá en esta vista.</string>
+    <string name="settings_start_view_saved">Orestro Maps se abrirá en esta vista.</string>
     <string name="settings_car_speed">Tu velocidad en la pantalla del coche</string>
     <string name="settings_car_speed_hint">Desactivado, la pantalla del coche muestra solo el límite señalizado; el coche tiene su propio velocímetro.</string>
     <string name="settings_car_lanes">Guía de carriles en la pantalla del coche</string>
@@ -1458,10 +1458,10 @@
     <string name="nav_back_to_route_behind">La ruta está a %1$s detrás de ti</string>
     <string name="nav_back_to_route_away">La ruta está a %1$s</string>
     <string name="nav_voice_button">Indicaciones habladas: activadas, solo alertas o desactivadas</string>
-    <string name="welcome_feature_private_body">Sin cuenta, sin anuncios, sin analíticas y sin servidor de Vela.</string>
+    <string name="welcome_feature_private_body">Sin cuenta, sin anuncios, sin analíticas y sin servidor de Orestro Maps.</string>
     <string name="welcome_continue">Continuar</string>
     <string name="welcome_cameras_title">Cámaras de matrículas</string>
-    <string name="welcome_cameras_intro">Este distintivo marca en el mapa un lector de matrículas Flock u otro. Vela también puede:</string>
+    <string name="welcome_cameras_intro">Este distintivo marca en el mapa un lector de matrículas Flock u otro. Orestro Maps también puede:</string>
     <string name="camera_badge_plate">Marcador de cámara de matrículas</string>
     <string name="camera_badge_speed">Marcador de radar</string>
     <string name="welcome_cameras_avoid">Evitarlas en la ruta</string>
@@ -1507,7 +1507,7 @@
     <string name="car_setting_lanes">Guía de carriles</string>
     <string name="map_parking_auto_saved">Guardado dónde aparcaste</string>
     <string name="settings_google_uses">Para qué se usa Google</string>
-    <string name="settings_google_uses_hint">Desactiva uno y Vela deja de pedírselo a Google. Cada interruptor también tiene su propia página.</string>
+    <string name="settings_google_uses_hint">Desactiva uno y Orestro Maps deja de pedírselo a Google. Cada interruptor también tiene su propia página.</string>
     <string name="settings_google_uses_traffic">Tráfico y rutas</string>
     <string name="settings_maps_links_owned">Un enlace en gris o que se vuelve a desactivar solo lo tiene asignado Google Maps o la app de Google. Primero desactiva Abrir enlaces compatibles en los ajustes de Abrir de forma predeterminada de esa app.</string>
     <string name="list_show_on_map">Mostrar en el mapa</string>
@@ -1525,7 +1525,7 @@
     <string name="measure_hint">Toca el mapa para medir de punto a punto</string>
     <string name="measure_total_leg">%1$s en total · último tramo %2$s</string>
     <string name="settings_backup_title">Copia de seguridad de ajustes</string>
-    <string name="settings_backup_hint">Guarda los ajustes de Vela en un archivo o restáuralos en otro dispositivo: tema, mapa, unidades, navegación, voz, privacidad, la fuente de la interfaz y, si quieres, Casa, Trabajo y tus otros lugares. Importar reemplaza lo que contiene el archivo y reinicia Vela.</string>
+    <string name="settings_backup_hint">Guarda los ajustes de Orestro Maps en un archivo o restáuralos en otro dispositivo: tema, mapa, unidades, navegación, voz, privacidad, la fuente de la interfaz y, si quieres, Casa, Trabajo y tus otros lugares. Importar reemplaza lo que contiene el archivo y reinicia Orestro Maps.</string>
     <string name="settings_backup_export_title">Exportar ajustes</string>
     <string name="settings_backup_places">Incluir lugares</string>
     <string name="settings_backup_places_on_hint">Casa y Trabajo, rutas guardadas, historial de búsqueda, el aparcamiento, dónde se abre el mapa y los accesos directos a trayectos van en el archivo. Guárdalo para ti: muestra dónde vives y adónde vas.</string>
@@ -1533,14 +1533,14 @@
     <string name="settings_backup_exported">Ajustes guardados en el archivo.</string>
     <string name="settings_backup_write_error">No se pudieron guardar los ajustes.</string>
     <string name="settings_backup_empty">Ese archivo no contiene ajustes.</string>
-    <string name="settings_backup_wrong_file">Ese no es un archivo de ajustes de Vela.</string>
-    <string name="settings_backup_too_new">Ese archivo de ajustes es de una versión más nueva de Vela. Actualiza Vela y luego impórtalo.</string>
+    <string name="settings_backup_wrong_file">Ese no es un archivo de ajustes de Orestro Maps.</string>
+    <string name="settings_backup_too_new">Ese archivo de ajustes es de una versión más nueva de Orestro Maps. Actualiza Orestro Maps y luego impórtalo.</string>
     <string name="settings_backup_confirm_title">¿Reemplazar tus ajustes?</string>
     <string name="settings_backup_confirm_ok">Reemplazar y reiniciar</string>
     <plurals name="settings_backup_confirm_text">
-        <item quantity="one">Tus ajustes pasan a ser los del archivo (%1$d ajuste guardado). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Vela se reinicia.</item>
-        <item quantity="many">Tus ajustes pasan a ser los del archivo (%1$d ajustes guardados). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Vela se reinicia.</item>
-        <item quantity="other">Tus ajustes pasan a ser los del archivo (%1$d ajustes guardados). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Vela se reinicia.</item>
+        <item quantity="one">Tus ajustes pasan a ser los del archivo (%1$d ajuste guardado). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Orestro Maps se reinicia.</item>
+        <item quantity="many">Tus ajustes pasan a ser los del archivo (%1$d ajustes guardados). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Orestro Maps se reinicia.</item>
+        <item quantity="other">Tus ajustes pasan a ser los del archivo (%1$d ajustes guardados). Cualquier ajuste que el archivo dejó en su valor predeterminado vuelve a ese valor. Después Orestro Maps se reinicia.</item>
     </plurals>
     <string name="settings_takeout_list_default">Lista importada</string>
     <string name="settings_takeout_progress">Buscando el lugar %1$d de %2$d</string>
@@ -1566,15 +1566,15 @@
         <item quantity="other">%1$d lugares necesitan Google para buscarse, así que no se creó %2$s.</item>
     </plurals>
     <string name="settings_takeout_busy">Aún se está importando una lista; espera a que termine.</string>
-    <string name="mapvm_export_list_subject">Lista de Vela: %1$s</string>
+    <string name="mapvm_export_list_subject">Lista de Orestro Maps: %1$s</string>
     <string name="mapvm_export_list_chooser">Exportar lista</string>
     <string name="settings_map_look">Aspecto del mapa</string>
-    <string name="settings_map_look_liberty">Atlas Map</string>
+    <string name="settings_map_look_liberty">Orestro Maps</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
-    <string name="settings_map_look_hint">Vela es el estilo Liberty de OpenFreeMap con los colores, iconos y anchos de calle propios de Vela. Los otros son Bright, Positron, Fiord y Black (su estilo Dark) de OpenFreeMap tal cual; Fiord y Black son oscuros sea cual sea el tema.</string>
+    <string name="settings_map_look_hint">Orestro Maps es el estilo Liberty de OpenFreeMap con los colores, iconos y anchos de calle propios de Vela. Los otros son Bright, Positron, Fiord y Black (su estilo Dark) de OpenFreeMap tal cual; Fiord y Black son oscuros sea cual sea el tema.</string>
     <string name="settings_map_buttons">Botones del mapa</string>
     <string name="settings_map_buttons_round">Redondos</string>
     <string name="settings_map_buttons_square">Cuadrados</string>
@@ -1621,38 +1621,38 @@
     <string name="nav_bridge_open_ahead">El puente de más adelante está abierto</string>
     <string name="nav_bridge_opening_ahead">Puente más adelante: apertura prevista a las %1$s</string>
     <string name="settings_android_auto">Android Auto</string>
-    <string name="settings_hub_android_auto_sub">Atlas Map en la pantalla de tu coche</string>
+    <string name="settings_hub_android_auto_sub">Orestro Maps en la pantalla de tu coche</string>
     <string name="car_alt_title">Alternativas a Android Auto</string>
-    <string name="car_alt_body">Libre y de código abierto. Muestra Atlas Map en la pantalla de tu coche en lugar de Android Auto.</string>
+    <string name="car_alt_body">Libre y de código abierto. Muestra Orestro Maps en la pantalla de tu coche en lugar de Android Auto.</string>
     <string name="car_alt_suggested">Recomendada. %1$s</string>
     <string name="car_alt_gearslip">Hecha junto a Vela. Libre y de código abierto.</string>
     <string name="car_alt_aare">Libre y de código abierto. Puede obtener el certificado que piden muchos coches de 2020 en adelante, aproximadamente.</string>
     <string name="car_alt_graphene_auto">Gearslip adaptada a GrapheneOS, sin informes de uso.</string>
     <string name="car_alt_mycar">Gearslip con funciones extra.</string>
-    <string name="car_check_listing_title">Hacer que Android Auto muestre Atlas Map</string>
+    <string name="car_check_listing_title">Hacer que Android Auto muestre Orestro Maps</string>
     <string name="car_check_king_title">King Installer</string>
-    <string name="car_check_king_body">Puede instalar Atlas Map para que Android Auto la muestre. Funciona, pero requiere varios pasos, y una actualización puede obligar a repetirlos.</string>
+    <string name="car_check_king_body">Puede instalar Orestro Maps para que Android Auto la muestre. Funciona, pero requiere varios pasos, y una actualización puede obligar a repetirlos.</string>
     <string name="car_check_auto_yes">Android Auto está instalado</string>
     <string name="car_check_auto_no">Android Auto no está instalado</string>
-    <string name="car_check_auto_no_body">Instálalo desde Play Store para usar Atlas Map en la pantalla de tu coche.</string>
-    <string name="car_check_record_yes">La instalación de Atlas Map consta como hecha por Play</string>
-    <string name="car_check_record_no">La instalación de Atlas Map no consta como hecha por Play</string>
+    <string name="car_check_auto_no_body">Instálalo desde Play Store para usar Orestro Maps en la pantalla de tu coche.</string>
+    <string name="car_check_record_yes">La instalación de Orestro Maps consta como hecha por Play</string>
+    <string name="car_check_record_no">La instalación de Orestro Maps no consta como hecha por Play</string>
     <string name="car_check_record_yes_body">Android Auto solo muestra las apps de navegación instaladas por Play, y Android cuenta esta instalación como una de ellas.</string>
     <string name="car_check_record_body">Android Auto solo muestra las apps de navegación instaladas por Play. Una instalación con King Installer cuenta como tal.</string>
     <string name="car_check_guide">Leer la guía de configuración</string>
-    <string name="car_check_manual">Pasos que Atlas Map no puede comprobar</string>
+    <string name="car_check_manual">Pasos que Orestro Maps no puede comprobar</string>
     <string name="car_check_unknown_title">Fuentes desconocidas en Android Auto</string>
-    <string name="car_check_unknown_body">En los ajustes de Android Auto, toca Versión diez veces y activa Fuentes desconocidas en Ajustes para desarrolladores, en el menú. Atlas Map no puede ver si está activado.</string>
+    <string name="car_check_unknown_body">En los ajustes de Android Auto, toca Versión diez veces y activa Fuentes desconocidas en Ajustes para desarrolladores, en el menú. Orestro Maps no puede ver si está activado.</string>
     <string name="car_check_updates_title">Actualizaciones</string>
-    <string name="car_check_updates_body">Una actualización instalada desde Vela deshace ese registro, así que Vela retiene las actualizaciones. En su lugar ofrece el archivo, para instalarlo con la misma herramienta.</string>
-    <string name="car_check_sandboxed_title">Android Auto no mostrará Atlas Map en este móvil</string>
+    <string name="car_check_updates_body">Una actualización instalada desde Orestro Maps deshace ese registro, así que Orestro Maps retiene las actualizaciones. En su lugar ofrece el archivo, para instalarlo con la misma herramienta.</string>
+    <string name="car_check_sandboxed_title">Android Auto no mostrará Orestro Maps en este móvil</string>
     <string name="car_check_sandboxed_body">Con Google Play funcionando como una app normal, Android Auto solo muestra las apps de navegación que Google permite, se hayan instalado como se hayan instalado.</string>
     <string name="car_check_no_play_title">Android Auto no puede funcionar en este móvil</string>
     <string name="car_check_no_play_body">Necesita los servicios de Google Play.</string>
-    <string name="car_prompt_title">Atlas Map en tu coche</string>
-    <string name="car_prompt_body_not_recorded">Android Auto no mostrará Atlas Map tal como está instalada ahora. Volver a instalar Atlas Map con King Installer puede solucionarlo, y Ajustes ▸ Android Auto explica cómo. %1$s, una alternativa libre y de código abierto a Android Auto, también puede mostrar Atlas Map en la pantalla de tu coche.</string>
-    <string name="car_prompt_body_sandboxed">Android Auto no mostrará Atlas Map en este móvil. %1$s, una alternativa libre y de código abierto a Android Auto, puede mostrarla en la pantalla de tu coche.</string>
-    <string name="car_prompt_body_no_play">Android Auto no puede funcionar en este móvil sin los servicios de Google Play. %1$s, una alternativa libre y de código abierto a Android Auto, puede mostrar Atlas Map en la pantalla de tu coche.</string>
+    <string name="car_prompt_title">Orestro Maps en tu coche</string>
+    <string name="car_prompt_body_not_recorded">Android Auto no mostrará Orestro Maps tal como está instalada ahora. Volver a instalar Orestro Maps con King Installer puede solucionarlo, y Ajustes ▸ Android Auto explica cómo. %1$s, una alternativa libre y de código abierto a Android Auto, también puede mostrar Orestro Maps en la pantalla de tu coche.</string>
+    <string name="car_prompt_body_sandboxed">Android Auto no mostrará Orestro Maps en este móvil. %1$s, una alternativa libre y de código abierto a Android Auto, puede mostrarla en la pantalla de tu coche.</string>
+    <string name="car_prompt_body_no_play">Android Auto no puede funcionar en este móvil sin los servicios de Google Play. %1$s, una alternativa libre y de código abierto a Android Auto, puede mostrar Orestro Maps en la pantalla de tu coche.</string>
     <string name="car_prompt_open">Muéstramelo</string>
     <string name="settings_hub_backup_sub">Pasa tus ajustes a otro móvil</string>
     <string name="settings_zoom_key_in">Tecla para acercar</string>
@@ -1711,7 +1711,7 @@
     <string name="toll_warn_continue">Continuar</string>
     <string name="toll_warn_dont_ask">No volver a preguntar</string>
     <string name="settings_fused_position">FreeFused</string>
-    <string name="settings_fused_position_hint">La guía combina la posición GPS con la velocidad y el rumbo que mide el GPS, así se ignora un salto causado por un edificio alto. Desactivado, sigue la posición GPS sin filtrar, como hacía Vela antes.</string>
+    <string name="settings_fused_position_hint">La guía combina la posición GPS con la velocidad y el rumbo que mide el GPS, así se ignora un salto causado por un edificio alto. Desactivado, sigue la posición GPS sin filtrar, como hacía Orestro Maps antes.</string>
     <string name="settings_zoom_to_turn">Alejar hasta el próximo giro</string>
     <string name="settings_zoom_to_turn_hint">El mapa se aleja hasta que el próximo giro queda justo bajo la tarjeta de giro, se orienta hacia un giro que está a un lado y vuelve a acercarse cuando te aproximas. Pensado para tramos largos entre giros; los nombres de calles y los semáforos no se ven desde tan lejos. También en la pantalla del coche.</string>
     <string name="settings_zoom_to_turn_floor">Alejar como máximo hasta</string>
@@ -1772,7 +1772,7 @@
     <string name="car_phone_group">En el teléfono</string>
     <string name="car_phone_map_setting">Mostrar también el mapa en el teléfono</string>
     <string name="car_phone_map_setting_hint">Desactivado, el teléfono muestra el siguiente giro en lugar de su mapa mientras haya una pantalla de coche conectada, y el mapa del coche va más fluido.</string>
-    <string name="car_phone_title">Atlas Map está en la pantalla de tu coche</string>
+    <string name="car_phone_title">Orestro Maps está en la pantalla de tu coche</string>
     <string name="car_phone_show_map">Mostrar el mapa aquí</string>
     <string name="settings_faster_offer_smaller">Ofrecer igualmente ahorros menores</string>
 </resources>

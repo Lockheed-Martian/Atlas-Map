@@ -116,7 +116,7 @@ internal fun PrivacySettingsScreen(vm: app.vela.ui.map.MapViewModel, onBack: () 
                     context.startActivity(
                         android.content.Intent(
                             android.content.Intent.ACTION_VIEW,
-                            android.net.Uri.parse(app.vela.core.config.VelaLinks.privacy()),
+                            android.net.Uri.parse(app.vela.ui.ProjectLinks.PRIVACY),
                         ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 }

@@ -9036,7 +9036,7 @@ class MapViewModel @Inject constructor(
         if (places.isEmpty()) return null
         return runCatching {
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
-            val file = java.io.File(dir, "vela-saved-places.json")
+            val file = java.io.File(dir, "orestro-maps-saved-places.json")
             file.writeText(savedStore.exportJson())
             val uri = androidx.core.content.FileProvider.getUriForFile(
                 appContext, "${appContext.packageName}.fileprovider", file,
@@ -9059,7 +9059,7 @@ class MapViewModel @Inject constructor(
         if (lists.isEmpty()) return null
         return runCatching {
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
-            val file = java.io.File(dir, "vela-lists.json")
+            val file = java.io.File(dir, "orestro-maps-lists.json")
             file.writeText(listStore.exportJson())
             val uri = androidx.core.content.FileProvider.getUriForFile(
                 appContext, "${appContext.packageName}.fileprovider", file,
@@ -9083,7 +9083,7 @@ class MapViewModel @Inject constructor(
         return runCatching {
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
             val safe = list.name.replace(Regex("[^A-Za-z0-9 _-]"), "").trim().replace(' ', '-').take(40).ifEmpty { "list" }
-            val file = java.io.File(dir, "vela-list-$safe.json")
+            val file = java.io.File(dir, "orestro-maps-list-$safe.json")
             file.writeText(body)
             val uri = androidx.core.content.FileProvider.getUriForFile(
                 appContext, "${appContext.packageName}.fileprovider", file,
@@ -9297,7 +9297,7 @@ class MapViewModel @Inject constructor(
         return runCatching {
             val names = app.vela.core.replay.TripShareBatch.entryNames(kept.map { tripStamp(it.first.startedAt) })
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
-            val file = java.io.File(dir, "vela-trips-${tripStamp(System.currentTimeMillis())}.zip")
+            val file = java.io.File(dir, "orestro-maps-trips-${tripStamp(System.currentTimeMillis())}.zip")
             // Each trip's nav trace goes beside it, trimmed to the frames of the kept fixes.
             val entries = names.zip(kept).flatMap { (name, k) ->
                 val trace = app.vela.diag.NavTrace.tripTrace(appContext, k.first.id)?.let {
@@ -9343,7 +9343,7 @@ class MapViewModel @Inject constructor(
         val (entries, trips, fixes) = fullTripsZip(metas) ?: return null
         return runCatching {
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
-            val file = java.io.File(dir, "vela-trips-${tripStamp(System.currentTimeMillis())}-full.zip")
+            val file = java.io.File(dir, "orestro-maps-trips-${tripStamp(System.currentTimeMillis())}-full.zip")
             app.vela.core.replay.TripShareBatch.writeZip(entries, file.outputStream())
             val uri = androidx.core.content.FileProvider.getUriForFile(
                 appContext, "${appContext.packageName}.fileprovider", file,
@@ -9369,10 +9369,10 @@ class MapViewModel @Inject constructor(
     }
 
     /** The file name the picked trips' full traces are saved under. */
-    fun tripsFullFileName(): String = "vela-trips-${tripStamp(System.currentTimeMillis())}-full.zip"
+    fun tripsFullFileName(): String = "orestro-maps-trips-${tripStamp(System.currentTimeMillis())}-full.zip"
 
     /** The file name a trip's full trace is shared and saved under. */
-    fun tripFullFileName(meta: app.vela.replay.TripMeta): String = "vela-trip-${tripStamp(meta.startedAt)}-full.csv"
+    fun tripFullFileName(meta: app.vela.replay.TripMeta): String = "orestro-maps-trip-${tripStamp(meta.startedAt)}-full.csv"
 
     /** Write a trip's full trace into [uri], a file the user picked with the system's save
      *  dialog (Downloads, say): the phone keeps it, nothing is sent anywhere. False when the
@@ -9441,9 +9441,9 @@ class MapViewModel @Inject constructor(
     fun shareScrubbedTripIntent(report: app.vela.core.replay.TripScrub.Report, startedAt: Long? = null): android.content.Intent? =
         runCatching {
             val dir = java.io.File(appContext.cacheDir, "export").apply { mkdirs() }
-            // Named by the drive's date and time (user 2026-09-13: "vela-trip-shared.csv" says
+            // Named by the drive's date and time (user 2026-09-13: "orestro-maps-trip-shared.csv" says
             // nothing), never by its label or destination, which the scrub removed from the body.
-            val file = java.io.File(dir, "vela-trip-${startedAt?.let { tripStamp(it) } ?: "shared"}.csv")
+            val file = java.io.File(dir, "orestro-maps-trip-${startedAt?.let { tripStamp(it) } ?: "shared"}.csv")
             file.writeText(report.csv)
             val uri = androidx.core.content.FileProvider.getUriForFile(
                 appContext, "${appContext.packageName}.fileprovider", file,

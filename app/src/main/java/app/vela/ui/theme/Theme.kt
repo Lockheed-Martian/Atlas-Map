@@ -77,7 +77,7 @@ private fun androidx.compose.material3.ColorScheme.onTrueBlack() = copy(
 )
 
 /**
- * App theme. Atlas Map’s light and dark schemes by default; Material You dynamic
+ * App theme. Orestro Maps’ light and dark schemes by default; Material You dynamic
  * color (issue #15) when the user opts in via Settings -> Appearance ([DynamicColor]).
  *
  * The dynamic scheme is sanity-checked before use: on some ROMs (observed on GrapheneOS)

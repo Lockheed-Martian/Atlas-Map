@@ -16,7 +16,7 @@
     <string name="settings_follow_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
-    <string name="settings_appearance_hint">仅对 Atlas Map 生效。</string>
+    <string name="settings_appearance_hint">仅对 Orestro Maps 生效。</string>
     <string name="settings_dynamic_color">Material You 配色</string>
     <string name="settings_dynamic_color_hint">根据您的壁纸为按钮和强调元素着色。地图保持中性配色。</string>
     <string name="settings_map_style">地图样式</string>
@@ -85,11 +85,11 @@
     <string name="settings_transit_layer">突出显示公交线路</string>
     <string name="settings_transit_layer_hint">如果开放公交数据提供线路颜色，则在地图上以各自颜色绘制铁路和地铁线路。</string>
     <string name="settings_read_all_reviews">“阅读全部评价”按钮</string>
-    <string name="settings_read_all_reviews_hint">添加“阅读全部评价”按钮，在应用内打开 Google 的完整评价页面，包含全部评价。关闭后仅显示 Atlas Map 自己的评价列表。</string>
+    <string name="settings_read_all_reviews_hint">添加“阅读全部评价”按钮，在应用内打开 Google 的完整评价页面，包含全部评价。关闭后仅显示 Orestro Maps 自己的评价列表。</string>
     <string name="settings_buildings_3d">3D 建筑</string>
     <string name="settings_buildings_3d_hint">地图倾斜并近距离缩放时显示立体建筑。关闭后，旧手机上平移地图会更流畅。</string>
     <string name="settings_show_reviews">显示评价</string>
-    <string name="settings_show_reviews_hint">关闭后，地点页面不显示评价，Atlas Map 也不会去获取。</string>
+    <string name="settings_show_reviews_hint">关闭后，地点页面不显示评价，Orestro Maps 也不会去获取。</string>
     <string name="settings_load_photos">加载照片</string>
     <string name="settings_load_photos_hint">关闭后，地点页面不显示照片，也不会为其下载任何内容。节省流量。</string>
     <string name="settings_hide_adult">隐藏成人类别</string>
@@ -97,7 +97,7 @@
     <string name="settings_hide_external_links">隐藏网站和外部链接</string>
     <string name="settings_hide_external_links_hint">开启后，地点页面不显示网站、街景以及预订/预约/下单按钮（不会打开任意外部网站）。</string>
     <string name="settings_offline">离线地图</string>
-    <string name="settings_offline_hint">两种方式让 Vela 离线可用：保存您所在的区域应对短途出行，或在下方下载整个州或国家用于长途出行。</string>
+    <string name="settings_offline_hint">两种方式让 Orestro Maps 离线可用：保存您所在的区域应对短途出行，或在下方下载整个州或国家用于长途出行。</string>
     <string name="settings_offline_map_area">本地区域</string>
     <string name="settings_offline_download_viewport">下载当前查看的区域</string>
     <string name="settings_offline_download_viewport_hint">保存您正在查看的地图及其道路和地址，没有信号时该区域也能正常使用。</string>
@@ -128,10 +128,10 @@
     <string name="settings_no_saved_places">暂无已保存的地点</string>
     <string name="settings_export">导出</string>
     <string name="settings_import">导入</string>
-    <string name="settings_data_privacy_hint">Vela 直接从本设备访问 Google 的公开接口：无后端、无账号、无 API 密钥。Google 能看到您的 IP、搜索词和地图区域，但不知道您是谁。</string>
+    <string name="settings_data_privacy_hint">Orestro Maps 直接从本设备访问 Google 的公开接口：无后端、无账号、无 API 密钥。Google 能看到您的 IP、搜索词和地图区域，但不知道您是谁。</string>
     <string name="settings_privacy_button">Google 会收到哪些数据</string>
     <string name="settings_diagnostics">诊断</string>
-    <string name="settings_diagnostics_hint">默认关闭。开启后，Atlas Map 会在本地保留一份简短日志，可导出并交给开发者。不会上传任何内容，关闭即清除日志。</string>
+    <string name="settings_diagnostics_hint">默认关闭。开启后，Orestro Maps 会在本地保留一份简短日志，可导出并交给开发者。不会上传任何内容，关闭即清除日志。</string>
     <string name="settings_share_diagnostics">分享诊断信息</string>
     <string name="settings_diag_nothing">尚未记录任何内容。先使用应用，再导出。</string>
     <string name="settings_diag_export">导出调试记录</string>
@@ -145,23 +145,23 @@
     <string name="settings_trip_delete">删除行程</string>
     <string name="settings_no_trips_hint">尚未记录任何行程。开启后进行一次导航，行程就会显示在这里供回放。</string>
     <string name="settings_trip_consent_title">保存您的行程？</string>
-    <string name="settings_trip_consent_body">Atlas Map 将在本机记录每次导航的 GPS 轨迹，这样无需再跑一趟即可回放行程用于测试。它比诊断信息更敏感（会记录您的确切路线），但只保存在手机上，绝不上传。可随时关闭。</string>
+    <string name="settings_trip_consent_body">Orestro Maps 将在本机记录每次导航的 GPS 轨迹，这样无需再跑一趟即可回放行程用于测试。它比诊断信息更敏感（会记录您的确切路线），但只保存在手机上，绝不上传。可随时关闭。</string>
     <string name="settings_turn_on">开启</string>
     <string name="settings_cancel">取消</string>
-    <string name="settings_crash_hint">Atlas Map 最近意外退出。发送崩溃报告（堆栈跟踪）有助于修复问题。它是纯文本文件，不含个人数据。</string>
+    <string name="settings_crash_hint">Orestro Maps 最近意外退出。发送崩溃报告（堆栈跟踪）有助于修复问题。它是纯文本文件，不含个人数据。</string>
     <string name="settings_crash_export">导出崩溃报告</string>
     <string name="settings_crash_discard">丢弃</string>
     <string name="settings_crash_diag_offer">诊断功能处于关闭状态，因此没有记录到事发前的信息。开启后如再次发生可捕获更多细节。</string>
     <string name="settings_crash_enable_diag">开启诊断</string>
     <string name="settings_diag_consent_title">开启诊断？</string>
-    <string name="settings_diag_consent_body">Atlas Map 将在本地保留一份关于您的搜索、路线和错误的简短日志。除非您点按“导出”并选择发送位置，否则它绝不离开手机。可随时关闭以清除日志。</string>
+    <string name="settings_diag_consent_body">Orestro Maps 将在本地保留一份关于您的搜索、路线和错误的简短日志。除非您点按“导出”并选择发送位置，否则它绝不离开手机。可随时关闭以清除日志。</string>
     <string name="settings_about">关于</string>
-    <string name="settings_about_hint">Vela 是一款去谷歌化的地图客户端：底图来自开放图块，兴趣点、路线和路况预计时间来自对 Google 的抓取，语音使用在手机上运行的 Piper 语音。GPLv3 许可。无需 Play 服务。</string>
+    <string name="settings_about_hint">Orestro Maps 是一款去谷歌化的地图客户端：底图来自开放图块，兴趣点、路线和路况预计时间来自对 Google 的抓取，语音使用在手机上运行的 Piper 语音。GPLv3 许可。无需 Play 服务。</string>
     <string name="settings_support">支持</string>
     <string name="settings_support_hint">Vela 免费且无广告。如果它对您有用，捐助能帮助开发继续下去。完全自愿。</string>
     <string name="settings_support_button">支持 Vela</string>
     <string name="settings_version">版本</string>
-    <string name="settings_version_line">Atlas Map %1$s（构建 %2$d）</string>
+    <string name="settings_version_line">Orestro Maps %1$s（构建 %2$d）</string>
     <!-- format -->
     <string name="settings_collapse">收起</string>
     <string name="settings_expand">展开</string>
@@ -404,7 +404,7 @@
     <string name="welcome_feature_open_source_title">免费且开源</string>
     <string name="welcome_feature_open_source_body">GPLv3 许可，为 GrapheneOS 及其他去谷歌手机打造。</string>
     <string name="welcome_get_started">开始使用</string>
-    <string name="welcome_donate_title">喜欢 Vela 吗？</string>
+    <string name="welcome_donate_title">喜欢 Orestro Maps 吗？</string>
     <string name="welcome_donate_body">Vela 免费且无广告，靠微薄的经费开发。如果它对您有用，一笔小额的一次性捐助能帮助它走下去。完全自愿，而且只会问这一次。设置中也始终有“支持”入口。</string>
     <string name="welcome_donate_confirm">支持 Vela</string>
     <string name="welcome_donate_dismiss">以后再说</string>
@@ -447,10 +447,10 @@
     <string name="mapvm_no_track_to_replay">该行程没有可回放的轨迹</string>
     <string name="mapvm_replaying">正在回放 %1$s…</string>
     <!-- format -->
-    <string name="mapvm_export_saved_subject">Atlas Map 已保存的地点（%1$d）</string>
+    <string name="mapvm_export_saved_subject">Orestro Maps 已保存的地点（%1$d）</string>
     <!-- format -->
     <string name="mapvm_export_saved_chooser">导出已保存的地点</string>
-    <string name="mapvm_export_trip_subject">Atlas Map 行程：%1$s（%2$d 个点）</string>
+    <string name="mapvm_export_trip_subject">Orestro Maps 行程：%1$s（%2$d 个点）</string>
     <!-- format -->
     <string name="mapvm_share_trip_chooser">分享行程</string>
     <string name="mapvm_voice_sample">四百米后右转，进入中山路。</string>
@@ -485,7 +485,7 @@
     <string name="navservice_notif_text_faster_available"> · 有更快路线</string>
     <string name="navservice_notif_action_end">结束</string>
     <string name="navservice_channel_name">导航</string>
-    <string name="update_available_title">Vela %1$s 已发布</string>
+    <string name="update_available_title">Orestro Maps %1$s 已发布</string>
     <string name="update_downloading">正在下载… %1$d%%</string>
     <string name="update_later">暂不</string>
     <string name="update_install">更新</string>
@@ -579,7 +579,7 @@
     <string name="settings_places_imported">已导入 %1$d 个地点</string>
     <!-- format -->
     <string name="settings_no_lists">暂无可导出的列表</string>
-    <string name="mapvm_export_lists_subject">Vela 列表（%1$d）</string>
+    <string name="mapvm_export_lists_subject">Orestro Maps 列表（%1$d）</string>
     <string name="mapvm_export_lists_chooser">导出列表</string>
     <string name="lists_empty_hint">暂无列表。点按“新建”创建一个，或从地点页面保存地点。</string>
     <plurals name="lists_place_count">
@@ -617,18 +617,18 @@
     <string name="map_asr_offer_title">语音搜索</string>
     <string name="map_asr_offer_body">下载 Vela 语音即可用语音进行搜索。它完全在您的手机上运行，不会上传任何内容。</string>
     <string name="nav_precise_title">需要精确位置</string>
-    <string name="nav_precise_body">逐向导航需要用 GPS 跟随您，因此需要精确位置权限。目前 Atlas Map 只知道您的大致范围。</string>
+    <string name="nav_precise_body">逐向导航需要用 GPS 跟随您，因此需要精确位置权限。目前 Orestro Maps 只知道您的大致范围。</string>
     <string name="nav_precise_allow">允许精确位置</string>
     <string name="nav_precise_toast">逐向导航需要精确位置</string>
     <string name="loc_off_title">位置信息已关闭</string>
-    <string name="loc_off_body">Vela 没有位置信息访问权限。您可以在系统设置中允许。</string>
+    <string name="loc_off_body">Orestro Maps 没有位置信息访问权限。您可以在系统设置中允许。</string>
     <string name="loc_off_settings">打开设置</string>
     <string name="loc_approx_title">大致位置</string>
-    <string name="loc_approx_body">Vela 只知道您的大致范围，而不是您的确切位置。地图会显示一个大圆圈而不是圆点，逐向导航也无法使用。您可以随时改用精确位置。</string>
+    <string name="loc_approx_body">Orestro Maps 只知道您的大致范围，而不是您的确切位置。地图会显示一个大圆圈而不是圆点，逐向导航也无法使用。您可以随时改用精确位置。</string>
     <string name="loc_approx_allow">允许精确位置</string>
     <string name="loc_approx_keep">保持大致位置</string>
     <string name="notif_ask_title">跳过通知？</string>
-    <string name="notif_ask_body">导航会把下一个转弯放在通知里，即使熄屏或切换应用，指示也随时可见。若不允许，指示只会显示在 Vela 内。</string>
+    <string name="notif_ask_body">导航会把下一个转弯放在通知里，即使熄屏或切换应用，指示也随时可见。若不允许，指示只会显示在 Orestro Maps 内。</string>
     <string name="notif_ask_allow">允许</string>
     <string name="notif_ask_skip">跳过</string>
     <string name="place_time_past_toast">该时间已过，已设为现在。</string>
@@ -690,7 +690,7 @@
     <string name="settings_asr_engines_hint">语音在手机上变成搜索。不上传任何内容。选择麦克风使用的引擎。</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>
     <!-- format -->
-    <string name="settings_asr_langs_whisper">Vela 支持的所有语言</string>
+    <string name="settings_asr_langs_whisper">Orestro Maps 支持的所有语言</string>
     <string name="settings_asr_langs_sensevoice">英语、汉语、日语、韩语、粤语</string>
     <string name="settings_asr_langs_moonshine">仅英语</string>
     <string name="settings_asr_active">使用中</string>
@@ -699,7 +699,7 @@
     <string name="mapscreen_filter_top_rated">4.0★</string>
     <string name="mapscreen_section_recent_searches">最近搜索</string>
     <string name="mapscreen_clear_recent_searches">清除最近搜索</string>
-    <string name="root_diag_title">帮助改进 Vela？</string>
+    <string name="root_diag_title">帮助改进 Orestro Maps？</string>
     <string name="root_diag_body">两者都保留在您的手机上。除非您导出，否则不会发送任何内容。可随时在设置中更改。</string>
     <string name="root_diag_share_title">共享诊断信息</string>
     <string name="root_diag_share_desc">搜索、路线和错误的简短本地日志。</string>
@@ -707,7 +707,7 @@
     <string name="root_diag_trips_desc">记录您的导航 GPS 轨迹，以便回放行程进行测试。更敏感：您的精确路线。</string>
     <string name="root_diag_save">保存选择</string>
     <string name="root_offline_title">离线地图</string>
-    <string name="root_offline_body">Vela 从 Google 获取地点、搜索和路线，因此在无信号时只有您已下载的区域可用。立即设置一个区域，以便在失去信号时仍有保障。</string>
+    <string name="root_offline_body">Orestro Maps 从 Google 获取地点、搜索和路线，因此在无信号时只有您已下载的区域可用。立即设置一个区域，以便在失去信号时仍有保障。</string>
     <string name="root_offline_setup">设置离线</string>
     <string name="no_browser_installed">您的设备没有浏览器</string>
     <string name="street_view_none">此处无街景图像</string>
@@ -724,9 +724,9 @@
     <string name="voice_error_title">语音搜索未能启动</string>
     <string name="voice_error_retry">重试</string>
     <string name="voice_error_model">语音模型尚未就绪。请在设置 \u2192 搜索 中重新下载。</string>
-    <string name="voice_error_permission">Vela 需要麦克风权限才能聆听。请在 Android 应用设置中授权。</string>
+    <string name="voice_error_permission">Orestro Maps 需要麦克风权限才能聆听。请在 Android 应用设置中授权。</string>
     <string name="voice_error_vad">语音模型缺少部分文件。请在设置 \u2192 搜索 中重新下载。</string>
-    <string name="voice_error_audio">这部手机未为 Vela 打开麦克风。请关闭其他正在录音的应用后重试。</string>
+    <string name="voice_error_audio">这部手机未为 Orestro Maps 打开麦克风。请关闭其他正在录音的应用后重试。</string>
     <string name="voice_error_recording">录音意外中断。请重试。</string>
     <string name="place_tab_reviews">评论</string>
     <string name="place_tab_about">简介</string>
@@ -753,7 +753,7 @@
     <string name="settings_search_none">无匹配结果</string>
     <string name="settings_app_name_title">应用名称</string>
     <string name="settings_app_name_generic">就叫“地图”</string>
-    <string name="settings_app_name_generic_hint">启动器图标显示为“地图”而不是 Atlas Map，更接近原生外观。切换后可能需要重新添加桌面快捷方式。</string>
+    <string name="settings_app_name_generic_hint">启动器图标显示为“地图”而不是 Orestro Maps，更接近原生外观。切换后可能需要重新添加桌面快捷方式。</string>
     <string name="settings_contacts_search">搜索您的联系人</string>
     <string name="settings_contacts_search_hint">输入联系人姓名时，会推荐其保存的地址，并显示头像和通讯录中的地址标签。您的联系人始终留在本机；选择后会像普通输入的查询一样查找该地址，并以联系人姓名打开。</string>
     <string name="suggestion_contact_badge">联系人</string>
@@ -798,7 +798,7 @@
     <string name="settings_map_cache_cleared">已清除地图缓存</string>
     <string name="settings_import_nothing_new">该文件中的内容均已保存。</string>
     <string name="settings_import_unreadable">无法打开该文件。</string>
-    <string name="settings_import_wrong_format">该文件中未找到任何地点。Atlas Map 可读取自己导出的文件，以及其他地图应用保存的 GPX、KML 或 GeoJSON 文件。</string>
+    <string name="settings_import_wrong_format">该文件中未找到任何地点。Orestro Maps 可读取自己导出的文件，以及其他地图应用保存的 GPX、KML 或 GeoJSON 文件。</string>
     <string name="settings_import_wrong_format_named">该 %1$s 文件中未找到任何地点。</string>
     <!-- format -->
     <string name="settings_import_no_picker">此设备没有可用的文件选择器，无法选择文件。</string>
@@ -832,7 +832,7 @@
     <string name="settings_poi_size_large">大</string>
     <string name="settings_poi_icon_size_hint">车机等低分辨率屏幕适合用“小”，默认图标在这类屏幕上会显得过大。</string>
     <string name="settings_live_rechecks">导航中刷新实时路况</string>
-    <string name="settings_live_rechecks_hint">驾驶过程中，Vela 每隔几分钟会按您当前位置向 Google 请求最新路况。这支持更快路线提示和实时到达时间，但也会让 Google 知道您在路线上的位置。关闭后：偏离路线时仍会重新规划路线。</string>
+    <string name="settings_live_rechecks_hint">驾驶过程中，Orestro Maps 每隔几分钟会按您当前位置向 Google 请求最新路况。这支持更快路线提示和实时到达时间，但也会让 Google 知道您在路线上的位置。关闭后：偏离路线时仍会重新规划路线。</string>
     <string name="settings_clear_history">清除历史记录</string>
     <string name="settings_clear_history_hint">包括最近搜索、最近地点、停车记录和已记录的行程。收藏的地点和列表会保留。</string>
     <string name="settings_clear_history_action">清除</string>
@@ -860,7 +860,7 @@
     <!-- format -->
     <string name="settings_trip_select_all">全选</string>
     <string name="settings_name_trips">保存时为每个行程命名</string>
-    <string name="settings_name_trips_hint">记录的行程结束后，Vela 会询问如何命名。默认关闭；您随时可以在下方列表中重命名行程。</string>
+    <string name="settings_name_trips_hint">记录的行程结束后，Orestro Maps 会询问如何命名。默认关闭；您随时可以在下方列表中重命名行程。</string>
     <string name="trip_name_prompt_title">为本次行程命名</string>
     <string name="trip_name_prompt_save">保存名称</string>
     <string name="trip_name_prompt_skip">暂不</string>
@@ -893,9 +893,9 @@
     <string name="whatsnew_full_notes">完整说明</string>
     <string name="settings_whatsnew">此版本的新变化</string>
     <string name="settings_whatsnew_hint">当前版本的发行说明。</string>
-    <string name="mapvm_export_trips_subject">Atlas Map 行程：%1$d 次驾驶（%2$d 个点）</string>
+    <string name="mapvm_export_trips_subject">Orestro Maps 行程：%1$d 次驾驶（%2$d 个点）</string>
     <!-- format -->
-    <string name="mapvm_export_trip_scrubbed_subject">Atlas Map 行程：%1$d 个点，两端已裁剪</string>
+    <string name="mapvm_export_trip_scrubbed_subject">Orestro Maps 行程：%1$d 个点，两端已裁剪</string>
     <!-- format -->
     <string name="mapvm_area_uses_pack">此区域的地点和地址将随%1$s一起下载</string>
     <!-- format -->
@@ -903,7 +903,7 @@
     <string name="download_notif_channel">下载</string>
     <string name="download_notif_title">正在下载%1$s</string>
     <!-- format -->
-    <string name="download_label_update">Vela 更新</string>
+    <string name="download_label_update">Orestro Maps 更新</string>
     <string name="download_label_map_data">地图数据</string>
     <string name="download_label_offline_places">离线地点</string>
     <string name="map_area_downloading">正在保存此区域供离线使用 · %1$d%%</string>
@@ -968,7 +968,7 @@
     <string name="settings_bike_safe">骑行路线优先选择自行车道和僻静街道</string>
     <string name="settings_bike_safe_hint">骑行路线会优先选择有标识的自行车路线、自行车道和居民区街道，而不是最快的道路，与 Google 规划骑行路线的方式一致。有已下载的离线地图时使用离线地图，否则联网使用开放路线服务。关闭后给出单纯最快的骑行路线。</string>
     <string name="settings_route_bar">前方路况条</string>
-    <string name="settings_route_bar_hint">地图旁的一条状栏，显示路况以及剩余路线上即将出现的情况。只显示 Vela 确实掌握的信息：拥堵、红绿灯、停车标志、铁路道口、减速带和监控摄像头。仅限竖屏。</string>
+    <string name="settings_route_bar_hint">地图旁的一条状栏，显示路况以及剩余路线上即将出现的情况。只显示 Orestro Maps 确实掌握的信息：拥堵、红绿灯、停车标志、铁路道口、减速带和监控摄像头。仅限竖屏。</string>
     <string name="settings_font">字体</string>
     <string name="settings_font_system">系统字体</string>
     <string name="settings_font_choose">选择字体文件…</string>
@@ -978,7 +978,7 @@
     <string name="settings_speeding_alert_hint">当您超过限速持续几秒后播报“您已超速”，减速后再次超速时会再播报一次。仅在已知限速（速度标记所显示的限速）的路段生效。默认关闭，需手动开启。</string>
     <string name="nav_speeding_alert">您已超速</string>
     <string name="settings_places_lookup">在 Google 上查询点按的地点</string>
-    <string name="settings_places_lookup_hint">点按某个地点会从 Google 获取它的营业时间、评价和照片，Vela 会记住匹配结果，下次点按即可立即显示。关闭后：点按的地点只显示 Vela 数据中已有的信息（名称、类型、地址、电话、网站），点按的内容不会发送给 Google。搜索和路线仍使用 Google。</string>
+    <string name="settings_places_lookup_hint">点按某个地点会从 Google 获取它的营业时间、评价和照片，Orestro Maps 会记住匹配结果，下次点按即可立即显示。关闭后：点按的地点只显示 Vela 数据中已有的信息（名称、类型、地址、电话、网站），点按的内容不会发送给 Google。搜索和路线仍使用 Google。</string>
     <string name="routing_offer_title">为%1$s下载离线导航?</string>
     <string name="routing_offer_download">下载</string>
     <string name="routing_offer_body">下载该地区的道路、地点和地图,约 %1$s。重新规划更快,没有信号也能继续导航。下载内容可在设置的离线地图中管理。</string>
@@ -1030,17 +1030,17 @@
     <string name="nav_stop_offer_remove">移除途经点</string>
     <string name="settings_google_session">Google 会话</string>
     <string name="settings_block_google_telemetry">拦截 Google 页面遥测</string>
-    <string name="settings_block_google_telemetry_hint">Atlas Map 从不允许 Google 页面发送日志 ping 或广告请求。开启此选项后，手机还会直接应答账户栏的后台请求。</string>
+    <string name="settings_block_google_telemetry_hint">Orestro Maps 从不允许 Google 页面发送日志 ping 或广告请求。开启此选项后，手机还会直接应答账户栏的后台请求。</string>
     <string name="settings_google_session_limited">目前 Google 向这部手机提供的是受限视图：每页照片更少，部分地点没有热门时段，“更多评价”也加载不出任何内容。通常过一段时间会自行恢复。全新的会话一开始也是受限的，所以新建会话很少有用。</string>
     <string name="place_limited_view">Google 目前提供的是受限视图，因此这里可能缺少热门时段和更多评价。</string>
-    <string name="settings_google_session_hint">Google 通过 Cookie 识别这部手机，因此在其有效期内 Vela 查询的内容可以被关联在一起，尽管不涉及任何姓名或账号。开始新会话可以限制这种关联。新会话在一段时间内从 Google 获得的内容会较少（评价更少，部分地点缺少热门时段）。</string>
+    <string name="settings_google_session_hint">Google 通过 Cookie 识别这部手机，因此在其有效期内 Orestro Maps 查询的内容可以被关联在一起，尽管不涉及任何姓名或账号。开始新会话可以限制这种关联。新会话在一段时间内从 Google 获得的内容会较少（评价更少，部分地点缺少热门时段）。</string>
     <string name="settings_google_session_week">每周开始新会话（推荐）</string>
     <string name="settings_google_session_day">每天开始新会话</string>
-    <string name="settings_google_session_launch">每次打开 Atlas Map 时开始新会话（最私密）</string>
+    <string name="settings_google_session_launch">每次打开 Orestro Maps 时开始新会话（最私密）</string>
     <string name="settings_google_session_launch_hint">代价：Google 会把每个会话都当作新访客，因此您大多只能得到受限视图（约五条评价，常常缺少热门时段）。地点加载会稍慢且更耗流量，因为新会话最初的响应内容会被删减，需要重新请求。Android 会在后台重启应用，因此一天之内可能产生多个新会话，而同一连接出现大量新访客可能会引来更多 Google 机器人验证。Google 仍能看到您的 IP 地址，短时间内来自同一连接的会话本来就能被关联起来。</string>
     <string name="settings_google_session_now">立即开始新会话</string>
     <string name="settings_google_session_done">已开始新的 Google 会话</string>
-    <string name="settings_google_free">不经过 Google 使用 Atlas Map</string>
+    <string name="settings_google_free">不经过 Google 使用 Orestro Maps</string>
     <string name="settings_google_free_hint">不会向 Google 发送任何内容。搜索使用 OpenStreetMap 和您下载的区域，地图上的地点来自 Vela 自己的数据，路线由开放路线规划器提供，不含实时路况。您将无法使用评价、照片、Google 的营业时间、实时到达时间、街景和卫星近景。公交路线由开放规划器提供。已下载的区域仍可完全离线使用。</string>
     <string name="settings_diag_redact_trips_hint">从诊断导出中隐去搜索、目的地、链接和地点名称，并将坐标取整到约 10 公里。时间、计数和错误会保留。分享的行程默认使用最大的裁剪距离。</string>
     <string name="settings_trip_more">此行程的更多操作</string>
@@ -1076,8 +1076,8 @@
     <string name="mapvm_graphs_retired">离线路线已改用更小的格式。请在设置 ▸ 离线地图中重新下载您的区域。</string>
     <string name="navservice_notif_action_pause">暂停</string>
     <string name="navservice_notif_action_resume">继续</string>
-    <string name="update_car_title">此更新会让 Vela 从 Android Auto 中消失</string>
-    <string name="update_car_body">Vela 当前是以 Android Auto 认可的方式安装的。在这里安装此更新会覆盖这一点，在您用第一次使用的工具（AAEnabler、King Installer）安装该文件之前，车机将不再列出 Vela。\n\n请保存文件并用该方式安装，以保证车机正常使用。</string>
+    <string name="update_car_title">此更新会让 Orestro Maps 从 Android Auto 中消失</string>
+    <string name="update_car_body">Orestro Maps 当前是以 Android Auto 认可的方式安装的。在这里安装此更新会覆盖这一点，在您用第一次使用的工具（AAEnabler、King Installer）安装该文件之前，车机将不再列出 Orestro Maps。\n\n请保存文件并用该方式安装，以保证车机正常使用。</string>
     <string name="update_car_save">保存文件</string>
     <string name="update_car_anyway">仍然更新</string>
     <string name="place_transit_cached">%1$s更新。当前无网络连接，时间可能已有变化。</string>
@@ -1087,7 +1087,7 @@
     <string name="car_along_route">沿途搜索</string>
     <string name="car_along_none">附近没有找到结果</string>
     <string name="car_stop_added">已将%1$s添加为下一个途经点</string>
-    <string name="map_import_needs_google">Vela 不使用 Google 时无法打开共享的 Google 地图列表。</string>
+    <string name="map_import_needs_google">Orestro Maps 不使用 Google 时无法打开共享的 Google 地图列表。</string>
     <string name="map_link_needs_google">“打开分享的 Google 地图链接”已在设置 ▸ 隐私中关闭。</string>
     <string name="map_link_unreadable">无法打开该链接。</string>
     <string name="settings_performance">性能</string>
@@ -1096,10 +1096,10 @@
     <string name="settings_full_place_load">加载全部照片和评价</string>
     <string name="settings_full_place_load_hint">关闭时，地点只加载前几张照片和第一页评价，点按“更多照片”或“全部评价”再获取其余内容。开启后，您打开的每个地点都会加载整个相册和最多 50 条评价，速度更慢，并会向 Google 发送多得多的请求。</string>
     <string name="settings_speech_preload">启动时加载语音搜索</string>
-    <string name="settings_speech_preload_hint">在 Vela 打开时加载语音搜索模型，让麦克风立即开始聆听。在连续两分钟无语音之前，它会占用约 300 MB 内存。关闭时，会在您点按搜索框时加载。内存约 8 GB 及以上的手机默认开启。</string>
+    <string name="settings_speech_preload_hint">在 Orestro Maps 打开时加载语音搜索模型，让麦克风立即开始聆听。在连续两分钟无语音之前，它会占用约 300 MB 内存。关闭时，会在您点按搜索框时加载。内存约 8 GB 及以上的手机默认开启。</string>
     <string name="settings_google_free_links">打开分享的 Google 地图链接</string>
-    <string name="settings_google_free_links_hint">Google 地图短链接（maps.app.goo.gl）本身看不出指向哪里。开启后，Vela 会在不带 Cookie 的情况下向 Google 的短链接服务查询一次，然后用开放数据源打开该地点。完整的 google.com/maps 链接无需查询即可打开。共享列表仍需要 Google。</string>
-    <string name="place_avoid_not_honored">这些路线仍可能经过收费路段、高速公路或轮渡：无法连接 Google 来绕开它们，而开放路线服务做不到。在已下载的区域内，Atlas Map 可以离线避开它们。</string>
+    <string name="settings_google_free_links_hint">Google 地图短链接（maps.app.goo.gl）本身看不出指向哪里。开启后，Orestro Maps 会在不带 Cookie 的情况下向 Google 的短链接服务查询一次，然后用开放数据源打开该地点。完整的 google.com/maps 链接无需查询即可打开。共享列表仍需要 Google。</string>
+    <string name="place_avoid_not_honored">这些路线仍可能经过收费路段、高速公路或轮渡：无法连接 Google 来绕开它们，而开放路线服务做不到。在已下载的区域内，Orestro Maps 可以离线避开它们。</string>
     <string name="settings_road_label_inbar">底栏内</string>
     <string name="settings_faster_auto">自动采用更快路线</string>
     <string name="settings_faster_auto_hint">行驶途中出现更快路线时，如果您几秒内没有回应，就会自动采用。关闭后，未回应的提示会被忽略。无论哪种情况，提示都不会一直停留在地图上等待。</string>
@@ -1107,7 +1107,7 @@
     <string name="settings_pause_in_bar_hint">将暂停按钮放在行程数据旁边（即步骤列表按钮的位置），静音按钮保留在地图按钮中。关闭后，两者合并为地图右侧的一个按钮。无论哪种方式，都可上滑或使用箭头打开步骤列表。</string>
     <string name="settings_pause_in_bar_hint_buttons">开启“优先使用按钮而非手势”时，导航栏会并排显示暂停按钮和步骤列表按钮，行程数据会缩小以适应空间。</string>
     <string name="settings_route_picker">Google 风格的路线选择器</string>
-    <string name="settings_route_picker_hint">一次只显示一条路线，其他路线点按即可切换并在地图上标出用时，“开始”位于底部。关闭后使用 Vela 的经典面板，一次列出所有路线。</string>
+    <string name="settings_route_picker_hint">一次只显示一条路线，其他路线点按即可切换并在地图上标出用时，“开始”位于底部。关闭后使用 Orestro Maps 的经典面板，一次列出所有路线。</string>
     <plurals name="exp_chooser_alts">
         <item quantity="other">另有 %1$d 条路线</item>
     </plurals>
@@ -1127,7 +1127,7 @@
     <string name="settings_photos_on_tap">仅在点按时加载照片</string>
     <string name="settings_photos_on_tap_hint">地点页显示“显示照片”按钮，而不是直接加载照片。每个地点少发一次 Google 请求。</string>
     <string name="settings_details_retry">等待热门时段</string>
-    <string name="settings_details_retry_hint">Google 常在第一次答复中省略热门时段，因此 Vela 最多再询问两次。关闭后每个地点只请求一次，可能缺少热门时段。</string>
+    <string name="settings_details_retry_hint">Google 常在第一次答复中省略热门时段，因此 Orestro Maps 最多再询问两次。关闭后每个地点只请求一次，可能缺少热门时段。</string>
     <string name="place_show_photos">显示照片</string>
     <string name="place_no_photos">暂无照片</string>
     <string name="place_all_n_reviews_open">全部 %1$d 条评价</string>
@@ -1187,9 +1187,9 @@
     <string name="settings_storage_no_space">目标位置空间不足：离线数据约需 %1$d MB。</string>
     <string name="settings_storage_moved">离线数据已移动。</string>
     <string name="settings_storage_failed">移动未完成，离线数据仍保留在原位置。</string>
-    <string name="settings_maps_links_on">Google 地图链接会在 Vela 中打开。</string>
-    <string name="settings_maps_links_partial">部分 Google 地图链接会在 Vela 中打开。在“默认打开”中添加其余链接，所有类型的链接就都能在 Vela 中打开。</string>
-    <string name="settings_maps_links_off">Android 会在浏览器中打开 Google 地图链接。要在 Vela 中打开，请开启“打开支持的链接”，并在“默认打开”中添加这些链接。</string>
+    <string name="settings_maps_links_on">Google 地图链接会在 Orestro Maps 中打开。</string>
+    <string name="settings_maps_links_partial">部分 Google 地图链接会在 Orestro Maps 中打开。在“默认打开”中添加其余链接，所有类型的链接就都能在 Orestro Maps 中打开。</string>
+    <string name="settings_maps_links_off">Android 会在浏览器中打开 Google 地图链接。要在 Orestro Maps 中打开，请开启“打开支持的链接”，并在“默认打开”中添加这些链接。</string>
     <string name="settings_maps_links_open">“默认打开”设置</string>
     <string name="mapvm_cells_progress">%1$s，第 %2$d 部分，共 %3$d 部分</string>
     <string name="mapvm_cells_ready">%1$s 这部分的路线和地点已可离线使用</string>
@@ -1267,7 +1267,7 @@
     <string name="settings_link_action_place">显示地点</string>
     <string name="settings_link_action_directions">打开路线</string>
     <string name="settings_link_action_start">开始导航</string>
-    <string name="settings_link_action_hint">其他应用向 Atlas Map 传入位置时的处理方式。“开始导航”适合接连发送多个站点的配送应用。</string>
+    <string name="settings_link_action_hint">其他应用向 Orestro Maps 传入位置时的处理方式。“开始导航”适合接连发送多个站点的配送应用。</string>
     <string name="car_nearby">附近</string>
     <string name="car_more_nearby">更多附近地点</string>
     <string name="car_saved">已保存</string>
@@ -1280,8 +1280,8 @@
     <string name="car_setting_avoid_highways">避开高速</string>
     <string name="car_setting_avoid_ferries">避开轮渡</string>
     <string name="car_location_title">允许获取位置</string>
-    <string name="car_location_body">Atlas Map 需要位置信息来显示您的位置并提供导航</string>
-    <string name="car_location_denied">位置信息已关闭。请在手机设置中为 Atlas Map 开启。</string>
+    <string name="car_location_body">Orestro Maps 需要位置信息来显示您的位置并提供导航</string>
+    <string name="car_location_denied">位置信息已关闭。请在手机设置中为 Orestro Maps 开启。</string>
     <string name="settings_page_transitions">页面过渡</string>
     <string name="settings_page_transitions_hint">为页面和底部面板的打开与关闭添加动画，并在滑动返回时预览上一页。</string>
     <string name="place_avoid_label">避开</string>
@@ -1372,18 +1372,18 @@
     <string name="settings_map_names_local_english">当地名称和英文</string>
     <string name="settings_map_names_hint">拉丁转写名称在 OpenStreetMap 没有英文名时由机器生成，在希伯来文等一些文字中可读性很差。应用语言和语音不受影响。</string>
     <string name="settings_project">项目</string>
-    <string name="settings_project_hint">网站提供概览和媒体页面。源代码、错误报告和讨论都在 GitHub 上。</string>
-    <string name="settings_project_github_button">GitHub 上的 Vela</string>
+    <string name="settings_project_hint">访问网站了解 Orestro Maps。在 GitHub 上查看源代码或报告问题。</string>
+    <string name="settings_project_github_button">GitHub</string>
     <string name="mapvm_rechecking_connection">正在检查网络连接…</string>
     <string name="mapvm_back_online">已恢复联网</string>
-    <string name="mapvm_still_offline">仍处于离线状态。网络一恢复，Atlas Map 就会察觉。</string>
+    <string name="mapvm_still_offline">仍处于离线状态。网络一恢复，Orestro Maps 就会察觉。</string>
     <string name="search_offline_recheck">离线，点按重新检查</string>
     <string name="settings_turn_declutter">转弯时简化地图</string>
     <string name="settings_turn_declutter_hint">地图随转弯转动时，只保留街道名称。地图稳定后，地点、标志和摄像头会立即恢复显示。可让较慢的手机在转弯时保持流畅。</string>
     <string name="settings_softkeys">实体软键</string>
     <string name="settings_softkeys_hint">用手机的两个软键缩放地图。仅适用于按键手机。</string>
     <string name="settings_softkeys_calibrate">校准软键</string>
-    <string name="settings_softkeys_calibrate_hint">如果软键无法缩放，请点按此处，然后依次按下左软键和右软键，让 Vela 记住它们的键码。</string>
+    <string name="settings_softkeys_calibrate_hint">如果软键无法缩放，请点按此处，然后依次按下左软键和右软键，让 Orestro Maps 记住它们的键码。</string>
     <string name="map_zoom_mode_hint">缩放：  ◀ 缩小   ·   放大 ▶      按返回键退出</string>
     <string name="map_move_mode_hint">移动地图：  ◀ ▲ ▼ ▶      按返回键退出</string>
     <string name="softkey_zoom_menu">缩放（◀ − ▶ +）</string>
@@ -1401,7 +1401,7 @@
     <string name="settings_wake_for_turns">每次转向时唤醒屏幕</string>
     <string name="settings_wake_for_turns_hint">导航过程中若屏幕关闭，临近转向时，下一个转向提示会以黑底大字号显示。轻触屏幕或按电源键即可返回地图。</string>
     <string name="settings_bike_share_layer">公共自行车站点</string>
-    <string name="settings_bike_share_layer_hint">从街道缩放级别开始显示公共自行车站点及可用车辆数，数据来自 Transitous 开放服务。点击站点可查看空闲车桩。Vela 打开期间，数据每分钟刷新一次。</string>
+    <string name="settings_bike_share_layer_hint">从街道缩放级别开始显示公共自行车站点及可用车辆数，数据来自 Transitous 开放服务。点击站点可查看空闲车桩。Orestro Maps 打开期间，数据每分钟刷新一次。</string>
     <string name="settings_gyro_turn">箭头随陀螺仪转动</string>
     <string name="settings_gyro_turn_hint">导航时，箭头会随手机感应到的车辆转向而转动，并贴合道路走向。关闭后，箭头则沿道路向前预览一小段。</string>
     <string name="settings_region_updates_metered_wifi">包含按流量计费的Wi-Fi</string>
@@ -1411,12 +1411,12 @@
     <string name="settings_area_confirm_region_outlines">还可获取%1$s，用于离线导航、地点以及此区域之外的地图：约%2$s，其中建筑轮廓约%3$s。这些数据只能按整区下载。</string>
     <string name="settings_region_updated_on">更新于 %1$s</string>
     <string name="settings_auto_parking">保存停车位置</string>
-    <string name="settings_auto_parking_hint">驾车结束后，当你离开车辆、Android Auto 断开连接，或在目的地关闭 Atlas Map 时，停车位置会自动保存。</string>
+    <string name="settings_auto_parking_hint">驾车结束后，当你离开车辆、Android Auto 断开连接，或在目的地关闭 Orestro Maps 时，停车位置会自动保存。</string>
     <string name="settings_auto_parking_bt">车载蓝牙断开连接时也会保存</string>
-    <string name="settings_auto_parking_bt_hint">请求“附近的设备”权限，用于区分你的车辆和耳机；并请求“始终允许”位置信息权限，以便在 Atlas Map 关闭时也能正常工作。</string>
-    <string name="settings_auto_parking_bt_denied">缺少“附近的设备”权限，Atlas Map 无法区分车辆蓝牙与耳机。</string>
+    <string name="settings_auto_parking_bt_hint">请求“附近的设备”权限，用于区分你的车辆和耳机；并请求“始终允许”位置信息权限，以便在 Orestro Maps 关闭时也能正常工作。</string>
+    <string name="settings_auto_parking_bt_denied">缺少“附近的设备”权限，Orestro Maps 无法区分车辆蓝牙与耳机。</string>
     <string name="settings_smooth_zoom">平滑缩放</string>
-    <string name="welcome_feature_private_body">无需账户、无广告、无数据分析，也不使用 Vela 服务器。</string>
+    <string name="welcome_feature_private_body">无需账户、无广告、无数据分析，也不使用 Orestro Maps 服务器。</string>
     <string name="welcome_continue">继续</string>
     <string name="welcome_google_customize">选择 Google 用于哪些功能</string>
     <string name="welcome_google_title">使用 Google？</string>
@@ -1428,7 +1428,7 @@
     <string name="welcome_google_off_gives">仅使用开放数据。没有评论、照片或实时路况。</string>
     <string name="welcome_google_off_sends">不会向 Google 发送任何内容。</string>
     <string name="settings_google_uses">Google 用于哪些功能</string>
-    <string name="settings_google_uses_hint">关闭某项功能后，Vela 就不会再向 Google 请求相关数据。每个开关也都有独立的设置页面。</string>
+    <string name="settings_google_uses_hint">关闭某项功能后，Orestro Maps 就不会再向 Google 请求相关数据。每个开关也都有独立的设置页面。</string>
     <string name="settings_google_uses_traffic">路况和路线</string>
     <string name="settings_zoom_key_in">放大快捷键</string>
     <string name="settings_zoom_key_out">缩小快捷键</string>
@@ -1463,7 +1463,7 @@
     <string name="mapscreen_location_tip_settings">位置设置</string>
     <string name="settings_voice_row_other_language">导航语音为 %1$s。要听到此语音，请将导航语言设为 %2$s。</string>
     <string name="welcome_cameras_title">车牌识别摄像头</string>
-    <string name="welcome_cameras_intro">此标记表示地图上的 Flock 或其他车牌识别摄像头。Vela 还可以：</string>
+    <string name="welcome_cameras_intro">此标记表示地图上的 Flock 或其他车牌识别摄像头。Orestro Maps 还可以：</string>
     <string name="welcome_cameras_avoid">绕开它们规划路线</string>
     <string name="welcome_cameras_warn">接近时提醒我</string>
     <string name="search_open_now_phrase">营业中</string>
@@ -1475,8 +1475,8 @@
     <string name="settings_start_view_last">上次离开地图的位置</string>
     <string name="settings_start_view_place">我选择的地点</string>
     <string name="settings_start_view_use_current">使用当前地图视图</string>
-    <string name="settings_start_view_hint">启动 Atlas Map 时显示的地图位置。驾驶模式只显示驾驶布局中的地图，适合固定在车上的手机或平板电脑。其他应用中的链接仍会在其自身指定的位置打开。</string>
-    <string name="settings_start_view_saved">Atlas Map 将打开此视图。</string>
+    <string name="settings_start_view_hint">启动 Orestro Maps 时显示的地图位置。驾驶模式只显示驾驶布局中的地图，适合固定在车上的手机或平板电脑。其他应用中的链接仍会在其自身指定的位置打开。</string>
+    <string name="settings_start_view_saved">Orestro Maps 将打开此视图。</string>
     <string name="nav_bar_to_stop">前往 %1$s</string>
     <string name="nav_bar_your_stop">您的经停点</string>
     <string name="nav_bar_stop_cd">用时 %1$s，距离 %2$s，前往 %3$s，预计 %4$s 到达。全程用时 %5$s，距离 %6$s，预计 %7$s 到达。</string>
@@ -1543,12 +1543,12 @@
     </plurals>
     <string name="settings_takeout_busy">列表仍在导入，请先等待导入完成。</string>
     <string name="settings_map_look">地图外观</string>
-    <string name="settings_map_look_liberty">Vela</string>
+    <string name="settings_map_look_liberty">Orestro Maps</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
-    <string name="settings_map_look_hint">Vela 是 OpenFreeMap 的 Liberty 样式，使用 Vela 自己的颜色、图标和道路宽度。其他样式直接采用 OpenFreeMap 的 Bright、Positron、Fiord 和 Black（其深色样式）；无论系统主题如何，Fiord 和 Black 始终为深色。</string>
+    <string name="settings_map_look_hint">Orestro Maps 是 OpenFreeMap 的 Liberty 样式，使用 Vela 自己的颜色、图标和道路宽度。其他样式直接采用 OpenFreeMap 的 Bright、Positron、Fiord 和 Black（其深色样式）；无论系统主题如何，Fiord 和 Black 始终为深色。</string>
     <string name="settings_road_alerts_group">道路提醒</string>
     <string name="settings_bridge_openings">桥梁开合</string>
     <string name="settings_bridge_openings_hint">在荷兰，提示路线上的活动桥在您到达时是否已开放或即将开放。计划中的开放和实时开放信息来自 NDW 的开放道路数据，仅在您的路线进入荷兰时请求。</string>
@@ -1563,7 +1563,7 @@
     <string name="settings_car_speed_hint">关闭后，车载屏幕仅显示道路限速；车载设备自带速度表。</string>
     <string name="settings_update_all_regions">全部更新（%1$d）</string>
     <string name="list_export">导出此列表</string>
-    <string name="mapvm_export_list_subject">Vela 列表：%1$s</string>
+    <string name="mapvm_export_list_subject">Orestro Maps 列表：%1$s</string>
     <string name="mapvm_export_list_chooser">导出列表</string>
     <string name="settings_map_buttons">地图按钮</string>
     <string name="settings_map_buttons_round">圆形</string>
@@ -1670,7 +1670,7 @@
     <string name="route_no_tolls">无收费路段</string>
     <string name="settings_font_vazirmatn_hint">Vazirmatn 是一种采用 SIL Open Font License 1.1 开源许可的波斯语和阿拉伯语字体，随应用打包提供。</string>
     <string name="settings_fused_position">FreeFused</string>
-    <string name="settings_fused_position_hint">导航会将 GPS 定位与 GPS 测得的速度和航向结合，因此会忽略突然的大幅定位跳变。关闭后使用原始 GPS 定位，和 Vela 之前的行为一致。</string>
+    <string name="settings_fused_position_hint">导航会将 GPS 定位与 GPS 测得的速度和航向结合，因此会忽略突然的大幅定位跳变。关闭后使用原始 GPS 定位，和 Orestro Maps 之前的行为一致。</string>
     <string name="settings_puck_shape_hint">导航时也可以点按箭头。</string>
     <string name="puck_pick_done">完成</string>
     <string name="puck_pick_cancel">取消</string>
@@ -1720,7 +1720,7 @@
     </plurals>
     <string name="map_layers_bike_share">共享单车</string>
     <string name="settings_backup_title">设置备份</string>
-    <string name="settings_backup_hint">将 Vela 的设置备份到文件，或在另一台设备上恢复：主题、地图、单位、导航、语音、隐私、界面字体，以及可选的“家”“公司”和其他地点。导入会替换文件中的设置并重启 Vela。</string>
+    <string name="settings_backup_hint">将 Orestro Maps 的设置备份到文件，或在另一台设备上恢复：主题、地图、单位、导航、语音、隐私、界面字体，以及可选的“家”“公司”和其他地点。导入会替换文件中的设置并重启 Orestro Maps。</string>
     <string name="settings_backup_export_title">导出设置</string>
     <string name="settings_backup_places">包含地点</string>
     <string name="settings_backup_places_on_hint">家和公司、已保存的路线、搜索记录、停车位置、地图打开位置和行程快捷方式都会写入文件。请妥善保管：文件会显示您的居住和出行地点。</string>
@@ -1728,13 +1728,13 @@
     <string name="settings_backup_exported">设置已保存到文件。</string>
     <string name="settings_backup_write_error">无法保存设置。</string>
     <string name="settings_backup_empty">该文件不包含设置。</string>
-    <string name="settings_backup_wrong_file">这不是 Vela 设置文件。</string>
-    <string name="settings_backup_too_new">该设置文件来自更新版本的 Vela。请先更新 Vela，再导入该文件。</string>
+    <string name="settings_backup_wrong_file">这不是 Orestro Maps 设置文件。</string>
+    <string name="settings_backup_too_new">该设置文件来自更新版本的 Orestro Maps。请先更新 Orestro Maps，再导入该文件。</string>
     <string name="settings_backup_confirm_title">替换您的设置？</string>
     <string name="settings_backup_confirm_ok">替换并重启</string>
     <plurals name="settings_backup_confirm_text">
-        <item quantity="one">Your settings become the ones in the file (%1$d saved setting). Any setting the file left at its default goes back to the default. Then Vela restarts.</item>
-        <item quantity="other">您的设置将替换为文件中的设置（已保存 %1$d 项设置）。文件中保留默认值的设置将恢复为默认值。然后 Vela 会重启。</item>
+        <item quantity="one">Your settings become the ones in the file (%1$d saved setting). Any setting the file left at its default goes back to the default. Then Orestro Maps restarts.</item>
+        <item quantity="other">您的设置将替换为文件中的设置（已保存 %1$d 项设置）。文件中保留默认值的设置将恢复为默认值。然后 Orestro Maps 会重启。</item>
     </plurals>
     <string name="settings_hub_backup_sub">将您的设置移至另一部手机</string>
     <string name="settings_theme_amoled_for_dark">深色模式使用 AMOLED 纯黑</string>
@@ -1751,38 +1751,38 @@
     <string name="settings_result_tap_zoom_hint">关闭后，在地图上点按结果的图钉会保持当前缩放级别，只有图钉会被遮挡时地图才会移动。</string>
     <string name="settings_maps_links_owned">如果链接变灰或自动恢复关闭状态，说明它被 Google Maps 或 Google 应用占用。请先在该应用的“默认打开方式”设置中关闭“打开支持的链接”。</string>
     <string name="settings_android_auto">Android Auto</string>
-    <string name="settings_hub_android_auto_sub">在车载屏幕上显示 Atlas Map</string>
+    <string name="settings_hub_android_auto_sub">在车载屏幕上显示 Orestro Maps</string>
     <string name="car_alt_title">Android Auto 替代应用</string>
-    <string name="car_alt_body">免费开源。它会在车载屏幕上显示 Atlas Map，替代 Android Auto。</string>
+    <string name="car_alt_body">免费开源。它会在车载屏幕上显示 Orestro Maps，替代 Android Auto。</string>
     <string name="car_alt_suggested">推荐。%1$s</string>
     <string name="car_alt_gearslip">与 Vela 共同开发。免费且开源。</string>
     <string name="car_alt_aare">免费开源。它可以获取许多 2020 年前后出厂的汽车所要求的证书。</string>
     <string name="car_alt_graphene_auto">为 GrapheneOS 打造的 Gearslip，不会发送使用情况报告。</string>
     <string name="car_alt_mycar">具有更多功能的 Gearslip。</string>
-    <string name="car_check_listing_title">让 Atlas Map 显示在 Android Auto 中</string>
+    <string name="car_check_listing_title">让 Orestro Maps 显示在 Android Auto 中</string>
     <string name="car_check_king_title">King Installer</string>
-    <string name="car_check_king_body">可以安装 Atlas Map，让 Android Auto 显示它。这样做可行，但需要几个步骤，而且每次更新后都可能要重做。</string>
+    <string name="car_check_king_body">可以安装 Orestro Maps，让 Android Auto 显示它。这样做可行，但需要几个步骤，而且每次更新后都可能要重做。</string>
     <string name="car_check_auto_yes">已安装 Android Auto</string>
     <string name="car_check_auto_no">未安装 Android Auto</string>
-    <string name="car_check_auto_no_body">从 Play Store 安装 Android Auto，即可在车载屏幕上使用 Atlas Map。</string>
-    <string name="car_check_record_yes">Atlas Map 的安装记录显示由 Play 安装</string>
-    <string name="car_check_record_no">Atlas Map 的安装记录未显示由 Play 安装</string>
+    <string name="car_check_auto_no_body">从 Play Store 安装 Android Auto，即可在车载屏幕上使用 Orestro Maps。</string>
+    <string name="car_check_record_yes">Orestro Maps 的安装记录显示由 Play 安装</string>
+    <string name="car_check_record_no">Orestro Maps 的安装记录未显示由 Play 安装</string>
     <string name="car_check_record_yes_body">Android Auto 只会列出由 Play 安装的导航应用，Android 将此次安装视为由 Play 安装。</string>
     <string name="car_check_record_body">Android Auto 只会列出由 Play 安装的导航应用。通过 King Installer 安装也会被视为由 Play 安装。</string>
     <string name="car_check_guide">查看设置指南</string>
-    <string name="car_check_manual">Atlas Map 无法检查的步骤</string>
+    <string name="car_check_manual">Orestro Maps 无法检查的步骤</string>
     <string name="car_check_unknown_title">Android Auto 中的未知来源</string>
-    <string name="car_check_unknown_body">在 Android Auto 设置中点按“版本”十次，然后在菜单的“开发者设置”中开启“未知来源”。Atlas Map 无法检测此选项是否已开启。</string>
+    <string name="car_check_unknown_body">在 Android Auto 设置中点按“版本”十次，然后在菜单的“开发者设置”中开启“未知来源”。Orestro Maps 无法检测此选项是否已开启。</string>
     <string name="car_check_updates_title">更新</string>
-    <string name="car_check_updates_body">在 Vela 内安装更新会撤销安装记录，因此 Vela 会暂缓更新，并提供更新文件供您使用同一工具安装。</string>
-    <string name="car_check_sandboxed_title">Android Auto 不会在这部手机上显示 Atlas Map</string>
+    <string name="car_check_updates_body">在 Orestro Maps 内安装更新会撤销安装记录，因此 Orestro Maps 会暂缓更新，并提供更新文件供您使用同一工具安装。</string>
+    <string name="car_check_sandboxed_title">Android Auto 不会在这部手机上显示 Orestro Maps</string>
     <string name="car_check_sandboxed_body">如果 Google Play 以普通应用的身份运行，Android Auto 只会列出 Google 允许显示的导航应用，无论它们通过何种方式安装。</string>
     <string name="car_check_no_play_title">Android Auto 无法在这部手机上运行</string>
     <string name="car_check_no_play_body">Android Auto 需要 Google Play 服务。</string>
-    <string name="car_prompt_title">在车上使用 Atlas Map</string>
-    <string name="car_prompt_body_not_recorded">按当前方式安装的 Atlas Map 不会显示在 Android Auto 中。使用 King Installer 重新安装 Atlas Map 可能解决此问题，设置 &gt; Android Auto 中有操作说明。%1$s 是一款免费开源的 Android Auto 替代应用，也可以在车载屏幕上显示 Atlas Map。</string>
-    <string name="car_prompt_body_sandboxed">Android Auto 不会在这部手机上显示 Atlas Map。%1$s 是一款免费开源的 Android Auto 替代应用，可以在车载屏幕上显示 Atlas Map。</string>
-    <string name="car_prompt_body_no_play">没有 Google Play 服务，Android Auto 无法在这部手机上运行。%1$s 是一款免费开源的 Android Auto 替代应用，可以在车载屏幕上显示 Atlas Map。</string>
+    <string name="car_prompt_title">在车上使用 Orestro Maps</string>
+    <string name="car_prompt_body_not_recorded">按当前方式安装的 Orestro Maps 不会显示在 Android Auto 中。使用 King Installer 重新安装 Orestro Maps 可能解决此问题，设置 &gt; Android Auto 中有操作说明。%1$s 是一款免费开源的 Android Auto 替代应用，也可以在车载屏幕上显示 Orestro Maps。</string>
+    <string name="car_prompt_body_sandboxed">Android Auto 不会在这部手机上显示 Orestro Maps。%1$s 是一款免费开源的 Android Auto 替代应用，可以在车载屏幕上显示 Orestro Maps。</string>
+    <string name="car_prompt_body_no_play">没有 Google Play 服务，Android Auto 无法在这部手机上运行。%1$s 是一款免费开源的 Android Auto 替代应用，可以在车载屏幕上显示 Orestro Maps。</string>
     <string name="car_prompt_open">查看</string>
     <string name="settings_faster_auto_min">至少节省</string>
     <string name="settings_faster_auto_min_any">任意</string>
@@ -1815,7 +1815,7 @@
     <string name="car_phone_group">手机屏幕</string>
     <string name="car_phone_map_setting">手机上</string>
     <string name="car_phone_map_setting_hint">关闭后，连接车载屏幕时，手机上会显示下一个转弯信息而不是地图，车载地图也会运行得更流畅。</string>
-    <string name="car_phone_title">Atlas Map 正显示在车载屏幕上</string>
+    <string name="car_phone_title">Orestro Maps 正显示在车载屏幕上</string>
     <string name="car_phone_show_map">在此处显示地图</string>
     <string name="settings_places_source_no_google">Google 已关闭，地图将使用 Vela 数据。重新开启 Google 后会恢复您的选择。</string>
     <string name="settings_open_soon">包含即将营业的地点</string>
@@ -1830,16 +1830,16 @@
     <string name="settings_route_line_width_hint">较粗的路线在驾驶时更容易看清。</string>
     <string name="settings_car_route_bar">车载屏幕上的前方道路栏</string>
     <string name="settings_car_route_bar_hint">无论手机上是否开启，都会在 Android Auto 中显示前方道路栏。在较小的车载屏幕上，此栏会比较窄。</string>
-    <string name="keep_updating_title">保持 Vela 更新</string>
-    <string name="keep_updating_body">从 2027 年起，Android 将开始阻止更新 Vela 等应用，除非开启某项设置。开启该设置需要几个步骤，并需等待一天。</string>
+    <string name="keep_updating_title">保持 Orestro Maps 更新</string>
+    <string name="keep_updating_body">从 2027 年起，Android 将开始阻止更新 Orestro Maps 等应用，除非开启某项设置。开启该设置需要几个步骤，并需等待一天。</string>
     <string name="keep_updating_show_me">查看操作方法</string>
     <string name="keep_updating_never">不再提醒</string>
     <string name="update_not_installed_title">更新未能安装</string>
     <string name="update_not_installed_body">如果 Android 阻止了更新，指南会说明需要开启哪项设置才能继续更新。</string>
-    <string name="settings_keep_updating_hint">从 2027 年起，Android 将开始阻止更新 Vela 等应用，除非在“开发者选项”中开启某项设置。</string>
+    <string name="settings_keep_updating_hint">从 2027 年起，Android 将开始阻止更新 Orestro Maps 等应用，除非在“开发者选项”中开启某项设置。</string>
     <string name="settings_keep_updating_dev_options">打开“开发者选项”</string>
     <string name="settings_keep_updating_dev_off">开启“开发者选项”</string>
-    <string name="settings_keep_updating_not_needed">这部手机无需进行任何操作。它不会阻止更新 Vela 等应用。</string>
+    <string name="settings_keep_updating_not_needed">这部手机无需进行任何操作。它不会阻止更新 Orestro Maps 等应用。</string>
     <string name="settings_keep_updating_build_number">点按“版本号”七次以开启“开发者选项”。</string>
     <string name="settings_speed_upcoming">显示前方的限速变化</string>
     <string name="settings_speed_upcoming_hint">显示路线前方的下一个限速及其距离。</string>
@@ -1854,7 +1854,7 @@
     <string name="navservice_car_all_time">允许始终访问位置信息，以便手机锁定时车载地图仍能正常工作。</string>
     <string name="navservice_car_all_time_action">允许</string>
     <string name="car_all_time_title">允许始终访问位置信息？</string>
-    <string name="car_all_time_body">手机锁定时连接车载设备，只有允许始终访问位置信息，Android 才会让 Atlas Map 获取您的位置。请在下一屏选择“始终允许”。</string>
+    <string name="car_all_time_body">手机锁定时连接车载设备，只有允许始终访问位置信息，Android 才会让 Orestro Maps 获取您的位置。请在下一屏选择“始终允许”。</string>
     <string name="car_all_time_continue">继续</string>
     <string name="car_all_time_denied">如果手机锁定时连接车载设备，未开启此权限就无法在车载地图上定位。</string>
     <string name="car_all_time_row_title">始终访问位置信息</string>

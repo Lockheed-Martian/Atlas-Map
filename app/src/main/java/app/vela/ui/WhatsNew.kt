@@ -16,8 +16,7 @@ import java.util.concurrent.TimeUnit
 /**
  * The "What's new" prompt after an update (the NewPipe / PipePipe habit): the first launch on a
  * NEW version fetches that version's own release notes and shows them once, in the same dialog
- * shape as the donate prompt. The notes are the commit subjects CI writes into every release,
- * so nothing is bundled and a canary build reads the rolling canary release.
+ * shape as the donate prompt. Notes come from the matching Orestro Maps release tag.
  *
  * Rules: never on a fresh install (the welcome screen is enough for one session, and there is
  * no "before" to compare with), never while another one-time prompt is up (VelaRoot orders
@@ -84,15 +83,7 @@ object WhatsNew {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, BuildConfig.VERSION_NAME).apply()
     }
 
-    /** The page of the release whose notes were fetched, as GitHub names it. */
-    @Volatile private var fetchedPage: String? = null
-
-    /** The release page for this build: the one the notes came from, else the version tag or the
-     *  rolling canary release in the main repository. */
-    fun releaseUrl(): String =
-        fetchedPage
-            ?: if (BuildConfig.VERSION_NAME.endsWith("-canary")) app.vela.core.config.VelaLinks.repo() + "/releases/tag/canary"
-            else app.vela.core.config.VelaLinks.repo() + "/releases/tag/v${BuildConfig.VERSION_NAME}"
+    fun releaseUrl(): String = ProjectLinks.release(BuildConfig.VERSION_NAME)
 
     fun openRelease(context: Context) {
         try {
@@ -102,27 +93,15 @@ object WhatsNew {
         }
     }
 
-    /** This build's notes. A canary build reads the canary repository's rolling release, then the
-     *  one in the main repository. Any other build reads its tag in the main repository first, where
-     *  a stable's notes lead with What's new, then in the nightly repository. */
-    private fun fetchNotes(): String? {
-        val links = app.vela.core.config.VelaLinks
-        val urls = if (BuildConfig.VERSION_NAME.endsWith("-canary")) {
-            listOf(links.apiCanary("/releases/tags/canary"), links.api("/releases/tags/canary"))
-        } else {
-            val tag = "v${BuildConfig.VERSION_NAME}"
-            listOf(links.api("/releases/tags/$tag"), links.apiNightly("/releases/tags/$tag"))
+    private fun fetchNotes(): String? = runCatching {
+        val req = Request.Builder()
+            .url(ProjectLinks.notes(BuildConfig.VERSION_NAME))
+            .header("Accept", "application/vnd.github+json")
+            .build()
+        http.newCall(req).execute().use { resp ->
+            if (!resp.isSuccessful) return@runCatching null
+            app.vela.update.notesOf(org.json.JSONObject(resp.body?.string().orEmpty()))
+                .takeIf { it.isNotBlank() }
         }
-        return urls.firstNotNullOfOrNull { url ->
-            runCatching {
-                val req = Request.Builder().url(url).header("Accept", "application/vnd.github+json").build()
-                http.newCall(req).execute().use { resp ->
-                    if (!resp.isSuccessful) return@runCatching null
-                    val o = org.json.JSONObject(resp.body?.string().orEmpty())
-                    app.vela.update.notesOf(o).takeIf { it.isNotBlank() }
-                        ?.also { fetchedPage = o.optString("html_url").takeIf { u -> u.startsWith("https://") } }
-                }
-            }.getOrNull()
-        }
-    }
+    }.getOrNull()
 }

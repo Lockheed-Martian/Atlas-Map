@@ -6,7 +6,7 @@
     <string name="settings_follow_system">Systeem volgen</string>
     <string name="settings_theme_light">Licht</string>
     <string name="settings_theme_dark">Donker</string>
-    <string name="settings_appearance_hint">Geldt alleen voor Atlas Map.</string>
+    <string name="settings_appearance_hint">Geldt alleen voor Orestro Maps.</string>
     <string name="settings_dynamic_color">Material You-kleuren</string>
     <string name="settings_dynamic_color_hint">Kleurt knoppen en accenten naar je achtergrond. De kaart blijft neutraal.</string>
     <string name="settings_map_style">Kaartstijl</string>
@@ -57,11 +57,11 @@
     <string name="settings_transit_layer">OV-lijnen markeren</string>
     <string name="settings_transit_layer_hint">Tekent trein- en metrolijnen op de kaart, elke lijn in zijn eigen kleur op basis van de open OV-gegevens.</string>
     <string name="settings_read_all_reviews">Knop “Alle recensies lezen”</string>
-    <string name="settings_read_all_reviews_hint">Voegt een knop toe die Googles volledige reviewpagina in de app opent, met alle reviews. Uit = alleen Atlas Map\'s eigen lijst.</string>
+    <string name="settings_read_all_reviews_hint">Voegt een knop toe die Googles volledige reviewpagina in de app opent, met alle reviews. Uit = alleen Orestro Maps\' eigen lijst.</string>
     <string name="settings_buildings_3d">3D-gebouwen</string>
     <string name="settings_buildings_3d_hint">Verhoogde gebouwen bij dichtbij zoomen als de kaart gekanteld is. Uitzetten kan het pannen soepeler maken op oudere telefoons.</string>
     <string name="settings_show_reviews">Reviews tonen</string>
-    <string name="settings_show_reviews_hint">Uit = plaatspagina\'s tonen geen reviews en Atlas Map haalt ze ook nooit op.</string>
+    <string name="settings_show_reviews_hint">Uit = plaatspagina\'s tonen geen reviews en Orestro Maps haalt ze ook nooit op.</string>
     <string name="settings_load_photos">Foto\'s laden</string>
     <string name="settings_load_photos_hint">Uit = plaatspagina\'s tonen geen foto\'s en er wordt niets voor gedownload. Bespaart data.</string>
     <string name="settings_hide_adult">Volwassen categorieën verbergen</string>
@@ -69,7 +69,7 @@
     <string name="settings_hide_external_links">Website en externe links verbergen</string>
     <string name="settings_hide_external_links_hint">Aan = plaatspagina’s tonen geen Website-, Street View- of Reserveren / Bestellen-knoppen (geen willekeurige externe sites geopend).</string>
     <string name="settings_offline">Offlinekaarten</string>
-    <string name="settings_offline_hint">Twee manieren om Vela offline te gebruiken: bewaar het gebied waar je bent voor korte ritten, of hieronder een hele staat of een heel land voor langere.</string>
+    <string name="settings_offline_hint">Twee manieren om Orestro Maps offline te gebruiken: bewaar het gebied waar je bent voor korte ritten, of hieronder een hele staat of een heel land voor langere.</string>
     <string name="settings_offline_map_area">Lokaal gebied</string>
     <string name="settings_offline_download_viewport">Download het gebied dat u bekijkt</string>
     <string name="settings_region_updates">Gedownloade regio\'s bijwerken</string>
@@ -113,12 +113,12 @@
     <string name="settings_no_saved_places">Nog geen opgeslagen plaatsen</string>
     <string name="settings_export">Exporteren</string>
     <string name="settings_import">Importeren</string>
-    <string name="settings_data_privacy_hint">Vela praat rechtstreeks vanaf dit apparaat met Googles publieke endpoints: geen backend, geen account, geen API-sleutel. Google ziet je IP, zoekopdracht en kaartgebied, niet wie je bent.</string>
+    <string name="settings_data_privacy_hint">Orestro Maps praat rechtstreeks vanaf dit apparaat met Googles publieke endpoints: geen backend, geen account, geen API-sleutel. Google ziet je IP, zoekopdracht en kaartgebied, niet wie je bent.</string>
     <string name="settings_privacy_button">Welke gegevens Google ontvangt</string>
-    <string name="settings_google_free">Atlas Map zonder Google gebruiken</string>
+    <string name="settings_google_free">Orestro Maps zonder Google gebruiken</string>
     <string name="settings_google_free_hint">Er wordt niets naar Google gestuurd. Zoeken gebruikt OpenStreetMap en je gedownloade regio\'s, plaatsen op de kaart komen uit Vela\'s eigen gegevens, en routes komen van de open routeplanner, zonder live verkeer. Je verliest recensies, foto\'s, Google\'s openingstijden, live aankomsttijden, Street View en de satellietbeelden van dichtbij. OV-aanwijzingen komen van de open planner. Gedownloade regio\'s werken nog steeds volledig offline.</string>
     <string name="settings_diagnostics">Diagnostiek</string>
-    <string name="settings_diagnostics_hint">Standaard uit. Indien aan houdt Atlas Map een kort lokaal logboek bij dat je kunt exporteren en aan een ontwikkelaar geven. Er wordt niets geüpload, en uitzetten wist het.</string>
+    <string name="settings_diagnostics_hint">Standaard uit. Indien aan houdt Orestro Maps een kort lokaal logboek bij dat je kunt exporteren en aan een ontwikkelaar geven. Er wordt niets geüpload, en uitzetten wist het.</string>
     <string name="settings_share_diagnostics">Diagnostiek delen</string>
     <string name="settings_diag_nothing">Nog niets vastgelegd, gebruik de app en exporteer daarna.</string>
     <string name="settings_diag_export">Debugsessie exporteren</string>
@@ -133,23 +133,23 @@
     <string name="settings_trip_delete">Rit verwijderen</string>
     <string name="settings_no_trips_hint">Nog geen ritten opgenomen, navigeer ergens naartoe terwijl dit aan staat en het verschijnt hier om te herhalen.</string>
     <string name="settings_trip_consent_title">Uw ritten opslaan?</string>
-    <string name="settings_trip_consent_body">Atlas Map legt het GPS-spoor van elke navigatie op deze telefoon vast, zodat een rit kan worden herhaald om te testen zonder opnieuw te rijden. Dit is onthullender dan diagnostiek, het legt uw exacte routes vast, maar het blijft op de telefoon en wordt nooit geüpload. U kunt het op elk moment uitschakelen.</string>
+    <string name="settings_trip_consent_body">Orestro Maps legt het GPS-spoor van elke navigatie op deze telefoon vast, zodat een rit kan worden herhaald om te testen zonder opnieuw te rijden. Dit is onthullender dan diagnostiek, het legt uw exacte routes vast, maar het blijft op de telefoon en wordt nooit geüpload. U kunt het op elk moment uitschakelen.</string>
     <string name="settings_turn_on">Inschakelen</string>
     <string name="settings_cancel">Annuleren</string>
-    <string name="settings_crash_hint">Atlas Map is onlangs onverwacht gesloten. Het crashrapport (stacktrace) sturen helpt het op te lossen, het is een gewoon tekstbestand, zonder persoonlijke gegevens.</string>
+    <string name="settings_crash_hint">Orestro Maps is onlangs onverwacht gesloten. Het crashrapport (stacktrace) sturen helpt het op te lossen, het is een gewoon tekstbestand, zonder persoonlijke gegevens.</string>
     <string name="settings_crash_export">Crashrapport exporteren</string>
     <string name="settings_crash_discard">Negeren</string>
     <string name="settings_crash_diag_offer">Diagnostiek staat uit, dus er is niets vastgelegd vlak voor deze crash. Zet het aan om de volgende keer meer details te bewaren.</string>
     <string name="settings_crash_enable_diag">Diagnostiek inschakelen</string>
     <string name="settings_diag_consent_title">Diagnostiek inschakelen?</string>
-    <string name="settings_diag_consent_body">Atlas Map houdt een kort lokaal logboek bij van uw zoekopdrachten, routes en eventuele fouten. Het verlaat de telefoon nooit tenzij u op Exporteren tikt en kiest waar het naartoe gaat. Schakel het op elk moment uit om het logboek te wissen.</string>
+    <string name="settings_diag_consent_body">Orestro Maps houdt een kort lokaal logboek bij van uw zoekopdrachten, routes en eventuele fouten. Het verlaat de telefoon nooit tenzij u op Exporteren tikt en kiest waar het naartoe gaat. Schakel het op elk moment uit om het logboek te wissen.</string>
     <string name="settings_about">Over</string>
-    <string name="settings_about_hint">Vela is een gedegoogelde kaartenclient: open tegels voor de basiskaart, gescrapet van Google voor POI\'s, routering en verkeersbewuste aankomsttijden, een Piper-stem die op de telefoon draait. GPLv3. Geen Play Services vereist.</string>
+    <string name="settings_about_hint">Orestro Maps is een gedegoogelde kaartenclient: open tegels voor de basiskaart, gescrapet van Google voor POI\'s, routering en verkeersbewuste aankomsttijden, een Piper-stem die op de telefoon draait. GPLv3. Geen Play Services vereist.</string>
     <string name="settings_support">Ondersteunen</string>
     <string name="settings_support_hint">Vela is gratis en reclamevrij. Als het nuttig is geworden, helpt een donatie de ontwikkeling voort te zetten, geheel optioneel.</string>
     <string name="settings_support_button">Vela steunen</string>
     <string name="settings_version">Versie</string>
-    <string name="settings_version_line">Atlas Map %1$s  (build %2$d)</string>
+    <string name="settings_version_line">Orestro Maps %1$s  (build %2$d)</string>
     <string name="settings_installer_play">Geïnstalleerd door %1$s. Deze installatie is ingesteld voor Android Auto; een update vanuit de app zou dat ongedaan maken, dus werk bij via hetzelfde installatieprogramma.</string>
     <string name="settings_installer_none">Gesideload (geen installatieprogramma vastgelegd). Android Auto toont deze installatie niet.</string>
     <string name="settings_installer_other">Geïnstalleerd door %1$s. Android Auto toont deze installatie niet.</string>
@@ -393,7 +393,7 @@
     <string name="welcome_feature_open_source_title">Gratis en open source</string>
     <string name="welcome_feature_open_source_body">GPLv3, gebouwd voor GrapheneOS en andere gedegoogelde telefoons.</string>
     <string name="welcome_get_started">Aan de slag</string>
-    <string name="welcome_donate_title">Bevalt Vela u?</string>
+    <string name="welcome_donate_title">Bevalt Orestro Maps u?</string>
     <string name="welcome_donate_body">Vela is gratis en reclamevrij, gebouwd met een minimaal budget. Als het nuttig is geworden, helpt een kleine eenmalige donatie het voort te zetten, geheel optioneel, en dit is de enige keer dat het erom vraagt. Er staat ook altijd een item Ondersteunen in Instellingen.</string>
     <string name="welcome_donate_confirm">Vela steunen</string>
     <string name="welcome_donate_dismiss">Misschien later</string>
@@ -432,9 +432,9 @@
     <string name="mapvm_voice_lang_missing">Gesproken instructies vereisen een stem voor %1$s. Voeg er een toe via Instellingen → Stem</string>
     <string name="mapvm_no_track_to_replay">Die rit heeft geen spoor om te herhalen</string>
     <string name="mapvm_replaying">%1$s herhalen…</string>
-    <string name="mapvm_export_saved_subject">Atlas Map opgeslagen plaatsen (%1$d)</string>
+    <string name="mapvm_export_saved_subject">Orestro Maps opgeslagen plaatsen (%1$d)</string>
     <string name="mapvm_export_saved_chooser">Opgeslagen plaatsen exporteren</string>
-    <string name="mapvm_export_trip_subject">Atlas Map-rit: %1$s (%2$d punten)</string>
+    <string name="mapvm_export_trip_subject">Orestro Maps-rit: %1$s (%2$d punten)</string>
     <string name="mapvm_share_trip_chooser">Rit delen</string>
     <string name="mapvm_voice_sample">Sla over 400 meter rechts af de Dorpsstraat in.</string>
     <string name="mapvm_not_enough_space">Niet genoeg vrije ruimte voor %1$s (%2$d MB)</string>
@@ -475,13 +475,13 @@
     <string name="mapscreen_your_destination">uw bestemming</string>
     <string name="mapvm_resume_waiting_gps">Wachten op GPS om de navigatie te hervatten…</string>
     <string name="mapvm_resume_failed">Kon navigatie niet hervatten</string>
-    <string name="update_available_title">Vela %1$s is beschikbaar</string>
+    <string name="update_available_title">Orestro Maps %1$s is beschikbaar</string>
     <string name="update_downloading">Downloaden… %1$d%%</string>
     <string name="update_later">Niet nu</string>
     <string name="update_install">Bijwerken</string>
     <string name="update_download_failed">Downloaden van de update is mislukt. Probeer het later opnieuw.</string>
-    <string name="update_car_title">Deze update haalt Vela uit Android Auto</string>
-    <string name="update_car_body">Vela is geïnstalleerd op de manier die Android Auto accepteert. Deze update hier installeren vervangt dat, en de auto toont Vela niet meer totdat je het bestand installeert met de tool die je de eerste keer gebruikte (AAEnabler, King Installer).\n\nBewaar het bestand en installeer het op die manier, dan blijft Vela in de auto werken.</string>
+    <string name="update_car_title">Deze update haalt Orestro Maps uit Android Auto</string>
+    <string name="update_car_body">Orestro Maps is geïnstalleerd op de manier die Android Auto accepteert. Deze update hier installeren vervangt dat, en de auto toont Orestro Maps niet meer totdat je het bestand installeert met de tool die je de eerste keer gebruikte (AAEnabler, King Installer).\n\nBewaar het bestand en installeer het op die manier, dan blijft Orestro Maps in de auto werken.</string>
     <string name="update_car_save">Bestand opslaan</string>
     <string name="update_car_anyway">Toch bijwerken</string>
     <string name="settings_update_auto">Bij het starten op updates controleren</string>
@@ -582,7 +582,7 @@
     <string name="settings_places_imported">%1$d plaats(en) geïmporteerd</string>
     <!-- format -->
     <string name="settings_no_lists">Nog geen lijsten om te exporteren</string>
-    <string name="mapvm_export_lists_subject">Vela-lijsten (%1$d)</string>
+    <string name="mapvm_export_lists_subject">Orestro Maps-lijsten (%1$d)</string>
     <string name="mapvm_export_lists_chooser">Lijsten exporteren</string>
     <string name="lists_empty_hint">Nog geen lijsten. Tik op Nieuw of sla een plaats op vanaf zijn pagina.</string>
     <plurals name="lists_place_count">
@@ -621,18 +621,18 @@
     <string name="map_asr_offer_title">Spraakzoeken</string>
     <string name="map_asr_offer_body">Download de Vela-stem om je zoekopdrachten in te spreken. Hij draait volledig op je telefoon en uploadt niets.</string>
     <string name="nav_precise_title">Precieze locatie nodig</string>
-    <string name="nav_precise_body">Navigatie volgt je via gps en heeft daarvoor de precieze locatie nodig. Op dit moment kent Atlas Map alleen je globale omgeving.</string>
+    <string name="nav_precise_body">Navigatie volgt je via gps en heeft daarvoor de precieze locatie nodig. Op dit moment kent Orestro Maps alleen je globale omgeving.</string>
     <string name="nav_precise_allow">Precies toestaan</string>
     <string name="nav_precise_toast">Navigatie heeft je precieze locatie nodig</string>
     <string name="loc_off_title">Locatie staat uit</string>
-    <string name="loc_off_body">Vela heeft geen locatietoegang. Je kunt dit toestaan in de systeeminstellingen.</string>
+    <string name="loc_off_body">Orestro Maps heeft geen locatietoegang. Je kunt dit toestaan in de systeeminstellingen.</string>
     <string name="loc_off_settings">Instellingen openen</string>
     <string name="loc_approx_title">Locatie bij benadering</string>
-    <string name="loc_approx_body">Vela kent alleen je globale omgeving, niet waar je bent. De kaart toont een grote cirkel in plaats van een punt, en navigatie werkt niet. Je kunt altijd overstappen op de precieze locatie.</string>
+    <string name="loc_approx_body">Orestro Maps kent alleen je globale omgeving, niet waar je bent. De kaart toont een grote cirkel in plaats van een punt, en navigatie werkt niet. Je kunt altijd overstappen op de precieze locatie.</string>
     <string name="loc_approx_allow">Precies toestaan</string>
     <string name="loc_approx_keep">Bij benadering houden</string>
     <string name="notif_ask_title">Meldingen overslaan?</string>
-    <string name="notif_ask_body">Navigatie houdt je volgende afslag in een melding, zodat de aanwijzingen bij je blijven met het scherm uit of in een andere app. Zonder melding zie je aanwijzingen alleen in Vela.</string>
+    <string name="notif_ask_body">Navigatie houdt je volgende afslag in een melding, zodat de aanwijzingen bij je blijven met het scherm uit of in een andere app. Zonder melding zie je aanwijzingen alleen in Orestro Maps.</string>
     <string name="notif_ask_allow">Toestaan</string>
     <string name="notif_ask_skip">Overslaan</string>
     <string name="place_time_past_toast">Die tijd is al geweest. Ingesteld op nu.</string>
@@ -646,7 +646,7 @@
     <string name="map_parking_earlier">Eerdere parkeerplekken</string>
     <string name="map_parking_clear">Parkeerplek wissen</string>
     <string name="map_parking_moved">Parkeerplek hierheen verplaatst</string>
-    <string name="map_import_needs_google">Een gedeelde Google Maps-lijst kan niet worden geopend zolang Vela zonder Google draait.</string>
+    <string name="map_import_needs_google">Een gedeelde Google Maps-lijst kan niet worden geopend zolang Orestro Maps zonder Google draait.</string>
     <string name="map_link_needs_google">\"Gedeelde Google Maps-links openen\" staat uit in Instellingen &gt; Privacy.</string>
     <string name="map_link_unreadable">Kon die link niet openen.</string>
     <string name="settings_performance">Prestaties</string>
@@ -655,9 +655,9 @@
     <string name="settings_full_place_load">Alle foto\'s en recensies laden</string>
     <string name="settings_full_place_load_hint">Uit: een plaats laadt de eerste paar foto\'s en de eerste pagina recensies, en Meer foto\'s of Alle recensies haalt de rest op. Aan: elke plaats die je opent laadt de hele fotogalerij en tot 50 recensies, wat trager is en Google veel meer verzoeken stuurt.</string>
     <string name="settings_speech_preload">Spraakzoeken laden bij opstarten</string>
-    <string name="settings_speech_preload_hint">Laadt het spraakzoekmodel wanneer Vela opent, zodat de microfoon meteen luistert. Het gebruikt ongeveer 300 MB totdat er twee stille minuten voorbij zijn. Uit: het laadt wanneer je op het zoekveld tikt. Standaard aan op telefoons met ongeveer 8 GB geheugen of meer.</string>
+    <string name="settings_speech_preload_hint">Laadt het spraakzoekmodel wanneer Orestro Maps opent, zodat de microfoon meteen luistert. Het gebruikt ongeveer 300 MB totdat er twee stille minuten voorbij zijn. Uit: het laadt wanneer je op het zoekveld tikt. Standaard aan op telefoons met ongeveer 8 GB geheugen of meer.</string>
     <string name="settings_google_free_links">Gedeelde Google Maps-links openen</string>
-    <string name="settings_google_free_links_hint">Een korte Google Maps-link (maps.app.goo.gl) zegt niet waar hij naartoe wijst. Als dit aan staat, vraagt Vela het één keer aan de linkverkorter van Google, zonder cookies, en opent de plaats met de open bronnen. Volledige google.com/maps-links openen zonder te vragen. Gedeelde lijsten hebben nog steeds Google nodig.</string>
+    <string name="settings_google_free_links_hint">Een korte Google Maps-link (maps.app.goo.gl) zegt niet waar hij naartoe wijst. Als dit aan staat, vraagt Orestro Maps het één keer aan de linkverkorter van Google, zonder cookies, en opent de plaats met de open bronnen. Volledige google.com/maps-links openen zonder te vragen. Gedeelde lijsten hebben nog steeds Google nodig.</string>
     <string name="mapscreen_system_voices">Systeemstemmen</string>
     <string name="mapvm_voice_lang_system">Aanwijzingen in het %1$s gebruiken de stem van je telefoon. Voeg er een toe in je systeemstem-instellingen.</string>
     <string name="settings_topography">Terreinschaduw</string>
@@ -695,7 +695,7 @@
     <string name="mapscreen_filter_top_rated">4,0★</string>
     <string name="mapscreen_section_recent_searches">Recente zoekopdrachten</string>
     <string name="mapscreen_clear_recent_searches">Recente zoekopdrachten wissen</string>
-    <string name="root_diag_title">Helpt u Vela verbeteren?</string>
+    <string name="root_diag_title">Helpt u Orestro Maps verbeteren?</string>
     <string name="root_diag_body">Beide blijven op uw telefoon - er wordt niets verzonden tenzij u het exporteert. U kunt beide op elk moment wijzigen in Instellingen.</string>
     <string name="root_diag_share_title">Diagnostiek delen</string>
     <string name="root_diag_share_desc">Een kort lokaal logboek van zoekopdrachten, routes en fouten.</string>
@@ -710,7 +710,7 @@
     <!-- format -->
     <string name="root_voice_none_picked">Vink een optie aan of kies Niet nu.</string>
     <string name="root_offline_title">Offlinekaarten</string>
-    <string name="root_offline_body">Vela haalt plaatsen, zoekopdrachten en routes van Google, dus zonder signaal werken alleen gebieden die je hebt gedownload. Stel nu een gebied in zodat je gedekt bent als je bereik verliest.</string>
+    <string name="root_offline_body">Orestro Maps haalt plaatsen, zoekopdrachten en routes van Google, dus zonder signaal werken alleen gebieden die je hebt gedownload. Stel nu een gebied in zodat je gedekt bent als je bereik verliest.</string>
     <string name="root_offline_setup">Offline instellen</string>
     <string name="mapvm_stop_added">Tussenstop toegevoegd</string>
     <string name="shortcut_home">Thuis</string>
@@ -718,7 +718,7 @@
     <string name="settings_asr_engines_hint">Spraak wordt een zoekopdracht op de telefoon. Niets wordt geupload. Kies de engine voor de mic.</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>
     <!-- format -->
-    <string name="settings_asr_langs_whisper">Alle talen die Vela ondersteunt</string>
+    <string name="settings_asr_langs_whisper">Alle talen die Orestro Maps ondersteunt</string>
     <string name="settings_asr_langs_sensevoice">Engels, Chinees, Japans, Koreaans, Kantonees</string>
     <string name="settings_asr_langs_moonshine">Alleen Engels</string>
     <string name="settings_asr_active">Actief</string>
@@ -739,9 +739,9 @@
     <string name="voice_error_title">Zoeken met spraak startte niet</string>
     <string name="voice_error_retry">Opnieuw proberen</string>
     <string name="voice_error_model">Het spraakmodel is niet gereed. Download het opnieuw via Instellingen \u2192 Zoeken.</string>
-    <string name="voice_error_permission">Vela heeft microfoontoestemming nodig om te luisteren. Geef die in de app-instellingen van Android.</string>
+    <string name="voice_error_permission">Orestro Maps heeft microfoontoestemming nodig om te luisteren. Geef die in de app-instellingen van Android.</string>
     <string name="voice_error_vad">Een deel van het spraakmodel ontbreekt. Download het opnieuw via Instellingen \u2192 Zoeken.</string>
-    <string name="voice_error_audio">Deze telefoon opende de microfoon niet voor Vela. Sluit andere apps die audio opnemen en probeer opnieuw.</string>
+    <string name="voice_error_audio">Deze telefoon opende de microfoon niet voor Orestro Maps. Sluit andere apps die audio opnemen en probeer opnieuw.</string>
     <string name="voice_error_recording">De opname stopte onverwacht. Probeer opnieuw.</string>
     <string name="place_tab_reviews">Beoordelingen</string>
     <string name="place_tab_about">Info</string>
@@ -768,7 +768,7 @@
     <string name="settings_search_none">Geen resultaten</string>
     <string name="settings_app_name_title">Appnaam</string>
     <string name="settings_app_name_generic">Noem het gewoon “Maps”</string>
-    <string name="settings_app_name_generic_hint">Toont het pictogram als gewoon Maps in plaats van Atlas Map, voor een standaarduiterlijk. Mogelijk moet je na het wisselen opnieuw een snelkoppeling toevoegen op je startscherm.</string>
+    <string name="settings_app_name_generic_hint">Toont het pictogram als gewoon Maps in plaats van Orestro Maps, voor een standaarduiterlijk. Mogelijk moet je na het wisselen opnieuw een snelkoppeling toevoegen op je startscherm.</string>
     <string name="settings_contacts_search">Je contacten doorzoeken</string>
     <string name="settings_contacts_search_hint">Typ je de naam van een contact, dan worden de opgeslagen adressen voorgesteld, met de foto en het adreslabel uit je adresboek. Je contacten blijven op deze telefoon; kies je er een, dan wordt dat adres net als elke getypte zoekopdracht opgezocht en geopend onder de naam van het contact.</string>
     <string name="suggestion_contact_badge">Contact</string>
@@ -817,7 +817,7 @@
     <string name="mapvm_offline_all_deleted">Offline gegevens verwijderd</string>
     <string name="settings_import_nothing_new">Alles in dat bestand is al opgeslagen.</string>
     <string name="settings_import_unreadable">Dat bestand kon niet worden geopend.</string>
-    <string name="settings_import_wrong_format">Geen plaatsen gevonden in dat bestand. Atlas Map leest zijn eigen exports, en GPX-, KML- of GeoJSON-bestanden uit andere kaart-apps.</string>
+    <string name="settings_import_wrong_format">Geen plaatsen gevonden in dat bestand. Orestro Maps leest zijn eigen exports, en GPX-, KML- of GeoJSON-bestanden uit andere kaart-apps.</string>
     <string name="settings_import_wrong_format_named">Geen plaatsen gevonden in dat %1$s-bestand.</string>
     <string name="settings_import_no_picker">Er is geen bestandskiezer op dit toestel, dus er kan geen bestand worden gekozen.</string>
     <string name="nav_overview">Routeoverzicht</string>
@@ -839,7 +839,7 @@
     <string name="settings_places_source_more">Meer info</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Aangetikte plaatsen opzoeken bij Google</string>
-    <string name="settings_places_lookup_hint">Op een plaats tikken haalt de openingstijden, recensies en foto\'s bij Google op, en Vela onthoudt de koppeling zodat de volgende tik direct is. Uit = een aangetikte plaats toont alleen wat Vela\'s eigen gegevens hebben (naam, type, adres, telefoon, website) en er bereikt niets over die tik Google. Zoeken en routes gebruiken nog steeds Google.</string>
+    <string name="settings_places_lookup_hint">Op een plaats tikken haalt de openingstijden, recensies en foto\'s bij Google op, en Orestro Maps onthoudt de koppeling zodat de volgende tik direct is. Uit = een aangetikte plaats toont alleen wat Vela\'s eigen gegevens hebben (naam, type, adres, telefoon, website) en er bereikt niets over die tik Google. Zoeken en routes gebruiken nog steeds Google.</string>
     <string name="settings_places_source_more_title">Waar Vela\'s plaatsgegevens vandaan komen</string>
     <string name="settings_places_source_more_body">Vela\'s plaatsgegevens zijn Overture Maps, een open dataset van bedrijven die wordt onderhouden door Meta, Microsoft en anderen. Vela levert die vanuit zijn eigen GitHub-repository, dus er gaat niets over waar jij kijkt naar Meta of Google.\n\nDe gegevens komen binnen terwijl je de kaart bekijkt en worden met een regio gedownload voor offline gebruik. Waar Vela nog geen gegevens voor een gebied heeft, valt de kaart terug op Google.\n\nZoeken, plaatsdetails, openingstijden, recensies en foto\'s komen altijd van Google, welke optie je ook kiest.</string>
     <string name="settings_show_civic">Parken, scholen en openbare plaatsen</string>
@@ -852,7 +852,7 @@
     <string name="settings_poi_size_large">Groot</string>
     <string name="settings_poi_icon_size_hint">Klein past bij schermen met een lage resolutie, zoals autoschermen, waar de standaard symbolen te groot worden weergegeven.</string>
     <string name="settings_live_rechecks">Verkeer opnieuw controleren tijdens het navigeren</string>
-    <string name="settings_live_rechecks_hint">Om de paar minuten tijdens een rit vraagt Vela Google om actueel verkeer vanaf je huidige positie. Dat maakt voorstellen voor een snellere route en de live aankomsttijd mogelijk, maar het vertelt Google ook waar op de route je bent. Uit: je route wordt nog steeds herberekend zodra je ervan afwijkt.</string>
+    <string name="settings_live_rechecks_hint">Om de paar minuten tijdens een rit vraagt Orestro Maps Google om actueel verkeer vanaf je huidige positie. Dat maakt voorstellen voor een snellere route en de live aankomsttijd mogelijk, maar het vertelt Google ook waar op de route je bent. Uit: je route wordt nog steeds herberekend zodra je ervan afwijkt.</string>
     <string name="nav_edit_route">Route bewerken</string>
     <string name="nav_edit_route_hint">Onderweg een stop toevoegen</string>
     <string name="nav_stops_remove_next">Volgende verwijderen</string>
@@ -861,13 +861,13 @@
     <string name="nav_stop_offer_remove">Stop verwijderen</string>
     <string name="settings_google_session">Google-sessie</string>
     <string name="settings_block_google_telemetry">Paginatelemetrie van Google blokkeren</string>
-    <string name="settings_block_google_telemetry_hint">Atlas Map laat de pagina\'s van Google nooit hun logging-pings of advertentieverzoeken verzenden. Schakel dit in om ook de achtergrondoproepen van de accountbalk op de telefoon te beantwoorden.</string>
+    <string name="settings_block_google_telemetry_hint">Orestro Maps laat de pagina\'s van Google nooit hun logging-pings of advertentieverzoeken verzenden. Schakel dit in om ook de achtergrondoproepen van de accountbalk op de telefoon te beantwoorden.</string>
     <string name="settings_google_session_limited">Google geeft deze telefoon op dit moment een beperkte weergave: minder foto\'s per pagina, bij sommige plaatsen geen drukke tijden, en Meer recensies laadt niets. Meestal gaat dat na een tijdje vanzelf over. Een gloednieuwe sessie begint ook beperkt, dus een nieuwe starten helpt zelden.</string>
     <string name="place_limited_view">Google toont op dit moment een beperkte weergave, dus drukke tijden en meer recensies kunnen hier ontbreken.</string>
-    <string name="settings_google_session_hint">Google herkent deze telefoon aan een cookie, dus wat Vela opzoekt zolang die geldig is, kan aan elkaar worden gekoppeld, zonder naam of account. Een nieuwe starten beperkt dat. Een nieuwe sessie krijgt een tijdje een kortere weergave van Google (minder recensies, bij sommige plaatsen geen drukke tijden).</string>
+    <string name="settings_google_session_hint">Google herkent deze telefoon aan een cookie, dus wat Orestro Maps opzoekt zolang die geldig is, kan aan elkaar worden gekoppeld, zonder naam of account. Een nieuwe starten beperkt dat. Een nieuwe sessie krijgt een tijdje een kortere weergave van Google (minder recensies, bij sommige plaatsen geen drukke tijden).</string>
     <string name="settings_google_session_week">Elke week een nieuwe starten (aanbevolen)</string>
     <string name="settings_google_session_day">Elke dag een nieuwe starten</string>
-    <string name="settings_google_session_launch">Elke keer dat Atlas Map opent een nieuwe starten (meest privé)</string>
+    <string name="settings_google_session_launch">Elke keer dat Orestro Maps opent een nieuwe starten (meest privé)</string>
     <string name="settings_google_session_launch_hint">Wat dit kost: Google behandelt elke sessie als een nieuwe bezoeker, dus je krijgt meestal de kortere weergave (ongeveer vijf recensies, vaak geen drukke tijden). Plaatsen laden iets trager en gebruiken meer data, omdat de eerste antwoorden van een nieuwe sessie ingekort terugkomen en opnieuw worden opgevraagd. Android herstart apps op de achtergrond, dus dit kan meerdere nieuwe sessies per dag betekenen, en veel nieuwe bezoekers vanaf één verbinding kunnen meer botcontroles van Google opleveren. Google ziet nog steeds je IP-adres, dat sessies vanaf één verbinding over een korte tijd toch al aan elkaar koppelt.</string>
     <string name="settings_google_session_now">Nu een nieuwe sessie starten</string>
     <string name="settings_google_session_done">Nieuwe Google-sessie gestart</string>
@@ -901,7 +901,7 @@
     <string name="settings_trip_batch_none">Elke geselecteerde rit is korter dan de inkortafstand, dus er blijft niets over om te delen. Probeer een kleinere.</string>
     <string name="settings_trip_batch_confirm">Zip delen</string>
     <string name="settings_name_trips">Elke rit een naam geven bij het opslaan</string>
-    <string name="settings_name_trips_hint">Nadat een opgenomen rit is afgelopen, vraagt Vela hoe je hem wilt noemen. Standaard uit; je kunt een rit later altijd hernoemen in de lijst hieronder.</string>
+    <string name="settings_name_trips_hint">Nadat een opgenomen rit is afgelopen, vraagt Orestro Maps hoe je hem wilt noemen. Standaard uit; je kunt een rit later altijd hernoemen in de lijst hieronder.</string>
     <string name="trip_name_prompt_title">Deze rit een naam geven</string>
     <string name="trip_name_prompt_save">Naam opslaan</string>
     <string name="trip_name_prompt_skip">Niet nu</string>
@@ -931,13 +931,13 @@
     <string name="whatsnew_full_notes">Volledige notities</string>
     <string name="settings_whatsnew">Wat is er nieuw in deze versie</string>
     <string name="settings_whatsnew_hint">De releasenotities van de build die je gebruikt.</string>
-    <string name="mapvm_export_trips_subject">Atlas Map-ritten: %1$d ritten (%2$d punten)</string>
-    <string name="mapvm_export_trip_scrubbed_subject">Atlas Map-rit: %1$d punten, uiteinden ingekort</string>
+    <string name="mapvm_export_trips_subject">Orestro Maps-ritten: %1$d ritten (%2$d punten)</string>
+    <string name="mapvm_export_trip_scrubbed_subject">Orestro Maps-rit: %1$d punten, uiteinden ingekort</string>
     <string name="mapvm_area_uses_pack">Plaatsen en adressen voor dit gebied komen mee met de download van %1$s</string>
     <string name="navservice_channel_turns_name">Gesproken afslagmeldingen</string>
     <string name="download_notif_channel">Downloads</string>
     <string name="download_notif_title">%1$s downloaden</string>
-    <string name="download_label_update">Vela-update</string>
+    <string name="download_label_update">Orestro Maps-update</string>
     <string name="download_label_map_data">kaartgegevens</string>
     <string name="download_label_offline_places">offline plaatsen</string>
     <string name="map_area_downloading">Dit gebied offline opslaan · %1$d%%</string>
@@ -965,7 +965,7 @@
     <string name="settings_voice_volume_louder">Luider</string>
     <string name="settings_voice_volume_loudest">Luidst</string>
     <string name="settings_voice_volume_hint">Hoe luid gesproken aanwijzingen spelen via je media, met de Vela-stem of een stem van je telefoon.</string>
-    <string name="place_avoid_not_honored">Deze routes kunnen nog steeds tolwegen, snelwegen of veerboten gebruiken: Google was niet bereikbaar om eromheen te plannen, en de open routeplanner kan dat niet. In een gedownload gebied vermijdt Atlas Map ze offline.</string>
+    <string name="place_avoid_not_honored">Deze routes kunnen nog steeds tolwegen, snelwegen of veerboten gebruiken: Google was niet bereikbaar om eromheen te plannen, en de open routeplanner kan dat niet. In een gedownload gebied vermijdt Orestro Maps ze offline.</string>
     <string name="settings_asr_engines_title">Spraakherkenning op het toestel</string>
     <string name="voice_capture_examples_title">Dingen die je kunt zeggen</string>
     <string name="voice_capture_example_home">\"Breng me naar huis\" of \"breng me naar mijn werk\"</string>
@@ -1008,9 +1008,9 @@
     <string name="settings_bike_safe">Fietsroutes bij voorkeur over fietspaden en rustige straten</string>
     <string name="settings_bike_safe_hint">Fietsroutes geven de voorkeur aan bewegwijzerde fietsroutes, fietspaden en woonstraten boven de snelste weg, zoals Google fietsroutes berekent. Gebruikt de offlinekaart indien gedownload, en anders online een open router. Uit geeft de gewone snelste fietsroute.</string>
     <string name="settings_route_picker">Routekiezer in Google-stijl</string>
-    <string name="settings_route_picker_hint">Toont één route tegelijk, met de andere achter een tik en hun tijden op de kaart, en Start onderaan. Zet dit uit voor het klassieke paneel van Vela, dat alle routes tegelijk toont.</string>
+    <string name="settings_route_picker_hint">Toont één route tegelijk, met de andere achter een tik en hun tijden op de kaart, en Start onderaan. Zet dit uit voor het klassieke paneel van Orestro Maps, dat alle routes tegelijk toont.</string>
     <string name="settings_route_bar">Balk met de weg verderop</string>
-    <string name="settings_route_bar_hint">Een strook naast de kaart die het verkeer toont en wat er op de rest van je route aankomt. Toont alleen wat Vela echt weet: files, verkeerslichten, stopborden, spoorwegovergangen, verkeersdrempels en camera\'s. Alleen staand.</string>
+    <string name="settings_route_bar_hint">Een strook naast de kaart die het verkeer toont en wat er op de rest van je route aankomt. Toont alleen wat Orestro Maps echt weet: files, verkeerslichten, stopborden, spoorwegovergangen, verkeersdrempels en camera\'s. Alleen staand.</string>
     <string name="settings_font">Lettertype</string>
     <string name="settings_font_system">Systeemlettertype</string>
     <string name="settings_font_choose">Een lettertypebestand kiezen…</string>
@@ -1052,7 +1052,7 @@
     <string name="settings_photos_on_tap">Foto\'s alleen laden als ik tik</string>
     <string name="settings_photos_on_tap_hint">Een plaats toont een knop Foto\'s tonen in plaats van de foto\'s te laden. Scheelt één Google-verzoek per plaats.</string>
     <string name="settings_details_retry">Wachten op drukke tijden</string>
-    <string name="settings_details_retry_hint">Google laat de drukke tijden vaak weg in het eerste antwoord, dus Vela vraagt tot twee keer opnieuw. Uit = één verzoek per plaats, en de drukke tijden kunnen ontbreken.</string>
+    <string name="settings_details_retry_hint">Google laat de drukke tijden vaak weg in het eerste antwoord, dus Orestro Maps vraagt tot twee keer opnieuw. Uit = één verzoek per plaats, en de drukke tijden kunnen ontbreken.</string>
     <string name="place_show_photos">Foto\'s tonen</string>
     <string name="place_no_photos">Nog geen foto\'s</string>
     <string name="place_all_n_reviews_open">Alle %1$d reviews</string>
@@ -1112,9 +1112,9 @@
     <string name="settings_storage_no_space">Daar is niet genoeg ruimte: de offline gegevens hebben ongeveer %1$d MB nodig.</string>
     <string name="settings_storage_moved">Offline gegevens verplaatst.</string>
     <string name="settings_storage_failed">Het verplaatsen is niet voltooid; de offline gegevens blijven waar ze waren.</string>
-    <string name="settings_maps_links_on">Links naar Google Maps openen in Vela.</string>
-    <string name="settings_maps_links_partial">Sommige Google Maps-links openen in Vela. Voeg de rest toe onder Standaard openen, dan werkt elk soort link.</string>
-    <string name="settings_maps_links_off">Android opent Google Maps-links in de browser. Om ze in Vela te openen, zet je Ondersteunde links openen aan en voeg je de links toe onder Standaard openen.</string>
+    <string name="settings_maps_links_on">Links naar Google Maps openen in Orestro Maps.</string>
+    <string name="settings_maps_links_partial">Sommige Google Maps-links openen in Orestro Maps. Voeg de rest toe onder Standaard openen, dan werkt elk soort link.</string>
+    <string name="settings_maps_links_off">Android opent Google Maps-links in de browser. Om ze in Orestro Maps te openen, zet je Ondersteunde links openen aan en voeg je de links toe onder Standaard openen.</string>
     <string name="settings_maps_links_open">Instellingen voor Standaard openen</string>
     <string name="mapvm_cells_progress">%1$s, deel %2$d van %3$d</string>
     <string name="mapvm_cells_ready">Aanwijzingen en plaatsen voor dit deel van %1$s werken offline</string>
@@ -1196,7 +1196,7 @@
     <string name="settings_link_action_place">Plaats tonen</string>
     <string name="settings_link_action_directions">Route openen</string>
     <string name="settings_link_action_start">Navigatie starten</string>
-    <string name="settings_link_action_hint">Wat er gebeurt als een andere app een locatie aan Atlas Map doorgeeft. Navigatie starten past bij bezorgapps die de ene stop na de andere sturen.</string>
+    <string name="settings_link_action_hint">Wat er gebeurt als een andere app een locatie aan Orestro Maps doorgeeft. Navigatie starten past bij bezorgapps die de ene stop na de andere sturen.</string>
     <string name="car_nearby">In de buurt</string>
     <string name="car_more_nearby">Meer in de buurt</string>
     <string name="car_saved">Opgeslagen</string>
@@ -1209,8 +1209,8 @@
     <string name="car_setting_avoid_highways">Snelwegen vermijden</string>
     <string name="car_setting_avoid_ferries">Veerboten vermijden</string>
     <string name="car_location_title">Locatie toestaan</string>
-    <string name="car_location_body">Atlas Map heeft die nodig om te tonen waar je bent en je de weg te wijzen</string>
-    <string name="car_location_denied">Locatie staat uit. Zet die aan voor Atlas Map in de instellingen van je telefoon.</string>
+    <string name="car_location_body">Orestro Maps heeft die nodig om te tonen waar je bent en je de weg te wijzen</string>
+    <string name="car_location_denied">Locatie staat uit. Zet die aan voor Orestro Maps in de instellingen van je telefoon.</string>
     <string name="settings_page_transitions">Paginaovergangen</string>
     <string name="settings_page_transitions_hint">Animeert pagina\'s en onderste panelen bij het openen en sluiten, en toont een voorbeeld van de vorige pagina bij het terug vegen.</string>
     <string name="place_avoid_label">Vermijden</string>
@@ -1260,7 +1260,7 @@
     <string name="street_view_offline">Street View heeft hier een verbinding nodig: deze plek is niet eerder bekeken</string>
     <string name="mapscreen_other_locations">Andere locaties tonen</string>
     <string name="settings_other_locations_auto">Andere locaties automatisch zoeken</string>
-    <string name="settings_other_locations_auto_hint">Als een zoekopdracht op naam bij één plaats uitkomt, vraagt Vela Google ook naar de andere locaties. Dat zijn bij elke zoekopdracht van dit soort een paar extra verzoeken aan Google. Uit: een knop \"Andere locaties tonen\" doet dit wanneer je erop tikt.</string>
+    <string name="settings_other_locations_auto_hint">Als een zoekopdracht op naam bij één plaats uitkomt, vraagt Orestro Maps Google ook naar de andere locaties. Dat zijn bij elke zoekopdracht van dit soort een paar extra verzoeken aan Google. Uit: een knop \"Andere locaties tonen\" doet dit wanneer je erop tikt.</string>
     <string name="mapscreen_view_map">Kaart bekijken</string>
     <string name="whatsnew_show_after_updates">Na updates tonen wat er nieuw is</string>
     <string name="replay_play">Afspelen</string>
@@ -1303,18 +1303,18 @@
     <string name="settings_map_names_local_english">Lokaal en Engels</string>
     <string name="settings_map_names_hint">Geromaniseerde namen worden machinaal gemaakt waar OpenStreetMap geen Engelse naam heeft, en lezen slecht in het Hebreeuws en enkele andere schriften. De app-taal en de stem veranderen niet.</string>
     <string name="settings_project">Project</string>
-    <string name="settings_project_hint">De website geeft het overzicht en de perspagina. Broncode, probleemmeldingen en discussies staan op GitHub.</string>
-    <string name="settings_project_github_button">Vela op GitHub</string>
+    <string name="settings_project_hint">Lees meer over Orestro Maps op de website. Bekijk de broncode of meld een probleem op GitHub.</string>
+    <string name="settings_project_github_button">GitHub</string>
     <string name="mapvm_rechecking_connection">Verbinding controleren…</string>
     <string name="mapvm_back_online">Weer online</string>
-    <string name="mapvm_still_offline">Nog steeds offline. Atlas Map merkt het meteen als de verbinding terug is.</string>
+    <string name="mapvm_still_offline">Nog steeds offline. Orestro Maps merkt het meteen als de verbinding terug is.</string>
     <string name="search_offline_recheck">Offline. Tik om opnieuw te controleren</string>
     <string name="settings_turn_declutter">Kaart vereenvoudigen in bochten</string>
     <string name="settings_turn_declutter_hint">Terwijl de kaart door een bocht draait, blijven alleen straatnamen zichtbaar. Plaatsen, borden en camera\'s komen terug zodra de kaart tot rust komt. Houdt bochten vloeiend op tragere telefoons.</string>
     <string name="settings_softkeys">Fysieke softkeys</string>
     <string name="settings_softkeys_hint">Zoom de kaart met de twee softkeys van de telefoon. Alleen voor telefoons met toetsen.</string>
     <string name="settings_softkeys_calibrate">Softkeys kalibreren</string>
-    <string name="settings_softkeys_calibrate_hint">Zoomen de softkeys niet? Tik hier en druk eerst op de linker- en dan op de rechtersoftkey, zodat Vela hun codes leert.</string>
+    <string name="settings_softkeys_calibrate_hint">Zoomen de softkeys niet? Tik hier en druk eerst op de linker- en dan op de rechtersoftkey, zodat Orestro Maps hun codes leert.</string>
     <string name="map_zoom_mode_hint">Zoom:  ◀ uit   ·   in ▶      TERUG om te sluiten</string>
     <string name="map_move_mode_hint">Kaart verplaatsen:  ◀ ▲ ▼ ▶      TERUG om te sluiten</string>
     <string name="softkey_zoom_menu">Zoom (◀ − ▶ +)</string>
@@ -1336,10 +1336,10 @@
     <string name="settings_start_view_place">Een plaats die ik kies</string>
     <string name="settings_start_view_use_current">Huidige kaartweergave gebruiken</string>
     <string name="settings_start_view_drive">Rijmodus</string>
-    <string name="settings_start_view_hint">Waar de kaart is als je Atlas Map start. De rijmodus is alleen de kaart in de routeweergave, voor een gemonteerde telefoon of tablet. Een link van een andere app opent nog steeds op zijn eigen plek.</string>
+    <string name="settings_start_view_hint">Waar de kaart is als je Orestro Maps start. De rijmodus is alleen de kaart in de routeweergave, voor een gemonteerde telefoon of tablet. Een link van een andere app opent nog steeds op zijn eigen plek.</string>
     <string name="driving_mode">Rijmodus</string>
     <string name="driving_mode_leave">Rijmodus verlaten</string>
-    <string name="settings_start_view_saved">Atlas Map opent in deze weergave.</string>
+    <string name="settings_start_view_saved">Orestro Maps opent in deze weergave.</string>
     <string name="settings_car_speed">Jouw snelheid op het scherm van de wagen</string>
     <string name="settings_car_speed_hint">Uit, het scherm van de auto geeft allee de geldende snelheidslimiet aan; de auto gebruikt zijn eigen snelheidsmeter.</string>
     <string name="settings_update_all_regions">Alles bijwerken (%1$d)</string>
@@ -1372,8 +1372,8 @@
     <string name="settings_place_names_most">Meest</string>
     <string name="settings_place_names_hint">Meer en Meest tonen de namen en symbolen van winkels, scholen en andere plekken wanneer je verder uitzoomt. Een drukke omgeving wordt hierdoor voller, en de kaart kan daar minder soepel bewegen.</string>
     <string name="nav_voice_button">Gesproken aanwijzingen: aan, alleen meldingen of uit</string>
-    <string name="welcome_feature_private_body">Geen account, geen advertenties, geen analyses en geen Vela-server.</string>
-    <string name="welcome_cameras_intro">Dit embleem markeert een Flock- of andere kentekenplaathercamera op de kaart. Vela kan ook:</string>
+    <string name="welcome_feature_private_body">Geen account, geen advertenties, geen analyses en geen Orestro Maps-server.</string>
+    <string name="welcome_cameras_intro">Dit embleem markeert een Flock- of andere kentekenplaathercamera op de kaart. Orestro Maps kan ook:</string>
     <string name="camera_badge_plate">Markering voor kentekenplaatcamera</string>
     <string name="camera_badge_speed">Marketing voor snelheidscamera</string>
     <string name="welcome_cameras_avoid">Eromheen rijden</string>
@@ -1401,7 +1401,7 @@
     </plurals>
     <string name="car_setting_traffic">Verkeer</string>
     <string name="settings_google_uses">Waar Google voor wordt gebruikt</string>
-    <string name="settings_google_uses_hint">Zet u er een uit en Vela stopt met het opvragen bij Google. Elke schakelaar bevindt zich ook op een aparte pagina.</string>
+    <string name="settings_google_uses_hint">Zet u er een uit en Orestro Maps stopt met het opvragen bij Google. Elke schakelaar bevindt zich ook op een aparte pagina.</string>
     <string name="settings_google_uses_traffic">Verkeer en routes</string>
     <string name="list_export">Deze lijst exporteren</string>
     <string name="list_delete_title">%1$s verwijderen?</string>
@@ -1431,15 +1431,15 @@
         <item quantity="other">%1$d plaatsen moeten door Google worden opgezocht, dus %2$s is niet gemaakt.</item>
     </plurals>
     <string name="settings_takeout_busy">Er wordt nog steeds een lijst geïmporteerd, dus wacht totdat dit klaar is.</string>
-    <string name="mapvm_export_list_subject">Vela-lijst: %1$s</string>
+    <string name="mapvm_export_list_subject">Orestro Maps-lijst: %1$s</string>
     <string name="mapvm_export_list_chooser">Lijst exporteren</string>
     <string name="settings_map_look">Uiterlijk van kaart</string>
-    <string name="settings_map_look_liberty">Atlas Map</string>
+    <string name="settings_map_look_liberty">Orestro Maps</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
-    <string name="settings_map_look_hint">Vela is de Liberty-stijl van OpenFreeMap met eigen kleuren, symbolen en wegbreedtes. De anderen zijn OpenFreeMap\'s Bright, Positron, Fiord en Black zonder aanpassingen; Fiord en Black zijn donker, ongeacht het thema.</string>
+    <string name="settings_map_look_hint">Orestro Maps is de Liberty-stijl van OpenFreeMap met eigen kleuren, symbolen en wegbreedtes. De anderen zijn OpenFreeMap\'s Bright, Positron, Fiord en Black zonder aanpassingen; Fiord en Black zijn donker, ongeacht het thema.</string>
     <string name="settings_map_buttons">Kaartknoppen</string>
     <string name="settings_map_buttons_round">Rond</string>
     <string name="settings_map_buttons_square">Vierkant</string>
@@ -1536,10 +1536,10 @@
     <string name="settings_offline_route_strip">De kaart samen met de route opslaan</string>
     <string name="settings_offline_route_strip_hint">Een rit die begint met een signaal slaat de kaart op langs de route, zodat deze nog steeds wordt weergegeven zonder signaal. De kaartserver krijgt in één keer alle tegels van de route.</string>
     <string name="settings_auto_parking">Opslaan waar ik parkeer</string>
-    <string name="settings_auto_parking_hint">Na een rit wordt de plek opgeslagen wanneer je bij de auto wegloopt, wanneer Android Auto wordt losgekoppeld, of wanneer je Atlas Map op je bestemming achterlaat.</string>
+    <string name="settings_auto_parking_hint">Na een rit wordt de plek opgeslagen wanneer je bij de auto wegloopt, wanneer Android Auto wordt losgekoppeld, of wanneer je Orestro Maps op je bestemming achterlaat.</string>
     <string name="settings_auto_parking_bt">Ook wanneer de Bluetooth van de auto wegvalt</string>
-    <string name="settings_auto_parking_bt_hint">Vraagt apparaten in de buurt, om uw auto van koptelefoons te onderscheiden, en om de locatie continu te gebruiken, zodat het werkt wanneer Atlas Map gesloten is.</string>
-    <string name="settings_auto_parking_bt_denied">Zonder apparaten in de buurt kan Atlas Map het Bluetooth van je auto niet onderscheiden van koptelefoons.</string>
+    <string name="settings_auto_parking_bt_hint">Vraagt apparaten in de buurt, om uw auto van koptelefoons te onderscheiden, en om de locatie continu te gebruiken, zodat het werkt wanneer Orestro Maps gesloten is.</string>
+    <string name="settings_auto_parking_bt_denied">Zonder apparaten in de buurt kan Orestro Maps het Bluetooth van je auto niet onderscheiden van koptelefoons.</string>
     <string name="settings_turn_with_travel">Draai de kaart tijdens de rit</string>
     <string name="settings_turn_with_travel_hint">Zonder route draait de kaart in jouw richting zodra je met rijsnelheid beweegt. Uitgeschakeld blijft hij noord-omhoog totdat je hem draait.</string>
     <string name="settings_car_lanes">Rijstrookbegeleiding op het autoscherm</string>
@@ -1578,7 +1578,7 @@
     <string name="settings_toll_transponder">Ik heb een toltransponder</string>
     <string name="settings_toll_transponder_hint">Zonder een transponder omvat de tol die op een route wordt weergegeven de kosten voor een rit die op het kenteken wordt gefactureerd.</string>
     <string name="settings_fused_position">FreeFused</string>
-    <string name="settings_fused_position_hint">Begeleiding combineert de GPS-fix met de snelheid en de richting van de GPS-metingen, waarbij grote hoogteverschillen worden genegeerd. Uit volgt de ruwe GPS-fix, zoals Vela eerder deed.</string>
+    <string name="settings_fused_position_hint">Begeleiding combineert de GPS-fix met de snelheid en de richting van de GPS-metingen, waarbij grote hoogteverschillen worden genegeerd. Uit volgt de ruwe GPS-fix, zoals Orestro Maps eerder deed.</string>
     <string name="settings_puck_shape_hint">Je kunt tijdens de navigatie ook op de pijl tikken.</string>
     <string name="puck_pick_done">Klaar</string>
     <string name="puck_pick_cancel">Annuleren</string>
@@ -1620,13 +1620,13 @@
     <string name="nav_limit_drop_spoken_kmh">Verderop: Snelheidslimiet daalt naar %1$d kilometer per uur</string>
     <string name="nav_limit_drop_spoken_mph">Verderop: Snelheidslimiet fagot naar %1$d miles per uur</string>
     <string name="settings_bike_share_layer">Deelfietsstations</string>
-    <string name="settings_bike_share_layer_hint">Toont deelfietsstations vanaf straatzoom met hun gratis fietsen, vanaf de open Transitous-service. Tik er één aan voor de gratis plaatsen. De tellingen vernieuwen elke minuut wanneer Vela open is.</string>
+    <string name="settings_bike_share_layer_hint">Toont deelfietsstations vanaf straatzoom met hun gratis fietsen, vanaf de open Transitous-service. Tik er één aan voor de gratis plaatsen. De tellingen vernieuwen elke minuut wanneer Orestro Maps open is.</string>
     <string name="place_bike_share_station">Deelfietsstation</string>
     <string name="map_layers_bike_share">Fietsdelen</string>
     <string name="transit_nav_bike_take">Neem een fiets bij %1$s.</string>
     <string name="transit_nav_bike_return">Lever hem weer in bij %1$s.</string>
     <string name="settings_backup_title">Instellingen-backup</string>
-    <string name="settings_backup_hint">Maak een back-up van Vela’s instellingen naar een bestand, of herstel ze op een ander apparaat: thema, kaart, eenheden, navigatie, stem, privacy, je interfacelettertype, en optioneel Thuis, Werk en je andere locaties. Importeren vervangt wat het bestand bevat en start Vela opnieuw.</string>
+    <string name="settings_backup_hint">Maak een back-up van Orestro Maps’ instellingen naar een bestand, of herstel ze op een ander apparaat: thema, kaart, eenheden, navigatie, stem, privacy, je interfacelettertype, en optioneel Thuis, Werk en je andere locaties. Importeren vervangt wat het bestand bevat en start Orestro Maps opnieuw.</string>
     <string name="settings_backup_export_title">Instellingen exporteren</string>
     <string name="settings_backup_places">Inclusief plaatsen</string>
     <string name="settings_backup_places_on_hint">Thuis en werk, opgeslagen routes, zoekgeschiedenis, de parkeerplek, waar de kaart opent en snelkoppelingen voor ritten staan in het bestand. Hou het voor jezelf: het laat zien waar je woont en naartoe gaat.</string>
@@ -1634,13 +1634,13 @@
     <string name="settings_backup_exported">Instellingen opgeslagen naar bestand.</string>
     <string name="settings_backup_write_error">De instellingen zijn niet opgeslagen.</string>
     <string name="settings_backup_empty">Dat bestand bevat geen instellingen.</string>
-    <string name="settings_backup_wrong_file">Dat is geen Vela-instellingenbestand.</string>
-    <string name="settings_backup_too_new">Dat instellingenbestand is van een nieuwere Vela. Werk Vela bij en importeer het daarna.</string>
+    <string name="settings_backup_wrong_file">Dat is geen Orestro Maps-instellingenbestand.</string>
+    <string name="settings_backup_too_new">Dat instellingenbestand is van een nieuwere Orestro Maps. Werk Orestro Maps bij en importeer het daarna.</string>
     <string name="settings_backup_confirm_title">Instellingen vervangen?</string>
     <string name="settings_backup_confirm_ok">Vervangen en opnieuw starten</string>
     <plurals name="settings_backup_confirm_text">
-        <item quantity="one">Je instellingen worden die uit het bestand (%1$d opgeslagen instelling). Alles wat het bestand op de standaardwaarde liet staan, gaat terug naar de standaard. Daarna start Vela opnieuw.</item>
-        <item quantity="other">Je instellingen worden die uit het bestand (%1$d opgeslagen instellingen). Alles wat het bestand op de standaardwaarde liet staan, gaat terug naar de standaard. Daarna start Vela opnieuw.</item>
+        <item quantity="one">Je instellingen worden die uit het bestand (%1$d opgeslagen instelling). Alles wat het bestand op de standaardwaarde liet staan, gaat terug naar de standaard. Daarna start Orestro Maps opnieuw.</item>
+        <item quantity="other">Je instellingen worden die uit het bestand (%1$d opgeslagen instellingen). Alles wat het bestand op de standaardwaarde liet staan, gaat terug naar de standaard. Daarna start Orestro Maps opnieuw.</item>
     </plurals>
     <plurals name="place_bike_share_bikes">
         <item quantity="one">%d fiets</item>
@@ -1691,38 +1691,38 @@
     <string name="navservice_car_title">Verbonden met uw auto</string>
     <string name="settings_maps_links_owned">Een link die grijs is of zichzelf weer uitschakelt, wordt bewaard door Google Maps of de Google-app. Schakel ondersteunde links in de standaardinstellingen van die app Openen eerst uit.</string>
     <string name="settings_android_auto">Android Auto</string>
-    <string name="settings_hub_android_auto_sub">Atlas Map op het scherm van uw auto</string>
+    <string name="settings_hub_android_auto_sub">Orestro Maps op het scherm van uw auto</string>
     <string name="car_alt_title">Android Auto-vervangingen</string>
-    <string name="car_alt_body">Gratis en open source. Het toont Atlas Map op het scherm van uw auto in plaats van Android Auto.</string>
+    <string name="car_alt_body">Gratis en open source. Het toont Orestro Maps op het scherm van uw auto in plaats van Android Auto.</string>
     <string name="car_alt_suggested">Voorgesteld. %1$s</string>
     <string name="car_alt_gearslip">Gemaakt naast Vela. Gratis en open source.</string>
     <string name="car_alt_aare">Gratis en open source. Het kan het certificaat ophalen waar veel auto\'s uit ongeveer 2020 om vragen.</string>
     <string name="car_alt_graphene_auto">Gearslip gemaakt voor GrapheneOS, zonder gebruiksrapporten.</string>
     <string name="car_alt_mycar">Gearslip met extra functies.</string>
-    <string name="car_check_listing_title">Atlas Map vermelden in Android Auto</string>
+    <string name="car_check_listing_title">Orestro Maps vermelden in Android Auto</string>
     <string name="car_check_king_title">King-installatieprogramma</string>
-    <string name="car_check_king_body">Het kan Atlas Map installeren zodat Android Auto het vermeldt. Het werkt, maar er zijn verschillende stappen nodig, en een update kan betekenen dat ze weer opnieuw moeten worden doorlopen.</string>
+    <string name="car_check_king_body">Het kan Orestro Maps installeren zodat Android Auto het vermeldt. Het werkt, maar er zijn verschillende stappen nodig, en een update kan betekenen dat ze weer opnieuw moeten worden doorlopen.</string>
     <string name="car_check_auto_yes">Android Auto is geïnstalleerd</string>
     <string name="car_check_auto_no">Android Auto is niet geïnstalleerd</string>
-    <string name="car_check_auto_no_body">Installeer het vanuit de Play Store om Atlas Map op het scherm van uw auto te gebruiken.</string>
-    <string name="car_check_record_yes">Atlas Map\'s installatie is vermeld als Play\'s</string>
-    <string name="car_check_record_no">Atlas Map\'s installatie is niet vermeld als Play\'s</string>
+    <string name="car_check_auto_no_body">Installeer het vanuit de Play Store om Orestro Maps op het scherm van uw auto te gebruiken.</string>
+    <string name="car_check_record_yes">Orestro Maps\' installatie is vermeld als Play\'s</string>
+    <string name="car_check_record_no">Orestro Maps\' installatie is niet vermeld als Play\'s</string>
     <string name="car_check_record_yes_body">Android Auto vermeldt alleen navigatie-apps die Play heeft geïnstalleerd, en Android telt deze installatie als één.</string>
     <string name="car_check_record_body">Android Auto vermeldt alleen navigatie-apps die Play heeft geïnstalleerd. Een installatie via King Installer telt als één.</string>
     <string name="car_check_guide">Lees de installatiehandleiding</string>
-    <string name="car_check_manual">Stappen die Atlas Map niet kan controleren</string>
+    <string name="car_check_manual">Stappen die Orestro Maps niet kan controleren</string>
     <string name="car_check_unknown_title">Onbekende bronnen in Android Auto</string>
-    <string name="car_check_unknown_body">Tik in de instellingen van Android Auto tien keer op Versie en schakel vervolgens Onbekende bronnen in onder Ontwikkelaarsinstellingen in het menu. Atlas Map kan niet zien of het aan staat.</string>
+    <string name="car_check_unknown_body">Tik in de instellingen van Android Auto tien keer op Versie en schakel vervolgens Onbekende bronnen in onder Ontwikkelaarsinstellingen in het menu. Orestro Maps kan niet zien of het aan staat.</string>
     <string name="car_check_updates_title">Updates</string>
-    <string name="car_check_updates_body">Een update die vanuit Vela is geïnstalleerd, maakt het record ongedaan, dus Vela houdt updates tegen. Het biedt in plaats daarvan het bestand aan om met hetzelfde hulpmiddel te installeren.</string>
-    <string name="car_check_sandboxed_title">Android Auto zal Atlas Map niet op deze telefoon vermelden</string>
+    <string name="car_check_updates_body">Een update die vanuit Orestro Maps is geïnstalleerd, maakt het record ongedaan, dus Orestro Maps houdt updates tegen. Het biedt in plaats daarvan het bestand aan om met hetzelfde hulpmiddel te installeren.</string>
+    <string name="car_check_sandboxed_title">Android Auto zal Orestro Maps niet op deze telefoon vermelden</string>
     <string name="car_check_sandboxed_body">Omdat Google Play als een gewone app draait, vermeldt Android Auto alleen de navigatie-apps die Google toestaat, maar deze zijn geïnstalleerd.</string>
     <string name="car_check_no_play_title">Android Auto kan niet draaien op deze telefoon</string>
     <string name="car_check_no_play_body">Het heeft Google Play-services nodig.</string>
-    <string name="car_prompt_title">Atlas Map in uw auto</string>
-    <string name="car_prompt_body_not_recorded">Android Auto zal Atlas Map niet vermelden zoals het nu is geïnstalleerd. Het opnieuw installeren van Atlas Map met King Installer kan dat oplossen, en Instellingen &gt; Android Auto laat zien hoe. %1$s, een gratis en open source Android Auto-vervanging, kan Atlas Map ook op het scherm van uw auto weergeven.</string>
-    <string name="car_prompt_body_sandboxed">Android Auto vermeldt Atlas Map niet op deze telefoon. %1$s, een gratis en open source vervanger voor Android Auto, kan dit op het scherm van uw auto weergeven.</string>
-    <string name="car_prompt_body_no_play">Android Auto kan niet op deze telefoon draaien zonder Google Play-services. %1$s, een gratis en open source vervanging voor Android Auto, kan Atlas Map op het scherm van uw auto weergeven.</string>
+    <string name="car_prompt_title">Orestro Maps in uw auto</string>
+    <string name="car_prompt_body_not_recorded">Android Auto zal Orestro Maps niet vermelden zoals het nu is geïnstalleerd. Het opnieuw installeren van Orestro Maps met King Installer kan dat oplossen, en Instellingen &gt; Android Auto laat zien hoe. %1$s, een gratis en open source Android Auto-vervanging, kan Orestro Maps ook op het scherm van uw auto weergeven.</string>
+    <string name="car_prompt_body_sandboxed">Android Auto vermeldt Orestro Maps niet op deze telefoon. %1$s, een gratis en open source vervanger voor Android Auto, kan dit op het scherm van uw auto weergeven.</string>
+    <string name="car_prompt_body_no_play">Android Auto kan niet op deze telefoon draaien zonder Google Play-services. %1$s, een gratis en open source vervanging voor Android Auto, kan Orestro Maps op het scherm van uw auto weergeven.</string>
     <string name="car_prompt_open">Laat zien</string>
     <string name="settings_faster_auto_min">Alleen als het tenminste bespaart</string>
     <string name="settings_faster_auto_min_any">Elke</string>
@@ -1750,23 +1750,23 @@
     <string name="car_phone_group">Op de telefoon</string>
     <string name="car_phone_map_setting">Toon de kaart ook op de telefoon</string>
     <string name="car_phone_map_setting_hint">Wanneer uitgeschakeld met een aangesloten autoscherm, toont de telefoon de volgende afslag in plaats van de kaart, en loopt de kaart van de auto soepeler.</string>
-    <string name="car_phone_title">Atlas Map is op het autoscherm</string>
+    <string name="car_phone_title">Orestro Maps is op het autoscherm</string>
     <string name="car_phone_show_map">Kaart hier weergeven</string>
     <string name="settings_route_line_width">Dikte van de routelijn</string>
     <string name="settings_route_line_width_normal">Normaal</string>
     <string name="settings_route_line_width_thick">Dik</string>
     <string name="settings_route_line_width_extra">Extra dik</string>
     <string name="settings_route_line_width_hint">Een dikkere routelijn is makkelijker te zien bij het rijden.</string>
-    <string name="keep_updating_title">Blijf Vela bijwerken</string>
-    <string name="keep_updating_body">In 2027 zal Android het bijwerken van apps zoals Vela blokkeren, tenzij een instelling is ingeschakeld. Het inschakelen hiervan vergt enkele stappen en een wachttijd van een dag.</string>
+    <string name="keep_updating_title">Blijf Orestro Maps bijwerken</string>
+    <string name="keep_updating_body">In 2027 zal Android het bijwerken van apps zoals Orestro Maps blokkeren, tenzij een instelling is ingeschakeld. Het inschakelen hiervan vergt enkele stappen en een wachttijd van een dag.</string>
     <string name="keep_updating_show_me">Laat me zien hoe</string>
     <string name="keep_updating_never">Herinner me er niet aan</string>
     <string name="update_not_installed_title">De update is niet geïnstalleerd</string>
     <string name="update_not_installed_body">Als Android het heeft geblokkeerd, toont de gids de instelling die updates doorlaat.</string>
-    <string name="settings_keep_updating_hint">In 2027 zal Android het bijwerken van apps zoals Vela blokkeren, tenzij een instelling in de Opties voor ontwikkelaars is ingeschakeld.</string>
+    <string name="settings_keep_updating_hint">In 2027 zal Android het bijwerken van apps zoals Orestro Maps blokkeren, tenzij een instelling in de Opties voor ontwikkelaars is ingeschakeld.</string>
     <string name="settings_keep_updating_dev_options">Opties voor ontwikkelaars openen</string>
     <string name="settings_keep_updating_dev_off">Opties voor ontwikkelaars inschakelen</string>
-    <string name="settings_keep_updating_not_needed">Er is niets te doen op deze telefoon. Het blokkeert geen updates van apps zoals Vela.</string>
+    <string name="settings_keep_updating_not_needed">Er is niets te doen op deze telefoon. Het blokkeert geen updates van apps zoals Orestro Maps.</string>
     <string name="settings_keep_updating_build_number">Tik zeven keer op het bouwnummer om de opties voor ontwikkelaars in te schakelen.</string>
     <string name="settings_speed_upcoming">Wijzigingen in de snelheidslimiet weergeven</string>
     <string name="settings_speed_upcoming_hint">Toont de volgende snelheidslimiet en de afstand tot deze op uw route.</string>
@@ -1785,7 +1785,7 @@
     <string name="navservice_car_all_time">Locatie altijd toestaan, zodat de autokaart werkt wanneer de telefoon is vergrendeld.</string>
     <string name="navservice_car_all_time_action">Toestaan</string>
     <string name="car_all_time_title">Locatie altijd toestaan?</string>
-    <string name="car_all_time_body">Wanneer uw auto verbinding maakt terwijl de telefoon is vergrendeld, laat Android Atlas Map alleen uw locatie zien als dit de hele tijd is toegestaan. Kies op het volgende scherm \"Altijd toestaan\".</string>
+    <string name="car_all_time_body">Wanneer uw auto verbinding maakt terwijl de telefoon is vergrendeld, laat Android Orestro Maps alleen uw locatie zien als dit de hele tijd is toegestaan. Kies op het volgende scherm \"Altijd toestaan\".</string>
     <string name="car_all_time_continue">Doorgaan</string>
     <string name="car_all_time_denied">Zonder dit kan de autokaart u niet vinden als de auto verbinding maakt terwijl de telefoon is vergrendeld.</string>
     <string name="car_all_time_row_title">Altijd locatie</string>

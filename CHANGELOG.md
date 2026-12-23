@@ -1,8 +1,16 @@
 # Release history
 
+## 0.6.2 · December 23, 2026
+
+[Download Orestro-Maps-0.6.2.apk](https://github.com/Lockheed-Martian/Orestro-Maps/releases/download/v0.6.2/Orestro-Maps-0.6.2.apk) · [Complete source](https://github.com/Lockheed-Martian/Orestro-Maps/releases/download/v0.6.2/Orestro-Maps-0.6.2-source.zip)
+
+Atlas Map is now **Orestro Maps**. Install the APK over your existing copy to keep your saved places, offline maps and settings. The icon stays the same.
+
+The new name appears in the launcher, setup, settings and notifications. About now opens the Orestro Maps website, repository and release notes. The privacy link opens this project’s policy.
+
 ## 0.6.1 · December 23, 2026
 
-[Download Atlas-Map-0.6.1.apk](https://github.com/Lockheed-Martian/Atlas-Map/releases/download/v0.6.1/Atlas-Map-0.6.1.apk) · [Complete source](https://github.com/Lockheed-Martian/Atlas-Map/releases/download/v0.6.1/Atlas-Map-0.6.1-source.zip)
+[Download Atlas-Map-0.6.1.apk](https://github.com/Lockheed-Martian/Orestro-Maps/releases/download/v0.6.1/Atlas-Map-0.6.1.apk) · [Complete source](https://github.com/Lockheed-Martian/Orestro-Maps/releases/download/v0.6.1/Atlas-Map-0.6.1-source.zip)
 
 This is the first public update since 0.5.2. It includes the navigation changes from the 0.6.0 development build below.
 
@@ -21,7 +29,7 @@ This is the first public update since 0.5.2. It includes the navigation changes 
 
 ## 0.5.2 · December 14, 2026
 
-[Download Atlas-Map-0.5.2.apk](https://github.com/Lockheed-Martian/Atlas-Map/releases/download/v0.5.2/Atlas-Map-0.5.2.apk)
+[Download Atlas-Map-0.5.2.apk](https://github.com/Lockheed-Martian/Orestro-Maps/releases/download/v0.5.2/Atlas-Map-0.5.2.apk)
 
 The compass no longer casts a shadow that ends in a straight line across the bottom of the button. This applies to the main map and the map below Street View. Tap the compass to reset the map to north as before.
 

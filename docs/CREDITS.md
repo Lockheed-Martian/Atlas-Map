@@ -1,10 +1,10 @@
 # Credits and notices
 
-## Where Atlas comes from
+## Where Orestro Maps comes from
 
-Atlas Map is a modified version of [Vela Maps](https://github.com/PimpinPumpkin/Vela), by PimpinPumpkin and the Vela contributors. The application and core now share one upstream release, [Vela v0.5.3476](https://github.com/PimpinPumpkin/Vela/tree/v0.5.3476) at [66259de3](https://github.com/PimpinPumpkin/Vela/commit/66259de3c8ee635aaf9512f7e33952957105d42d). Atlas 0.6.1 uses that release’s unmodified core module.
+Orestro Maps is a modified version of [Vela Maps](https://github.com/PimpinPumpkin/Vela), by PimpinPumpkin and the Vela contributors. The application and core now share one upstream release, [Vela v0.5.3476](https://github.com/PimpinPumpkin/Vela/tree/v0.5.3476) at [66259de3](https://github.com/PimpinPumpkin/Vela/commit/66259de3c8ee635aaf9512f7e33952957105d42d). Orestro Maps 0.6.2 uses that release’s unmodified core module.
 
-The December 23, 2026 build adds Atlas route planning, guidance panels, maneuver symbols and search controls. It retains the Atlas application ID, launcher artwork, typography, Street View layout and wide-screen support introduced in earlier builds. See the [GPLv3 license](../LICENSE).
+Orestro Maps was first released as Atlas Map. This fork changes the interface for search, place cards, Street View, route planning and turn-by-turn guidance. It keeps the original Android application ID so existing users can update in place. See the [GPLv3 license](../LICENSE).
 
 ## Maps, places and imagery
 
@@ -20,7 +20,7 @@ Satellite imagery comes from Esri World Imagery and, in some areas at close zoom
 
 The app includes [Open Sans](../app/src/main/assets/licenses/OpenSans-OFL.txt), [Google Sans Flex](../app/src/main/assets/licenses/GoogleSansFlex-OFL.txt) and [Vazirmatn](../app/src/main/assets/licenses/OFL-Vazirmatn.txt) under the SIL Open Font License 1.1. The linked notices identify the respective copyright holders. Google Sans Flex is a trademark of Google LLC.
 
-Atlas uses custom artwork alongside Google’s [Material Icons and Material Symbols](https://github.com/google/material-design-icons), including generated paths from Material Symbols Rounded. See the [Apache License 2.0](licenses/Apache-2.0.txt).
+Orestro Maps uses custom artwork alongside Google’s [Material Icons and Material Symbols](https://github.com/google/material-design-icons), including generated paths from Material Symbols Rounded. See the [Apache License 2.0](licenses/Apache-2.0.txt).
 
 ## Build dependencies
 
@@ -28,4 +28,4 @@ Atlas uses custom artwork alongside Google’s [Material Icons and Material Symb
 - [Cronet](https://chromium.googlesource.com/chromium/src/+/main/components/cronet/) provides network transport. The [Chromium and third-party notices](licenses/Cronet.txt) are from the distributed AAR.
 - [OsmAnd](https://github.com/osmandapp/OsmAnd) supplies offline routing components. See the [Vela build instructions](https://github.com/PimpinPumpkin/Vela/blob/v0.5.3476/docs/BUILDING.md) and the [checksums](../gradle/vela-inputs.sha256) for the binaries used here.
 
-Atlas Map is independent of Apple and Google. Apple Maps is a design reference. Neither company sponsors or endorses this project.
+Orestro Maps is independent of Apple and Google. Apple Maps is a design reference. Neither company sponsors or endorses this project.

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Atlas Map</string>
+    <string name="app_name" translatable="false">Orestro Maps</string>
     <string name="app_name_generic" translatable="false">Maps</string>
 
     <!-- shared search-category chip labels (map + along-route); the search QUERY stays English in code -->
@@ -29,10 +29,10 @@
     <string name="settings_follow_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_appearance_hint">Applies to Atlas Map only.</string>
+    <string name="settings_appearance_hint">Applies to Orestro Maps only.</string>
     <string name="settings_app_name_title">App name</string>
     <string name="settings_app_name_generic">Call it just “Maps”</string>
-    <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of Atlas Map, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
+    <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of Orestro Maps, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
     <string name="settings_dynamic_color">Material You colors</string>
     <string name="settings_dynamic_color_hint">Tints buttons and accents from your wallpaper. The map stays neutral.</string>
     <string name="settings_map_style">Map style</string>
@@ -120,7 +120,7 @@
     <string name="settings_transit_layer">Highlight transit lines</string>
     <string name="settings_transit_layer_hint">Draws train and subway lines on the map, each line in its own color where the open transit data has one.</string>
     <string name="settings_bike_share_layer">Bike-share stations</string>
-    <string name="settings_bike_share_layer_hint">Shows bike-share stations from street zoom with their free bikes, from the open Transitous service. Tap one for its free docks. The counts refresh every minute while Vela is open.</string>
+    <string name="settings_bike_share_layer_hint">Shows bike-share stations from street zoom with their free bikes, from the open Transitous service. Tap one for its free docks. The counts refresh every minute while Orestro Maps is open.</string>
     <string name="settings_transit_lines_metro">Subway, tram and light rail lines</string>
     <string name="settings_transit_lines_trains">Train lines</string>
     <string name="settings_transit_stops_bus">Bus stops</string>
@@ -166,7 +166,7 @@
     </plurals>
 
     <string name="settings_read_all_reviews">“Read all reviews” button</string>
-    <string name="settings_read_all_reviews_hint">Adds a “Read all reviews” button that opens Google\'s full reviews page inside the app, with every review. Off = Atlas Map\'s own review list only.</string>
+    <string name="settings_read_all_reviews_hint">Adds a “Read all reviews” button that opens Google’s full review page inside Orestro Maps. Turn it off to show only the reviews on the place card.</string>
     <string name="settings_buildings_3d">3D buildings</string>
     <string name="settings_buildings_3d_hint">Raised buildings at close zoom when the map is tilted. Turning this off can make panning smoother on older phones.</string>
     <string name="settings_building_overlay">Fill missing buildings</string>
@@ -186,7 +186,7 @@
     <string name="settings_texture_render_hint">Draws the map through a compatibility path that avoids some devices\' graphics driver bugs. Turns itself on if the map crashed the app at startup. Slightly slower; needs an app restart to apply.</string>
     <string name="settings_texture_render_auto_hint">Turned on automatically on %1$s after the map crashed at startup twice. If the map works with this off, leave it off: it is slower and can make the map stutter while driving. Needs an app restart to apply.</string>
     <string name="settings_show_reviews">Show reviews</string>
-    <string name="settings_show_reviews_hint">Off = place pages show no reviews, and Atlas Map never fetches them.</string>
+    <string name="settings_show_reviews_hint">Off = place pages show no reviews, and Orestro Maps never fetches them.</string>
     <string name="settings_load_photos">Load photos</string>
     <string name="settings_load_photos_hint">Off = place pages show no photos, and nothing gets downloaded for them. Saves data.</string>
     <string name="settings_hide_adult">Hide adult categories</string>
@@ -254,7 +254,7 @@
     <string name="settings_link_action_place">Show the place</string>
     <string name="settings_link_action_directions">Open directions</string>
     <string name="settings_link_action_start">Start navigation</string>
-    <string name="settings_link_action_hint">What happens when another app hands Atlas Map a location. Start navigation suits delivery apps that send one stop after another.</string>
+    <string name="settings_link_action_hint">What happens when another app hands Orestro Maps a location. Start navigation suits delivery apps that send one stop after another.</string>
     <string name="settings_confirm_end_nav">Ask before ending navigation</string>
     <string name="settings_confirm_end_nav_hint">Back during a drive always asks first. With this on, the red X asks too</string>
     <string name="nav_end_confirm_title">End navigation?</string>
@@ -264,10 +264,10 @@
     <string name="settings_parking_button">Parking button</string>
     <string name="settings_parking_button_hint">The P button on the map that saves where you parked. Off: it shows only while a spot is saved.</string>
     <string name="settings_auto_parking">Save where I park</string>
-    <string name="settings_auto_parking_hint">After a drive, the spot saves itself when you walk away from the car, when Android Auto disconnects, or when you leave Atlas Map at your destination.</string>
+    <string name="settings_auto_parking_hint">After a drive, the spot saves itself when you walk away from the car, when Android Auto disconnects, or when you leave Orestro Maps at your destination.</string>
     <string name="settings_auto_parking_bt">Also when the car\'s Bluetooth disconnects</string>
-    <string name="settings_auto_parking_bt_hint">Asks for Nearby devices, to tell your car from headphones, and for location all the time, so it works with Atlas Map closed.</string>
-    <string name="settings_auto_parking_bt_denied">Without Nearby devices, Atlas Map can\'t tell your car\'s Bluetooth from headphones.</string>
+    <string name="settings_auto_parking_bt_hint">Asks for Nearby devices, to tell your car from headphones, and for location all the time, so it works with Orestro Maps closed.</string>
+    <string name="settings_auto_parking_bt_denied">Without Nearby devices, Orestro Maps can\'t tell your car\'s Bluetooth from headphones.</string>
     <string name="settings_smooth_zoom">Smooth zoom</string>
     <string name="settings_smooth_zoom_hint">A pinch zooms at any speed and glides on after a flick. Off: the older gestures.</string>
     <string name="settings_two_finger_tilt">Tilt with two fingers</string>
@@ -282,10 +282,10 @@
     <string name="settings_start_view_place">A place I choose</string>
     <string name="settings_start_view_use_current">Use the current map view</string>
     <string name="settings_start_view_drive">Driving mode</string>
-    <string name="settings_start_view_hint">Where the map is when you start Atlas Map. Driving mode is the map alone in the drive\'s layout, for a mounted phone or tablet. A link from another app still opens on its own place.</string>
+    <string name="settings_start_view_hint">Where the map is when you start Orestro Maps. Driving mode is the map alone in the drive\'s layout, for a mounted phone or tablet. A link from another app still opens on its own place.</string>
     <string name="driving_mode">Driving mode</string>
     <string name="driving_mode_leave">Leave driving mode</string>
-    <string name="settings_start_view_saved">Atlas Map will open on this view.</string>
+    <string name="settings_start_view_saved">Orestro Maps will open on this view.</string>
     <string name="settings_speed_display">Show speed and speed limit</string>
     <string name="settings_speed_display_hint">Your speed and the posted limit while driving, on the phone and on the car screen</string>
     <string name="settings_car_speed">Your speed on the car screen</string>
@@ -334,14 +334,14 @@
     <string name="settings_saved_places_hint">Back up your starred places to a file, or restore them on another device. Import merges into what you already have. It never overwrites or removes anything, and it also reads GPX, KML and GeoJSON files exported from other map apps.</string>
     <string name="settings_import_nothing_new">Everything in that file is already saved.</string>
     <string name="settings_import_unreadable">That file could not be opened.</string>
-    <string name="settings_import_wrong_format">No places found in that file. Atlas Map reads its own exports, and GPX, KML or GeoJSON files saved from other map apps.</string>
+    <string name="settings_import_wrong_format">No places found in that file. Orestro Maps reads its own exports, and GPX, KML or GeoJSON files saved from other map apps.</string>
     <string name="settings_import_wrong_format_named">No places found in that %1$s file.</string> <!-- format -->
     <string name="settings_lists_import_is_places">That file holds saved places, not lists. Import it from Settings &gt; Saved places &gt; Import.</string>
     <string name="settings_import_no_picker">No file picker is available on this device, so a file cannot be chosen.</string>
     <string name="settings_no_saved_places">No saved places yet</string>
     <string name="settings_export">Export</string>
     <string name="settings_import">Import</string>
-    <string name="settings_data_privacy_hint">Vela talks to Google\'s public endpoints straight from this device: no backend, no account, no API key. Google sees your IP, query and map area, not who you are.</string>
+    <string name="settings_data_privacy_hint">Orestro Maps talks to Google\'s public endpoints straight from this device: no backend, no account, no API key. Google sees your IP, query and map area, not who you are.</string>
     <string name="nav_overview">Route overview</string>
     <string name="settings_map_places">Places on the map</string>
     <string name="settings_house_numbers">House numbers</string>
@@ -366,7 +366,7 @@
     <string name="settings_places_lookup">Look up tapped places on Google</string>
     <string name="settings_pin_lookup">Look up dropped pins on Google</string>
     <string name="settings_pin_lookup_hint">A dropped pin or a tapped house number takes the address Google Maps shows. Off = the address comes from OpenStreetMap and the point never reaches Google.</string>
-    <string name="settings_places_lookup_hint">Tapping a place fetches its hours, reviews and photos from Google, and Vela remembers the match so the next tap is instant. Off = a tapped place shows only what Vela\'s data has (name, type, address, phone, website) and nothing about the tap reaches Google. Search and directions still use Google.</string>
+    <string name="settings_places_lookup_hint">Tapping a place fetches its hours, reviews and photos from Google, and Orestro Maps remembers the match so the next tap is instant. Off = a tapped place shows only what Vela\'s data has (name, type, address, phone, website) and nothing about the tap reaches Google. Search and directions still use Google.</string>
     <string name="settings_places_source_more_title">Where Vela\'s place data comes from</string>
     <string name="settings_places_source_more_body">Vela\'s place data is Overture Maps, an open dataset of businesses maintained by Meta, Microsoft and others, plus AllThePlaces, which collects chains from their own store locators, with OpenStreetMap correcting where each shop actually sits. Vela bakes the three into map tiles and serves them from its own GitHub repository, so nothing about where you look goes to Meta or Google.\n\nIt streams in as you browse and downloads with a region for offline use. Where Vela has no data for an area yet, the map falls back to Google.\n\nSearch, place details, hours, reviews and photos always come from Google, whichever option you pick.</string>
     <string name="settings_show_civic">Parks, schools and civic places</string>
@@ -383,7 +383,7 @@
     <string name="settings_place_names_most">Most</string>
     <string name="settings_place_names_hint">More and Most show the names and icons of shops, schools and other places when zoomed further out. A busy area gets crowded, and the map can move less smoothly there.</string>
     <string name="settings_live_rechecks">Live traffic re-checks while navigating</string>
-    <string name="settings_live_rechecks_hint">Every couple of minutes during a drive, Vela asks Google for fresh traffic from your current position. That powers faster-route offers and the live arrival time, but it also tells Google where along the route you are. Off: your route still recalculates when you leave it.</string>
+    <string name="settings_live_rechecks_hint">Every couple of minutes during a drive, Orestro Maps asks Google for fresh traffic from your current position. That powers faster-route offers and the live arrival time, but it also tells Google where along the route you are. Off: your route still recalculates when you leave it.</string>
     <string name="nav_edit_route">Edit route</string>
     <string name="nav_edit_route_hint">Add a stop along the way</string>
     <string name="nav_bar_to_stop">To %1$s</string>
@@ -418,13 +418,13 @@
     <string name="google_usage_kind_lists">Shared lists</string>
     <string name="google_usage_kind_page">Google pages (%1$s)</string>
     <string name="google_usage_kind_other">Other</string>
-    <string name="settings_block_google_telemetry_hint">Atlas Map never lets Google\'s pages send their logging pings or ad requests. Turn this on to also answer the account bar\'s background calls on the phone.</string>
+    <string name="settings_block_google_telemetry_hint">Orestro Maps never lets Google\'s pages send their logging pings or ad requests. Turn this on to also answer the account bar\'s background calls on the phone.</string>
     <string name="settings_google_session_limited">Right now Google is giving this phone a limited view: fewer photos per page, no popular times on some places, and More reviews loads nothing. It usually lifts on its own after a while. A brand-new session starts out limited too, so starting one rarely helps.</string>
     <string name="place_limited_view">Google is showing a limited view right now, so popular times and more reviews may be missing here.</string>
-    <string name="settings_google_session_hint">Google remembers this phone by a cookie, so what Vela looks up while it lasts can be linked together, without any name or account. Starting a new one caps that. A new session gets a shorter view from Google for a while (fewer reviews, popular times missing on some places).</string>
+    <string name="settings_google_session_hint">Google remembers this phone by a cookie, so what Orestro Maps looks up while it lasts can be linked together, without any name or account. Starting a new one caps that. A new session gets a shorter view from Google for a while (fewer reviews, popular times missing on some places).</string>
     <string name="settings_google_session_week">Start a new one every week (recommended)</string>
     <string name="settings_google_session_day">Start a new one every day</string>
-    <string name="settings_google_session_launch">Start a new one every time Atlas Map opens (most private)</string>
+    <string name="settings_google_session_launch">Start a new one every time Orestro Maps opens (most private)</string>
     <string name="settings_google_session_launch_hint">What this costs: Google treats every session as a new visitor, so you mostly get its shorter view (about five reviews, popular times often missing). Places load a little slower and use more data, because a new session\'s first answers come back trimmed and are asked again. Android restarts apps in the background, so this can mean several new sessions a day, and many new visitors from one connection can draw more of Google\'s bot checks. Google still sees your IP address, which links sessions from one connection over a short time anyway.</string>
     <string name="settings_google_session_now">Start a new session now</string>
     <string name="settings_google_session_done">New Google session started</string>
@@ -435,10 +435,10 @@
     <string name="settings_clear_history_confirm_body">Recent searches, recent places, parking history and every recorded trip will be deleted. This cannot be undone. Saved places and lists are not affected.</string>
     <string name="settings_clear_history_done">History cleared</string>
     <string name="settings_privacy_button">What data Google receives</string>
-    <string name="settings_google_free">Use Atlas Map without Google</string>
+    <string name="settings_google_free">Use Orestro Maps without Google</string>
     <string name="settings_google_free_hint">Nothing is sent to Google. Search uses OpenStreetMap and your downloaded regions, places on the map come from Vela\'s own data, and routes come from the open router with no live traffic. You lose reviews, photos, Google\'s opening hours, live arrival times, Street View and the satellite close-ups. Transit directions come from the open planner. Downloaded regions still work fully offline.</string>
     <string name="settings_diagnostics">Diagnostics</string>
-    <string name="settings_diagnostics_hint">Off by default. When on, Atlas Map keeps a short local log you can export and hand to a developer. Nothing is uploaded, and turning it off wipes the log.</string>
+    <string name="settings_diagnostics_hint">Off by default. When on, Orestro Maps keeps a short local log you can export and hand to a developer. Nothing is uploaded, and turning it off wipes the log.</string>
     <string name="settings_share_diagnostics">Share diagnostics</string>
     <string name="settings_diag_nothing">Nothing recorded yet. Use the app, then export.</string>
     <string name="settings_diag_export">Export debug session</string>
@@ -492,30 +492,30 @@
     <string name="settings_location_test_left">Recording, %1$s left</string> <!-- format -->
     <string name="settings_location_test_stop">Stop</string>
     <string name="diag_location_test_name">Location test</string>
-    <string name="settings_name_trips_hint">After a recorded drive ends, Vela asks what to call it. Off by default; you can always rename a trip later in the list below.</string>
+    <string name="settings_name_trips_hint">After a recorded drive ends, Orestro Maps asks what to call it. Off by default; you can always rename a trip later in the list below.</string>
     <string name="trip_name_prompt_title">Name this drive</string>
     <string name="trip_name_prompt_save">Save name</string>
     <string name="trip_name_prompt_skip">Not now</string>
     <string name="settings_no_trips_hint">No trips recorded yet. Navigate somewhere with this on and it\'ll show up here to replay.</string>
     <string name="settings_trip_consent_title">Save your trips?</string>
-    <string name="settings_trip_consent_body">Atlas Map will record the GPS trace of each navigation on this phone, so a drive can be replayed for testing without driving it again. This is more revealing than diagnostics (it captures your exact routes) but it stays on the phone and is never uploaded. Turn it off any time.</string>
+    <string name="settings_trip_consent_body">Orestro Maps will record the GPS trace of each navigation on this phone, so a drive can be replayed for testing without driving it again. This is more revealing than diagnostics (it captures your exact routes) but it stays on the phone and is never uploaded. Turn it off any time.</string>
     <string name="settings_turn_on">Turn on</string>
     <string name="settings_cancel">Cancel</string>
-    <string name="settings_crash_hint">Atlas Map closed unexpectedly recently. Sending the crash report (stack trace) helps fix it. It\'s a plain text file, no personal data.</string>
+    <string name="settings_crash_hint">Orestro Maps closed unexpectedly recently. Sending the crash report (stack trace) helps fix it. It\'s a plain text file, no personal data.</string>
     <string name="settings_crash_export">Export crash report</string>
     <string name="settings_crash_discard">Discard</string>
     <string name="settings_crash_diag_offer">Diagnostics is off, so nothing was recorded leading up to this. Turn it on to capture more detail if it happens again.</string>
     <string name="settings_crash_enable_diag">Turn on diagnostics</string>
     <string name="settings_diag_consent_title">Turn on diagnostics?</string>
-    <string name="settings_diag_consent_body">Atlas Map will keep a short local log of your searches, routes and any errors. It never leaves the phone unless you tap Export and choose where to send it. Turn it off any time to wipe the log.</string>
+    <string name="settings_diag_consent_body">Orestro Maps will keep a short local log of your searches, routes and any errors. It never leaves the phone unless you tap Export and choose where to send it. Turn it off any time to wipe the log.</string>
     <string name="settings_about">About</string>
-    <string name="settings_about_hint">Atlas Map uses the Vela Maps engine: open tiles for the basemap, scraped Google for places, routing and traffic-aware ETAs, and a Piper voice that runs on the phone. GPLv3. No Play Services required.</string>
+    <string name="settings_about_hint">Orestro Maps uses the Vela Maps engine. Open map tiles provide the basemap. Google supplies place details, routes and traffic estimates. Piper speaks directions on your phone. GPLv3. No Google Play services required.</string>
     <string name="settings_support">Support</string>
-    <string name="settings_support_hint">Vela is free and ad-free. If it\'s become useful, a donation helps keep development going. Entirely optional.</string>
+    <string name="settings_support_hint">Orestro Maps runs on the Vela Maps engine. Donations go to the Vela team to support its development.</string>
     <string name="settings_support_button">Support Vela</string>
     <string name="donate_no_browser">No browser installed to open the donate page</string>
     <string name="settings_version">Version</string>
-    <string name="settings_version_line">Atlas Map %1$s  (build %2$d)</string> <!-- format -->
+    <string name="settings_version_line">Orestro Maps %1$s  (build %2$d)</string> <!-- format -->
     <string name="settings_installer_play">Installed by %1$s. This install is set up for Android Auto; an in-app update would undo that, so update through the same installer.</string>
     <string name="settings_installer_started_by">The install was started by %1$s, which is what newer Android Auto versions check.</string>
     <string name="settings_installer_none">Sideloaded (no installer recorded). Android Auto will not list this install.</string>
@@ -829,7 +829,7 @@
     <string name="welcome_get_started">Get started</string>
     <string name="welcome_continue">Continue</string>
     <string name="welcome_cameras_title">Plate cameras</string>
-    <string name="welcome_cameras_intro">This badge marks a Flock or other license plate reader on the map. Atlas Map can also:</string>
+    <string name="welcome_cameras_intro">This badge marks a Flock or other license plate reader on the map. Orestro Maps can also:</string>
     <string name="camera_badge_plate">License plate camera marker</string>
     <string name="camera_badge_speed">Speed camera marker</string>
     <string name="welcome_cameras_avoid">Route around them</string>
@@ -849,8 +849,8 @@
     <string name="settings_whatsnew">What\'s new in this version</string>
     <string name="settings_whatsnew_hint">The release notes for the build you are on.</string>
     <string name="whatsnew_show_after_updates">Show what\'s new after updates</string>
-    <string name="welcome_donate_title">Enjoying Vela?</string>
-    <string name="welcome_donate_body">Vela is free and ad-free, built on a shoestring. If it\'s become useful, a small one-off donation helps keep it going. Entirely optional, and this is the only time it\'ll ask. There\'s always a Support entry in Settings too.</string>
+    <string name="welcome_donate_title">Enjoying Orestro Maps?</string>
+    <string name="welcome_donate_body">Vela Maps powers Orestro Maps. A one-time donation supports the Vela team. This is the only time we’ll ask. You can also donate later in Settings.</string>
     <string name="welcome_donate_confirm">Support Vela</string>
     <string name="welcome_donate_dismiss">Maybe later</string>
 
@@ -917,11 +917,11 @@
     <string name="mapvm_replaying">Replaying %1$s…</string> <!-- format -->
     <string name="replay_play">Play</string>
     <string name="replay_pause">Pause</string>
-    <string name="mapvm_export_saved_subject">Atlas Map saved places (%1$d)</string> <!-- format -->
+    <string name="mapvm_export_saved_subject">Orestro Maps saved places (%1$d)</string> <!-- format -->
     <string name="mapvm_export_saved_chooser">Export saved places</string>
-    <string name="mapvm_export_trip_subject">Atlas Map trip: %1$s (%2$d points)</string> <!-- format -->
-    <string name="mapvm_export_trips_subject">Atlas Map trips: %1$d drives (%2$d points)</string> <!-- format -->
-    <string name="mapvm_export_trip_scrubbed_subject">Atlas Map trip: %1$d points, ends trimmed</string> <!-- format -->
+    <string name="mapvm_export_trip_subject">Orestro Maps trip: %1$s (%2$d points)</string> <!-- format -->
+    <string name="mapvm_export_trips_subject">Orestro Maps trips: %1$d drives (%2$d points)</string> <!-- format -->
+    <string name="mapvm_export_trip_scrubbed_subject">Orestro Maps trip: %1$d points, ends trimmed</string> <!-- format -->
     <string name="mapvm_share_trip_chooser">Share trip</string>
     <string name="mapvm_voice_sample">In a quarter mile, turn right onto Main Street.</string>
     <string name="mapvm_not_enough_space">Not enough free space for %1$s (%2$d MB)</string> <!-- format -->
@@ -955,23 +955,23 @@
     <string name="navservice_car_all_time">Allow location all the time so the car map works when the phone is locked.</string>
     <string name="navservice_car_all_time_action">Allow</string>
     <string name="car_all_time_title">Allow location all the time?</string>
-    <string name="car_all_time_body">When your car connects while the phone is locked, Android only lets Atlas Map see your location if it\'s allowed all the time. On the next screen, choose \"Allow all the time\".</string>
+    <string name="car_all_time_body">When your car connects while the phone is locked, Android only lets Orestro Maps see your location if it\'s allowed all the time. On the next screen, choose \"Allow all the time\".</string>
     <string name="car_all_time_continue">Continue</string>
     <string name="car_all_time_denied">Without it, the car map can\'t find you if the car connects while the phone is locked.</string>
 
-    <string name="update_available_title">Vela %1$s is available</string>
+    <string name="update_available_title">Orestro Maps %1$s is available</string>
     <string name="update_downloading">Downloading… %1$d%%</string>
     <string name="update_later">Not now</string>
     <string name="update_install">Update</string>
     <string name="update_download_failed">Update download failed. Try again later.</string>
-    <string name="update_car_title">This update will drop Vela from Android Auto</string>
-    <string name="update_car_body">Vela was installed in the way Android Auto accepts. Installing this update here replaces that, and the car will stop listing Vela until you install the file with the tool you used the first time (AAEnabler, King Installer).\n\nSave the file and install it that way to keep the car working.</string>
+    <string name="update_car_title">This update will drop Orestro Maps from Android Auto</string>
+    <string name="update_car_body">Orestro Maps was installed in the way Android Auto accepts. Installing this update here replaces that, and the car will stop listing Orestro Maps until you install the file with the tool you used the first time (AAEnabler, King Installer).\n\nSave the file and install it that way to keep the car working.</string>
     <string name="update_car_save">Save the file</string>
     <string name="update_car_anyway">Update anyway</string>
     <!-- Background-download keeper notification (DownloadService, issue #212). -->
     <string name="download_notif_channel">Downloads</string>
     <string name="download_notif_title">Downloading %1$s</string> <!-- format -->
-    <string name="download_label_update">Vela update</string>
+    <string name="download_label_update">Orestro Maps update</string>
     <string name="download_label_map_data">map data</string>
     <string name="download_label_offline_places">offline places</string>
     <!-- Map-area tile download: progress card + one completion flash (was hardcoded English
@@ -1073,11 +1073,11 @@
     <string name="car_setting_traffic">Traffic</string>
     <string name="car_setting_lanes">Lane guidance</string>
     <string name="car_location_title">Allow location</string>
-    <string name="car_location_body">Atlas Map needs it to show where you are and give directions</string>
+    <string name="car_location_body">Orestro Maps needs it to show where you are and give directions</string>
     <string name="car_all_time_row_title">Location all the time</string>
     <string name="car_all_time_row_body">Needed with the phone locked</string>
     <string name="car_all_time_row_toast">Choose \"Allow all the time\" on your phone</string>
-    <string name="car_location_denied">Location is off. Turn it on for Atlas Map in your phone\'s settings.</string>
+    <string name="car_location_denied">Location is off. Turn it on for Orestro Maps in your phone\'s settings.</string>
     <string name="car_no_route">No route available. Check your location.</string>
     <string name="map_parking_saved">Parking spot saved</string>
     <string name="map_parking_auto_saved">Saved where you parked</string>
@@ -1090,7 +1090,7 @@
     <string name="map_parking_earlier">Earlier spots</string>
     <string name="map_parking_clear">Clear parking</string>
     <string name="map_parking_moved">Parking moved here</string>
-    <string name="map_import_needs_google">A shared Google Maps list can\'t open while Vela runs without Google.</string>
+    <string name="map_import_needs_google">A shared Google Maps list can\'t open while Orestro Maps runs without Google.</string>
     <string name="map_link_needs_google">\"Open shared Google Maps links\" is off in Settings > Privacy.</string>
     <string name="map_link_unreadable">Couldn\'t open that link.</string>
     <string name="settings_performance">Performance</string>
@@ -1099,9 +1099,9 @@
     <string name="settings_full_place_load">Load all photos and reviews</string>
     <string name="settings_full_place_load_hint">Off, a place loads its first few photos and first page of reviews, and More photos or All reviews fetch the rest. On, every place you open walks its whole photo gallery and up to 50 reviews, which is slower and sends Google many more requests.</string>
     <string name="settings_speech_preload">Load voice search at startup</string>
-    <string name="settings_speech_preload_hint">Loads the voice search model when Vela opens, so the mic listens at once. It uses about 300 MB until two quiet minutes pass. Off, it loads when you tap into the search box. On by default on phones with about 8 GB of memory or more.</string>
+    <string name="settings_speech_preload_hint">Loads the voice search model when Orestro Maps opens, so the mic listens at once. It uses about 300 MB until two quiet minutes pass. Off, it loads when you tap into the search box. On by default on phones with about 8 GB of memory or more.</string>
     <string name="settings_google_uses">What Google is used for</string>
-    <string name="settings_google_uses_hint">Turn one off and Vela stops asking Google for it. Each switch is also on its own page.</string>
+    <string name="settings_google_uses_hint">Turn one off and Orestro Maps stops asking Google for it. Each switch is also on its own page.</string>
     <string name="settings_google_uses_traffic">Traffic and routes</string>
     <string name="settings_google_free_links">Open shared Google Maps links</string>
     <string name="settings_maps_links">Google Maps links</string>
@@ -1116,12 +1116,12 @@
     <string name="settings_storage_no_space">Not enough space there: the offline data needs about %1$d MB.</string>
     <string name="settings_storage_moved">Offline data moved.</string>
     <string name="settings_storage_failed">The move did not finish; the offline data stays where it was.</string>
-    <string name="settings_maps_links_on">Links to Google Maps open in Vela.</string>
-    <string name="settings_maps_links_partial">Some Google Maps links open in Vela. Add the rest under Open by default so every kind of link does.</string>
-    <string name="settings_maps_links_off">Android opens Google Maps links in the browser. To open them in Vela, turn on Open supported links and add the links under Open by default.</string>
+    <string name="settings_maps_links_on">Links to Google Maps open in Orestro Maps.</string>
+    <string name="settings_maps_links_partial">Some Google Maps links open in Orestro Maps. Add the rest under Open by default so every kind of link does.</string>
+    <string name="settings_maps_links_off">Android opens Google Maps links in the browser. To open them in Orestro Maps, turn on Open supported links and add the links under Open by default.</string>
     <string name="settings_maps_links_open">Open by default settings</string>
     <string name="settings_maps_links_owned">A link that is grayed out or turns itself back off is held by Google Maps or the Google app. Turn off Open supported links in that app\'s Open by default settings first.</string>
-    <string name="settings_google_free_links_hint">A short Google Maps link (maps.app.goo.gl) doesn\'t say where it points. With this on, Vela asks Google\'s link shortener once, with no cookies, and opens the place with the open sources. Full google.com/maps links open without asking. Shared lists still need Google.</string>
+    <string name="settings_google_free_links_hint">A short Google Maps link (maps.app.goo.gl) doesn\'t say where it points. With this on, Orestro Maps asks Google\'s link shortener once, with no cookies, and opens the place with the open sources. Full google.com/maps links open without asking. Shared lists still need Google.</string>
     <string name="map_mymap_failed">Couldn\'t open that custom map. It may not be shared by link.</string>
     <string name="map_import_failed">Couldn\'t import that list. Check the link and try again.</string>
     <string name="place_clear_parking">Clear parking</string>
@@ -1202,10 +1202,10 @@
     <string name="settings_voice_volume_louder">Louder</string>
     <string name="settings_voice_volume_loudest">Loudest</string>
     <string name="settings_voice_volume_hint">How loud spoken directions play over your media, with the Vela voice or a voice from your phone.</string>
-    <string name="place_avoid_not_honored">These routes may still use tolls, highways, or ferries: Google could not be reached to route around them, and the open router cannot. In a downloaded area Atlas Map avoids them offline.</string>
+    <string name="place_avoid_not_honored">These routes may still use tolls, highways, or ferries: Google could not be reached to route around them, and the open router cannot. In a downloaded area Orestro Maps avoids them offline.</string>
     <string name="settings_lists_export_hint">Back up your lists to a file, or restore them on another device. Import also takes a list from Google Takeout\'s Saved folder (one CSV per list); each place in it is looked up, so it needs a connection.</string>
     <string name="settings_backup_title">Settings backup</string>
-    <string name="settings_backup_hint">Back up Vela\'s settings to a file, or restore them on another device: theme, map, units, navigation, voice, privacy, your interface font, and optionally Home, Work and your other places. Import replaces what the file holds and restarts Vela.</string>
+    <string name="settings_backup_hint">Back up your Orestro Maps settings to a file, or restore them on another device: theme, map, units, navigation, voice, privacy, your interface font, and optionally Home, Work and your other places. Import replaces what the file holds and restarts Orestro Maps.</string>
     <string name="settings_backup_export_title">Export settings</string>
     <string name="settings_backup_places">Include places</string>
     <string name="settings_backup_places_on_hint">Home and Work, saved routes, search history, the parking spot, where the map opens and trip shortcuts go in the file. Keep it to yourself: it shows where you live and go.</string>
@@ -1213,13 +1213,13 @@
     <string name="settings_backup_exported">Settings saved to the file.</string>
     <string name="settings_backup_write_error">The settings could not be saved.</string>
     <string name="settings_backup_empty">That file holds no settings.</string>
-    <string name="settings_backup_wrong_file">That is not a Vela settings file.</string>
-    <string name="settings_backup_too_new">That settings file is from a newer Vela. Update Vela, then import it.</string>
+    <string name="settings_backup_wrong_file">That is not an Orestro Maps settings file.</string>
+    <string name="settings_backup_too_new">That settings file is from a newer version of Orestro Maps. Update Orestro Maps, then import it.</string>
     <string name="settings_backup_confirm_title">Replace your settings?</string>
     <string name="settings_backup_confirm_ok">Replace and restart</string>
     <plurals name="settings_backup_confirm_text">
-        <item quantity="one">Your settings become the ones in the file (%1$d saved setting). Any setting the file left at its default goes back to the default. Then Vela restarts.</item>
-        <item quantity="other">Your settings become the ones in the file (%1$d saved settings). Any setting the file left at its default goes back to the default. Then Vela restarts.</item>
+        <item quantity="one">Your settings become the ones in the file (%1$d saved setting). Any setting the file left at its default goes back to the default. Then Orestro Maps restarts.</item>
+        <item quantity="other">Your settings become the ones in the file (%1$d saved settings). Any setting the file left at its default goes back to the default. Then Orestro Maps restarts.</item>
     </plurals>
     <string name="settings_lists_imported">Imported %1$d list(s)</string>
     <string name="settings_takeout_list_default">Imported list</string>
@@ -1254,9 +1254,9 @@
     </plurals>
     <string name="settings_places_imported">Imported %1$d place(s)</string> <!-- format -->
     <string name="settings_no_lists">No lists to export yet</string>
-    <string name="mapvm_export_lists_subject">Vela lists (%1$d)</string>
+    <string name="mapvm_export_lists_subject">Orestro Maps lists (%1$d)</string>
     <string name="mapvm_export_lists_chooser">Export lists</string>
-    <string name="mapvm_export_list_subject">Vela list: %1$s</string> <!-- format -->
+    <string name="mapvm_export_list_subject">Orestro Maps list: %1$s</string> <!-- format -->
     <string name="mapvm_export_list_chooser">Export list</string>
     <string name="lists_empty_hint">No lists yet. Tap New to create one, or save a place from its page.</string>
     <plurals name="lists_place_count">
@@ -1286,7 +1286,7 @@
     <string name="settings_asr_engines_title">On-device recognition engine</string>
     <string name="settings_asr_engines_hint">Speech becomes a search right on your phone: no other app needed and nothing is uploaded. Download one or more engines and pick which the mic uses.</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>  <!-- format: languages · size -->
-    <string name="settings_asr_langs_whisper">Every language Vela supports</string>
+    <string name="settings_asr_langs_whisper">Every language Orestro Maps supports</string>
     <string name="settings_asr_langs_sensevoice">English, Chinese, Japanese, Korean, Cantonese</string>
     <string name="settings_asr_langs_moonshine">English only</string>
     <string name="settings_asr_active">Active</string>
@@ -1311,38 +1311,38 @@
     <string name="voice_cmd_eta">Arrival time, while driving</string>
     <string name="voice_cmd_hint">These work spoken or typed into the search bar, in the app language or English. Anything else runs as a normal search.</string>
     <string name="nav_precise_title">Precise location needed</string>
-    <string name="nav_precise_body">Turn-by-turn follows you with GPS, which needs precise location. Right now Atlas Map only knows your rough area.</string>
+    <string name="nav_precise_body">Turn-by-turn follows you with GPS, which needs precise location. Right now Orestro Maps only knows your rough area.</string>
     <string name="nav_precise_allow">Allow precise</string>
     <string name="nav_precise_toast">Turn-by-turn needs precise location</string>
     <string name="loc_off_title">Location is off</string>
-    <string name="loc_off_body">Vela doesn\'t have location access. You can allow it in system settings.</string>
+    <string name="loc_off_body">Orestro Maps doesn\'t have location access. You can allow it in system settings.</string>
     <string name="loc_off_settings">Open settings</string>
     <string name="loc_approx_title">Approximate location</string>
-    <string name="loc_approx_body">Vela only knows your rough area, not where you are. The map shows a wide circle instead of a dot, and turn-by-turn navigation won\'t work. You can switch to precise location whenever you want.</string>
+    <string name="loc_approx_body">Orestro Maps only knows your rough area, not where you are. The map shows a wide circle instead of a dot, and turn-by-turn navigation won\'t work. You can switch to precise location whenever you want.</string>
     <string name="loc_approx_allow">Allow precise</string>
     <string name="loc_approx_keep">Keep approximate</string>
     <string name="notif_ask_title">Skip notifications?</string>
-    <string name="notif_ask_body">Navigation keeps your next turn in a notification, so directions stay with you when the screen is off or you switch apps. Without it, directions only show inside Vela.</string>
+    <string name="notif_ask_body">Navigation keeps your next turn in a notification, so directions stay with you when the screen is off or you switch apps. Without it, directions only show inside Orestro Maps.</string>
     <string name="notif_ask_allow">Allow</string>
     <string name="notif_ask_skip">Skip</string>
     <string name="place_time_past_toast">That time has passed. Set to now.</string>
     <string name="settings_ui_scale">Interface size</string>
     <string name="settings_map_look">Map look</string>
-    <string name="settings_map_look_liberty">Atlas Map</string>
+    <string name="settings_map_look_liberty">Orestro Maps</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
-    <string name="settings_map_look_hint">Vela is OpenFreeMap\'s Liberty style with Vela\'s own colors, icons and road widths. The others are OpenFreeMap\'s Bright, Positron, Fiord and Black (its Dark style) as they come; Fiord and Black are dark whatever the theme.</string>
+    <string name="settings_map_look_hint">The Orestro Maps style combines OpenFreeMap’s Liberty with Vela’s colors, icons and road widths. Bright, Positron, Fiord and Black use OpenFreeMap’s original styles. Fiord and Black stay dark in both themes.</string>
     <string name="settings_map_colors">Map colors</string>
     <string name="settings_map_buttons">Map buttons</string>
     <string name="settings_map_buttons_round">Round</string>
     <string name="settings_map_buttons_square">Square</string>
     <string name="settings_map_buttons_hint">The locate and parking buttons on the map: round, or with square corners like the Material You apps around them.</string>
-    <string name="settings_map_colors_modern">Atlas</string>
+    <string name="settings_map_colors_modern">Orestro</string>
     <string name="settings_map_colors_classic">Classic</string>
     <string name="settings_map_colors_contrast">Contrast</string>
-    <string name="settings_map_colors_hint">Atlas uses pale streets by day and dark streets at night. Classic uses Vela’s original colors. Contrast highlights streets on a dark slate background at night.</string>
+    <string name="settings_map_colors_hint">Orestro uses pale streets by day and dark streets at night. Classic uses Vela’s original colors. Contrast highlights streets against a dark slate background at night.</string>
     <string name="shortcut_home">Home</string>
     <string name="shortcut_work">Work</string>
     <string name="map_satellite_attribution" translatable="false">Esri, Maxar, Earthstar Geographics</string>
@@ -1436,34 +1436,34 @@
     <string name="settings_hub_voice_sub">Spoken directions and voices</string>
     <string name="settings_hub_search_sub">Voice search, speech models and quick search buttons</string>
     <string name="settings_android_auto">Android Auto</string>
-    <string name="settings_hub_android_auto_sub">Atlas Map on your car\'s screen</string>
+    <string name="settings_hub_android_auto_sub">Orestro Maps on your car\'s screen</string>
     <!-- Settings > Android Auto. The readiness check on the page and the card are behind the carReadiness switch (SPEC 10.6). -->
     <string name="car_alt_title">Android Auto replacements</string>
     <!-- Under each Android Auto replacement's name, the same line for every app -->
-    <string name="car_alt_body">Free and open source. It shows Atlas Map on your car\'s screen in place of Android Auto.</string>
+    <string name="car_alt_body">Free and open source. It shows Orestro Maps on your car\'s screen in place of Android Auto.</string>
     <!-- %1$s is the line about the app, such as "Made alongside Vela. Free and open source." -->
     <string name="car_alt_suggested">Suggested. %1$s</string>
     <string name="car_alt_gearslip">Made alongside Vela. Free and open source.</string>
     <string name="car_alt_aare">Free and open source. It can fetch the certificate that many cars from about 2020 on ask for.</string>
     <string name="car_alt_graphene_auto">Gearslip made for GrapheneOS, with no usage reports.</string>
     <string name="car_alt_mycar">Gearslip with extra features.</string>
-    <string name="car_check_listing_title">Listing Atlas Map in Android Auto</string>
+    <string name="car_check_listing_title">Listing Orestro Maps in Android Auto</string>
     <string name="car_check_king_title">King Installer</string>
-    <string name="car_check_king_body">It can install Atlas Map so that Android Auto lists it. That works, but it takes several steps, and an update can mean doing them again.</string>
+    <string name="car_check_king_body">It can install Orestro Maps so that Android Auto lists it. That works, but it takes several steps, and an update can mean doing them again.</string>
     <string name="car_check_auto_yes">Android Auto is installed</string>
     <string name="car_check_auto_no">Android Auto is not installed</string>
-    <string name="car_check_auto_no_body">Install it from the Play Store to use Atlas Map on your car\'s screen.</string>
-    <string name="car_check_record_yes">Atlas Map\'s install is recorded as Play\'s</string>
-    <string name="car_check_record_no">Atlas Map\'s install is not recorded as Play\'s</string>
+    <string name="car_check_auto_no_body">Install it from the Play Store to use Orestro Maps on your car\'s screen.</string>
+    <string name="car_check_record_yes">Google Play is listed as the installer for Orestro Maps</string>
+    <string name="car_check_record_no">Google Play is not listed as the installer for Orestro Maps</string>
     <string name="car_check_record_yes_body">Android Auto lists only navigation apps that Play installed, and Android counts this install as one.</string>
     <string name="car_check_record_body">Android Auto lists only navigation apps that Play installed. An install through King Installer counts as one.</string>
     <string name="car_check_guide">Read the setup guide</string>
-    <string name="car_check_manual">Steps Atlas Map cannot check</string>
+    <string name="car_check_manual">Steps Orestro Maps cannot check</string>
     <string name="car_check_unknown_title">Unknown sources in Android Auto</string>
-    <string name="car_check_unknown_body">In Android Auto\'s settings, tap Version ten times, then turn on Unknown sources under Developer settings in the menu. Atlas Map cannot see whether it is on.</string>
+    <string name="car_check_unknown_body">In Android Auto\'s settings, tap Version ten times, then turn on Unknown sources under Developer settings in the menu. Orestro Maps cannot see whether it is on.</string>
     <string name="car_check_updates_title">Updates</string>
-    <string name="car_check_updates_body">An update installed from inside Vela undoes the record, so Vela holds updates back. It offers the file instead, to install with the same tool.</string>
-    <string name="car_check_sandboxed_title">Android Auto will not list Atlas Map on this phone</string>
+    <string name="car_check_updates_body">An update installed from inside Orestro Maps undoes the record, so Orestro Maps holds updates back. It offers the file instead, to install with the same tool.</string>
+    <string name="car_check_sandboxed_title">Android Auto will not list Orestro Maps on this phone</string>
     <string name="car_check_sandboxed_body">With Google Play running as an ordinary app, Android Auto lists only the navigation apps Google allows, however they were installed.</string>
     <string name="car_check_no_play_title">Android Auto cannot run on this phone</string>
     <string name="car_check_no_play_body">It needs Google Play services.</string>
@@ -1473,25 +1473,25 @@
     <string name="car_phone_map_setting">Show the map on the phone too</string>
     <string name="car_phone_map_setting_hint">When this is off, the phone shows the next turn in place of its map while a car screen is connected, and the car\'s map runs smoother.</string>
     <!-- On the phone in place of the map while a car screen is connected -->
-    <string name="car_phone_title">Atlas Map is on your car screen</string>
+    <string name="car_phone_title">Orestro Maps is on your car screen</string>
     <string name="car_phone_show_map">Show map here</string>
     <!-- The one-time Android Auto card on the map. %1$s is the name of an app that replaces Android Auto, such as Gearslip. -->
-    <string name="car_prompt_title">Atlas Map in your car</string>
-    <string name="car_prompt_body_not_recorded">Android Auto will not list Atlas Map as it is installed now. Installing Atlas Map again with King Installer can fix that, and Settings > Android Auto shows how. %1$s, a free and open source Android Auto replacement, can also show Atlas Map on your car\'s screen.</string>
-    <string name="car_prompt_body_sandboxed">Android Auto will not list Atlas Map on this phone. %1$s, a free and open source Android Auto replacement, can show it on your car\'s screen.</string>
-    <string name="car_prompt_body_no_play">Android Auto cannot run on this phone without Google Play services. %1$s, a free and open source Android Auto replacement, can show Atlas Map on your car\'s screen.</string>
+    <string name="car_prompt_title">Orestro Maps in your car</string>
+    <string name="car_prompt_body_not_recorded">Android Auto will not list Orestro Maps as it is installed now. Installing Orestro Maps again with King Installer can fix that, and Settings > Android Auto shows how. %1$s, a free and open source Android Auto replacement, can also show Orestro Maps on your car\'s screen.</string>
+    <string name="car_prompt_body_sandboxed">Android Auto will not list Orestro Maps on this phone. %1$s, a free and open source Android Auto replacement, can show it on your car\'s screen.</string>
+    <string name="car_prompt_body_no_play">Android Auto cannot run on this phone without Google Play services. %1$s, a free and open source Android Auto replacement, can show Orestro Maps on your car\'s screen.</string>
     <string name="car_prompt_open">Show me</string>
     <!-- Keep Vela updating: KeepUpdatingPrompt.kt, AboutSettings.kt -->
-    <string name="keep_updating_title">Keep Vela updating</string>
-    <string name="keep_updating_body">In 2027, Android will start blocking updates of apps like Vela unless a setting is on. Turning it on takes a few steps and a one-day wait.</string>
+    <string name="keep_updating_title">Keep Orestro Maps updating</string>
+    <string name="keep_updating_body">In 2027, Android will start blocking updates of apps like Orestro Maps unless a setting is on. Turning it on takes a few steps and a one-day wait.</string>
     <string name="keep_updating_show_me">Show me how</string>
     <string name="keep_updating_never">Don\'t remind me</string>
     <string name="update_not_installed_title">The update didn\'t install</string>
     <string name="update_not_installed_body">If Android blocked it, the guide shows the setting that lets updates through.</string>
-    <string name="settings_keep_updating_hint">In 2027, Android will start blocking updates of apps like Vela unless a setting in Developer options is on.</string>
+    <string name="settings_keep_updating_hint">In 2027, Android will start blocking updates of apps like Orestro Maps unless a setting in Developer options is on.</string>
     <string name="settings_keep_updating_dev_options">Open Developer options</string>
     <string name="settings_keep_updating_dev_off">Turn on Developer options</string>
-    <string name="settings_keep_updating_not_needed">Nothing to do on this phone. It doesn\'t block updates of apps like Vela.</string>
+    <string name="settings_keep_updating_not_needed">Nothing to do on this phone. It doesn\'t block updates of apps like Orestro Maps.</string>
     <string name="settings_keep_updating_build_number">Tap Build number seven times to turn on Developer options.</string>
     <string name="settings_hub_offline_sub">Offline maps, routing, places</string>
     <string name="settings_hub_saved_sub">Your lists, export, parking history</string>
@@ -1575,12 +1575,12 @@
     <string name="settings_map_names_local_english">Local and English</string>
     <string name="settings_map_names_hint">Romanized names are made by machine where OpenStreetMap has no English name, and read badly in Hebrew and some other scripts. The app language and the voice do not change.</string>
     <string name="settings_project">Project</string>
-    <string name="settings_project_hint">The website has the overview and the press page. Source code, bug reports and discussions are on GitHub.</string>
+    <string name="settings_project_hint">Visit the website to learn about Orestro Maps. View the source code or report a bug on GitHub.</string>
     <string name="settings_project_site_button">Website</string>
-    <string name="settings_project_github_button">Vela on GitHub</string>
+    <string name="settings_project_github_button">GitHub</string>
     <string name="mapvm_rechecking_connection">Checking the connection…</string>
     <string name="mapvm_back_online">Back online</string>
-    <string name="mapvm_still_offline">Still offline. Atlas Map will notice the moment the connection is back.</string>
+    <string name="mapvm_still_offline">Still offline. Orestro Maps will notice the moment the connection is back.</string>
     <string name="search_offline_recheck">Offline. Tap to check again</string>
     <string name="settings_turn_declutter">Simplify the map in turns</string>
     <string name="settings_turn_declutter_hint">While the map swings through a turn, only street names stay on it. Places, signs and cameras come back as soon as it settles. Keeps turns smooth on slower phones.</string>
@@ -1591,7 +1591,7 @@
     <string name="settings_bike_safe">Bike routes prefer bike lanes and quiet streets</string>
     <string name="settings_bike_safe_hint">Cycling routes favor signed cycle routes, bike lanes and residential streets over the fastest road, the way Google routes bikes. Uses the offline map where you have one downloaded, otherwise an open router online. Off gives the plain fastest bike route.</string>
     <string name="settings_route_picker">Google-style route picker</string>
-    <string name="settings_route_picker_hint">Shows one route at a time, with the others behind a tap and their times on the map, and Start along the bottom. Turn it off for Vela\'s classic panel, which lists every route at once.</string>
+    <string name="settings_route_picker_hint">Shows one route at a time, with the others behind a tap and their times on the map, and Start along the bottom. Turn it off for the classic Orestro Maps panel, which lists every route at once.</string>
     <string name="settings_toll_option">No-toll route option</string>
     <string name="settings_toll_option_hint">When you plan a drive, also asks for the same trip with tolls avoided. If the fastest route differs, it is marked "May have tolls" and the route without tolls is listed beside it, each with its own time and distance. One more directions request per trip.</string>
     <string name="route_may_have_tolls">May have tolls</string>
@@ -1601,7 +1601,7 @@
     <string name="settings_turn_instruction_text">Written directions on the turn card</string>
     <string name="settings_turn_instruction_text_hint">Off, the turn card at the top of a drive keeps only its arrow, distance, road signs and lanes; spoken directions are separate and do not change.</string>
     <string name="settings_route_bar">Road ahead bar</string>
-    <string name="settings_route_bar_hint">A strip beside the map showing traffic and what is coming up on the rest of your route. Shows only what Vela actually knows: congestion, lights, stop signs, level crossings, speed bumps and surveillance cameras. Portrait only.</string>
+    <string name="settings_route_bar_hint">A strip beside the map showing traffic and what is coming up on the rest of your route. Shows only what Orestro Maps actually knows: congestion, lights, stop signs, level crossings, speed bumps and surveillance cameras. Portrait only.</string>
     <string name="settings_route_bar_hide_empty">Hide when nothing is ahead</string>
     <string name="settings_route_bar_hide_empty_hint">Hides the bar while the next 5 km have none of those.</string>
     <string name="settings_font">Font</string>
@@ -1627,7 +1627,7 @@
     <string name="settings_softkeys">Hardware softkeys</string>
     <string name="settings_softkeys_hint">Zoom the map with the phone\'s two soft keys. Keypad phones only.</string>
     <string name="settings_softkeys_calibrate">Calibrate soft keys</string>
-    <string name="settings_softkeys_calibrate_hint">If the soft keys don\'t zoom, tap here and press your left then right soft key so Vela learns their codes.</string>
+    <string name="settings_softkeys_calibrate_hint">If the soft keys don\'t zoom, tap here and press your left then right soft key so Orestro Maps learns their codes.</string>
     <string name="map_zoom_mode_hint">Zoom:  ◀ out   ·   in ▶      BACK to exit</string>
     <string name="map_move_mode_hint">Move map:  ◀ ▲ ▼ ▶      BACK to exit</string>
     <string name="softkey_options">Options</string>
@@ -1645,7 +1645,7 @@
     <string name="mapscreen_filter_top_rated">4.0★</string>
     <string name="mapscreen_section_recent_searches">Recent searches</string>
     <string name="mapscreen_clear_recent_searches">Clear recent searches</string>
-    <string name="root_diag_title">Help improve Vela?</string>
+    <string name="root_diag_title">Help improve Orestro Maps?</string>
     <string name="root_diag_body">Both stay on your phone. Nothing is sent unless you export it. Change either any time in Settings.</string>
     <string name="root_diag_share_title">Share diagnostics</string>
     <string name="root_diag_share_desc">A short local log of searches, routes &amp; errors.</string>
@@ -1658,16 +1658,16 @@
     <string name="root_voice_mic_desc">Dictate searches without typing. Without it, the mic uses Google. One-time %1$d MB download.</string>  <!-- format -->
     <string name="root_voice_none_picked">Tick an option first, or choose Not now.</string>
     <string name="root_offline_title">Offline maps</string>
-    <string name="root_offline_body">Vela gets places, search and directions from Google, so with no signal only areas you have downloaded will work. Set up an area now so you are covered when you lose service.</string>
+    <string name="root_offline_body">Orestro Maps gets places, search and directions from Google, so with no signal only areas you have downloaded will work. Set up an area now so you are covered when you lose service.</string>
     <string name="root_offline_setup">Set up offline</string>
     <string name="mapvm_stop_added">Stop added</string>
  <!-- format -->
     <string name="voice_error_title">Voice search didn\'t start</string>
     <string name="voice_error_retry">Try again</string>
     <string name="voice_error_model">The voice model isn\'t ready. Re-download it in Settings \u2192 Search.</string>
-    <string name="voice_error_permission">Vela needs microphone permission to listen. Grant it in Android\'s app settings.</string>
+    <string name="voice_error_permission">Orestro Maps needs microphone permission to listen. Grant it in Android\'s app settings.</string>
     <string name="voice_error_vad">Part of the voice model is missing. Re-download it in Settings \u2192 Search.</string>
-    <string name="voice_error_audio">This phone wouldn\'t open its microphone for Vela. Close anything else that records audio and try again.</string>
+    <string name="voice_error_audio">This phone wouldn\'t open its microphone for Orestro Maps. Close anything else that records audio and try again.</string>
     <string name="voice_error_recording">Recording stopped unexpectedly. Try again.</string>
     <string name="no_browser_installed">Your device does not have a browser</string>
     <string name="routing_offer_title">Offline routing for %1$s?</string>
@@ -1719,7 +1719,7 @@
     <string name="settings_photos_on_tap">Load photos only when I tap</string>
     <string name="settings_photos_on_tap_hint">A place shows a Show photos button instead of loading its photos. Saves a Google request per place.</string>
     <string name="settings_details_retry">Wait for popular times</string>
-    <string name="settings_details_retry_hint">Google often leaves popular times out of its first answer, so Vela asks up to twice more. Off = one request per place, and popular times may be missing.</string>
+    <string name="settings_details_retry_hint">Google often leaves popular times out of its first answer, so Orestro Maps asks up to twice more. Off = one request per place, and popular times may be missing.</string>
     <string name="place_show_photos">Show photos</string>
     <string name="place_no_photos">No photos yet</string>
     <string name="place_all_n_reviews_open">All %1$d reviews</string> <!-- format -->
@@ -1728,7 +1728,7 @@
     <string name="settings_nav_north_up">Start drives north-up</string>
     <string name="settings_nav_north_up_hint">The map stays flat with north at the top while you drive. Tap the compass during a drive to switch.</string>
     <string name="settings_fused_position">FreeFused</string>
-    <string name="settings_fused_position_hint">Guidance blends the GPS fix with the speed and heading the GPS measures, so a jump off a tall building is ignored. Off follows the raw GPS fix, as Vela did before.</string>
+    <string name="settings_fused_position_hint">Guidance blends the GPS fix with the speed and heading the GPS measures, so a jump off a tall building is ignored. Off follows the raw GPS fix, as Orestro Maps did before.</string>
     <string name="settings_zoom_to_turn">Zoom to the next turn</string>
     <string name="settings_zoom_to_turn_hint">The map zooms out until the next turn sits just under the turn card, and back in as you near it. Made for long stretches between turns; street names and traffic lights do not show that far out. On the car screen too.</string>
     <string name="settings_zoom_to_turn_yaw">Turn toward the next turn</string>
@@ -1824,5 +1824,5 @@
     <string name="trip_shortcut_themed">Match themed icons</string>
     <string name="settings_theme_amoled_for_dark">AMOLED black for dark</string>
     <string name="settings_theme_amoled_for_dark_hint">When the app or the map turns dark on its own, with the system, at sunset or on a night drive, it goes true black instead of dark gray.</string>
-    <string name="atlas_updates_hint">Install Atlas Map updates from the same source as this build.</string>
+    <string name="atlas_updates_hint">Install Orestro Maps updates from the same source as this build.</string>
 </resources>

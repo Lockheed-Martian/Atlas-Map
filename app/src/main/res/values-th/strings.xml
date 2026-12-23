@@ -27,10 +27,10 @@
     <string name="settings_follow_system">ตามระบบ</string>
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_dark">มืด</string>
-    <string name="settings_appearance_hint">ใช้กับ Atlas Map เท่านั้น</string>
+    <string name="settings_appearance_hint">ใช้กับ Orestro Maps เท่านั้น</string>
     <string name="settings_app_name_title">ชื่อแอป</string>
     <string name="settings_app_name_generic">ตั้งชื่อแค่ว่า \"แผนที่\"</string>
-    <string name="settings_app_name_generic_hint">แสดงไอคอนแอปเป็นแผนที่ธรรมดาแทนแผนที่ Atlas Map เพื่อมุมมองแบบค่าเริ่มต้น คุณอาจจะต้องเพิ่มทางลัดหน้าจอหลักอีกครั้งหลังจากการเปลี่ยน</string>
+    <string name="settings_app_name_generic_hint">แสดงไอคอนแอปเป็นแผนที่ธรรมดาแทนแผนที่ Orestro Maps เพื่อมุมมองแบบค่าเริ่มต้น คุณอาจจะต้องเพิ่มทางลัดหน้าจอหลักอีกครั้งหลังจากการเปลี่ยน</string>
     <string name="settings_dynamic_color">สีแบบ Material You</string>
     <string name="settings_dynamic_color_hint">ปรับโทนสีและสีปุ่มตามวอลเปเปอร์ แผนที่ยังคงอยู่เหมือนเดิม</string>
     <string name="settings_map_style">สไตล์แผนที่</string>
@@ -155,7 +155,7 @@
         <item quantity="other">มีกล้อง %1$d ตัวบนเส้นทางนี้</item>
     </plurals>
     <string name="settings_read_all_reviews">ปุ่ม “อ่านรีวิวทั้งหมด”</string>
-    <string name="settings_read_all_reviews_hint">เพิ่มปุ่ม “อ่านรีวิวทั้งหมด” ที่เปิดหน้ารีวิวฉบับเต็มของ Google ภายในแอป พร้อมรีวิวทุกรายการ ปิด = แสดงเฉพาะรายการรีวิวของ Atlas Map เอง</string>
+    <string name="settings_read_all_reviews_hint">เพิ่มปุ่ม “อ่านรีวิวทั้งหมด” ที่เปิดหน้ารีวิวฉบับเต็มของ Google ภายในแอป พร้อมรีวิวทุกรายการ ปิด = แสดงเฉพาะรายการรีวิวของ Orestro Maps เอง</string>
     <string name="settings_buildings_3d">อาคาร 3 มิติ</string>
     <string name="settings_buildings_3d_hint">แสดงอาคารแบบยกสูงเมื่อซูมใกล้และเอียงแผนที่ การปิดตัวเลือกนี้อาจทำให้เลื่อนแผนที่ได้ลื่นขึ้นในโทรศัพท์รุ่นเก่า</string>
     <string name="settings_building_overlay">เติมอาคารที่ขาดหาย</string>
@@ -173,7 +173,7 @@
     <string name="settings_texture_render_hint">วาดแผนที่ผ่านเส้นทางแบบเข้ากันได้ที่เลี่ยงข้อบกพร่องของไดรเวอร์กราฟิกในอุปกรณ์บางรุ่น จะเปิดเองหากแผนที่ทำให้แอปค้างตอนเริ่มทำงาน ช้าลงเล็กน้อย ต้องรีสตาร์ทแอปจึงจะมีผล</string>
     <string name="settings_texture_render_auto_hint">เปิดอัตโนมัติบน %1$s หลังจากแผนที่ทำให้แอปค้างตอนเริ่มทำงานสองครั้ง หากแผนที่ทำงานได้เมื่อปิดตัวเลือกนี้ ให้ปิดไว้ เพราะช้ากว่าและอาจทำให้แผนที่กระตุกขณะขับรถ ต้องรีสตาร์ทแอปจึงจะมีผล</string>
     <string name="settings_show_reviews">แสดงรีวิว</string>
-    <string name="settings_show_reviews_hint">ปิด = หน้าสถานที่จะไม่แสดงรีวิว และ Atlas Map จะไม่ดึงรีวิวเลย</string>
+    <string name="settings_show_reviews_hint">ปิด = หน้าสถานที่จะไม่แสดงรีวิว และ Orestro Maps จะไม่ดึงรีวิวเลย</string>
     <string name="settings_load_photos">โหลดรูปภาพ</string>
     <string name="settings_load_photos_hint">ปิด = หน้าสถานที่จะไม่แสดงรูปภาพ และไม่มีการดาวน์โหลดรูปใดๆ ช่วยประหยัดเน็ต</string>
     <string name="settings_hide_adult">ซ่อนหมวดหมู่สำหรับผู้ใหญ่</string>
@@ -233,7 +233,7 @@
     <string name="settings_link_action_place">แสดงสถานที่</string>
     <string name="settings_link_action_directions">เปิดเส้นทาง</string>
     <string name="settings_link_action_start">เริ่มนำทาง</string>
-    <string name="settings_link_action_hint">สิ่งที่จะเกิดขึ้นเมื่อแอปอื่นส่งตำแหน่งมาให้ Atlas Map ตัวเลือกเริ่มนำทางเหมาะกับแอปส่งของที่ส่งจุดหมายมาทีละจุด</string>
+    <string name="settings_link_action_hint">สิ่งที่จะเกิดขึ้นเมื่อแอปอื่นส่งตำแหน่งมาให้ Orestro Maps ตัวเลือกเริ่มนำทางเหมาะกับแอปส่งของที่ส่งจุดหมายมาทีละจุด</string>
     <string name="settings_confirm_end_nav">ถามก่อนสิ้นสุดการนำทาง</string>
     <string name="settings_confirm_end_nav_hint">การกดกลับระหว่างขับรถจะถามก่อนเสมอ เมื่อเปิดตัวเลือกนี้ ปุ่ม X สีแดงจะถามด้วย</string>
     <string name="nav_end_confirm_title">สิ้นสุดการนำทางไหม</string>
@@ -252,10 +252,10 @@
     <string name="settings_start_view_place">สถานที่ที่ฉันเลือก</string>
     <string name="settings_start_view_use_current">ใช้มุมมองแผนที่ปัจจุบัน</string>
     <string name="settings_start_view_drive">โหมดขับรถ</string>
-    <string name="settings_start_view_hint">ตำแหน่งของแผนที่เมื่อคุณเปิด Atlas Map โหมดขับรถคือแผนที่อย่างเดียวในเลย์เอาต์สำหรับการขับรถ เหมาะกับโทรศัพท์หรือแท็บเล็ตที่ติดตั้งในรถ ลิงก์จากแอปอื่นจะยังเปิดที่สถานที่ของลิงก์นั้น</string>
+    <string name="settings_start_view_hint">ตำแหน่งของแผนที่เมื่อคุณเปิด Orestro Maps โหมดขับรถคือแผนที่อย่างเดียวในเลย์เอาต์สำหรับการขับรถ เหมาะกับโทรศัพท์หรือแท็บเล็ตที่ติดตั้งในรถ ลิงก์จากแอปอื่นจะยังเปิดที่สถานที่ของลิงก์นั้น</string>
     <string name="driving_mode">โหมดขับรถ</string>
     <string name="driving_mode_leave">ออกจากโหมดขับรถ</string>
-    <string name="settings_start_view_saved">Atlas Map จะเปิดที่มุมมองนี้</string>
+    <string name="settings_start_view_saved">Orestro Maps จะเปิดที่มุมมองนี้</string>
     <string name="settings_speed_display">แสดงความเร็วและความเร็วจำกัด</string>
     <string name="settings_speed_display_hint">ความเร็วของคุณและความเร็วจำกัดตามป้ายขณะขับรถ ทั้งบนโทรศัพท์และหน้าจอในรถ</string>
     <string name="settings_car_speed">ความเร็วของคุณบนหน้าจอในรถ</string>
@@ -300,14 +300,14 @@
     <string name="settings_saved_places_hint">สำรองสถานที่ที่ติดดาวไว้เป็นไฟล์ หรือกู้คืนบนอุปกรณ์อื่น การนำเข้าจะรวมเข้ากับข้อมูลที่มีอยู่ ไม่เขียนทับหรือลบสิ่งใด และยังอ่านไฟล์ GPX, KML และ GeoJSON ที่ส่งออกจากแอปแผนที่อื่นได้ด้วย</string>
     <string name="settings_import_nothing_new">ทุกอย่างในไฟล์นั้นบันทึกไว้แล้ว</string>
     <string name="settings_import_unreadable">เปิดไฟล์นั้นไม่ได้</string>
-    <string name="settings_import_wrong_format">ไม่พบสถานที่ในไฟล์นั้น Atlas Map อ่านไฟล์ที่ส่งออกจาก Atlas Map เอง และไฟล์ GPX, KML หรือ GeoJSON ที่บันทึกจากแอปแผนที่อื่น</string>
+    <string name="settings_import_wrong_format">ไม่พบสถานที่ในไฟล์นั้น Orestro Maps อ่านไฟล์ที่ส่งออกจาก Orestro Maps เอง และไฟล์ GPX, KML หรือ GeoJSON ที่บันทึกจากแอปแผนที่อื่น</string>
     <string name="settings_import_wrong_format_named">ไม่พบสถานที่ในไฟล์ %1$s นั้น</string>
     <string name="settings_lists_import_is_places">ไฟล์นั้นเก็บสถานที่ที่บันทึกไว้ ไม่ใช่รายการ นำเข้าได้จากการตั้งค่า &gt; สถานที่ที่บันทึกไว้ &gt; นำเข้า</string>
     <string name="settings_import_no_picker">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ จึงเลือกไฟล์ไม่ได้</string>
     <string name="settings_no_saved_places">ยังไม่มีสถานที่ที่บันทึกไว้</string>
     <string name="settings_export">ส่งออก</string>
     <string name="settings_import">นำเข้า</string>
-    <string name="settings_data_privacy_hint">Vela ติดต่อกับเซิร์ฟเวอร์สาธารณะของ Google โดยตรงจากอุปกรณ์นี้: ไม่มีเซิร์ฟเวอร์หลังบ้าน ไม่มีบัญชี ไม่มีคีย์ API Google จะเห็น IP คำค้นหา และพื้นที่แผนที่ของคุณ แต่ไม่รู้ว่าคุณเป็นใคร</string>
+    <string name="settings_data_privacy_hint">Orestro Maps ติดต่อกับเซิร์ฟเวอร์สาธารณะของ Google โดยตรงจากอุปกรณ์นี้: ไม่มีเซิร์ฟเวอร์หลังบ้าน ไม่มีบัญชี ไม่มีคีย์ API Google จะเห็น IP คำค้นหา และพื้นที่แผนที่ของคุณ แต่ไม่รู้ว่าคุณเป็นใคร</string>
     <string name="nav_overview">ภาพรวมเส้นทาง</string>
     <string name="settings_map_places">สถานที่บนแผนที่</string>
     <string name="settings_house_numbers">บ้านเลขที่</string>
@@ -328,7 +328,7 @@
     <string name="settings_places_source_more">ดูข้อมูลเพิ่มเติม</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">ค้นหาสถานที่ที่แตะใน Google</string>
-    <string name="settings_places_lookup_hint">การแตะสถานที่จะดึงเวลาทำการ รีวิว และรูปภาพจาก Google และ Vela จะจำการจับคู่ไว้เพื่อให้แตะครั้งต่อไปแสดงได้ทันที ปิด = สถานที่ที่แตะจะแสดงเฉพาะข้อมูลที่ Vela มี (ชื่อ ประเภท ที่อยู่ โทรศัพท์ เว็บไซต์) และไม่มีข้อมูลการแตะใดไปถึง Google การค้นหาและเส้นทางยังใช้ Google</string>
+    <string name="settings_places_lookup_hint">การแตะสถานที่จะดึงเวลาทำการ รีวิว และรูปภาพจาก Google และ Orestro Maps จะจำการจับคู่ไว้เพื่อให้แตะครั้งต่อไปแสดงได้ทันที ปิด = สถานที่ที่แตะจะแสดงเฉพาะข้อมูลที่ Vela มี (ชื่อ ประเภท ที่อยู่ โทรศัพท์ เว็บไซต์) และไม่มีข้อมูลการแตะใดไปถึง Google การค้นหาและเส้นทางยังใช้ Google</string>
     <string name="settings_places_source_more_title">ข้อมูลสถานที่ของ Vela มาจากไหน</string>
     <string name="settings_places_source_more_body">ข้อมูลสถานที่ของ Vela มาจาก Overture Maps ชุดข้อมูลร้านค้าแบบเปิดที่ดูแลโดย Meta, Microsoft และอื่นๆ ร่วมกับ AllThePlaces ที่รวบรวมร้านเครือข่ายจากระบบค้นหาสาขาของร้านเอง โดยมี OpenStreetMap ช่วยแก้ไขตำแหน่งจริงของแต่ละร้าน Vela รวมทั้งสามแหล่งเป็นไทล์แผนที่และให้บริการจากที่เก็บ GitHub ของตัวเอง จึงไม่มีข้อมูลว่าคุณดูที่ไหนส่งไปยัง Meta หรือ Google\n\nข้อมูลจะโหลดเข้ามาขณะคุณดูแผนที่ และดาวน์โหลดไปพร้อมภูมิภาคเพื่อใช้แบบออฟไลน์ ในพื้นที่ที่ Vela ยังไม่มีข้อมูล แผนที่จะใช้ข้อมูลจาก Google แทน\n\nการค้นหา รายละเอียดสถานที่ เวลาทำการ รีวิว และรูปภาพมาจาก Google เสมอ ไม่ว่าคุณจะเลือกตัวเลือกใด</string>
     <string name="settings_show_civic">สวนสาธารณะ โรงเรียน และสถานที่ราชการ</string>
@@ -341,7 +341,7 @@
     <string name="settings_poi_size_large">ใหญ่</string>
     <string name="settings_poi_icon_size_hint">ขนาดเล็กเหมาะกับหน้าจอความละเอียดต่ำ เช่น จอในรถยนต์ ซึ่งไอคอนขนาดปกติจะดูใหญ่เกินไป</string>
     <string name="settings_live_rechecks">ตรวจการจราจรสดซ้ำขณะนำทาง</string>
-    <string name="settings_live_rechecks_hint">ทุกสองสามนาทีระหว่างขับรถ Vela จะขอข้อมูลการจราจรล่าสุดจาก Google จากตำแหน่งปัจจุบันของคุณ ใช้สำหรับเสนอเส้นทางที่เร็วกว่าและเวลาถึงแบบสด แต่ก็ทำให้ Google รู้ว่าคุณอยู่ตรงไหนของเส้นทาง ปิด: เส้นทางยังคำนวณใหม่เมื่อคุณออกนอกเส้นทาง</string>
+    <string name="settings_live_rechecks_hint">ทุกสองสามนาทีระหว่างขับรถ Orestro Maps จะขอข้อมูลการจราจรล่าสุดจาก Google จากตำแหน่งปัจจุบันของคุณ ใช้สำหรับเสนอเส้นทางที่เร็วกว่าและเวลาถึงแบบสด แต่ก็ทำให้ Google รู้ว่าคุณอยู่ตรงไหนของเส้นทาง ปิด: เส้นทางยังคำนวณใหม่เมื่อคุณออกนอกเส้นทาง</string>
     <string name="nav_edit_route">แก้ไขเส้นทาง</string>
     <string name="nav_edit_route_hint">เพิ่มจุดแวะระหว่างทาง</string>
     <string name="nav_bar_to_stop">ไป %1$s</string>
@@ -375,13 +375,13 @@
     <string name="google_usage_kind_lists">รายการที่แชร์</string>
     <string name="google_usage_kind_page">หน้าเว็บ Google (%1$s)</string>
     <string name="google_usage_kind_other">อื่นๆ</string>
-    <string name="settings_block_google_telemetry_hint">หน้าเว็บของ Google รายงานข้อมูลของตัวเอง: การส่งสัญญาณบันทึกและการเรียกเบื้องหลังของแถบบัญชี Atlas Map ไม่ต้องใช้สิ่งเหล่านี้เลย แต่ค่าเริ่มต้นจะส่งออกไป เพราะเบราว์เซอร์ที่ไม่เคยส่งจะดูไม่เหมือนคนจริงในสายตาของ Google ซึ่งเป็นส่วนหนึ่งที่ใช้ตัดสินว่าเซสชันของคุณจะได้มุมมองแบบจำกัดหรือไม่ เปิดตัวเลือกนี้เพื่อให้โทรศัพท์ตอบคำขอเหล่านั้นเองแทน</string>
+    <string name="settings_block_google_telemetry_hint">หน้าเว็บของ Google รายงานข้อมูลของตัวเอง: การส่งสัญญาณบันทึกและการเรียกเบื้องหลังของแถบบัญชี Orestro Maps ไม่ต้องใช้สิ่งเหล่านี้เลย แต่ค่าเริ่มต้นจะส่งออกไป เพราะเบราว์เซอร์ที่ไม่เคยส่งจะดูไม่เหมือนคนจริงในสายตาของ Google ซึ่งเป็นส่วนหนึ่งที่ใช้ตัดสินว่าเซสชันของคุณจะได้มุมมองแบบจำกัดหรือไม่ เปิดตัวเลือกนี้เพื่อให้โทรศัพท์ตอบคำขอเหล่านั้นเองแทน</string>
     <string name="settings_google_session_limited">ตอนนี้ Google ให้มุมมองแบบจำกัดกับโทรศัพท์เครื่องนี้: รูปภาพต่อหน้าน้อยลง บางสถานที่ไม่มีช่วงเวลาที่มีคนเยอะ และรีวิวเพิ่มเติมจะโหลดไม่ขึ้น โดยทั่วไปจะหายไปเองหลังจากผ่านไปสักพัก เซสชันใหม่ก็เริ่มต้นแบบจำกัดเช่นกัน การเริ่มเซสชันใหม่จึงมักไม่ช่วย</string>
     <string name="place_limited_view">ตอนนี้ Google แสดงมุมมองแบบจำกัด ช่วงเวลาที่มีคนเยอะและรีวิวเพิ่มเติมจึงอาจไม่มีในที่นี้</string>
-    <string name="settings_google_session_hint">Google จดจำโทรศัพท์เครื่องนี้ด้วยคุกกี้ สิ่งที่ Vela ค้นหาในช่วงที่คุกกี้ยังอยู่จึงเชื่อมโยงกันได้ โดยไม่มีชื่อหรือบัญชีใดๆ การเริ่มเซสชันใหม่จะจำกัดสิ่งนี้ เซสชันใหม่จะได้มุมมองที่สั้นลงจาก Google สักระยะ (รีวิวน้อยลง บางสถานที่ไม่มีช่วงเวลาที่มีคนเยอะ)</string>
+    <string name="settings_google_session_hint">Google จดจำโทรศัพท์เครื่องนี้ด้วยคุกกี้ สิ่งที่ Orestro Maps ค้นหาในช่วงที่คุกกี้ยังอยู่จึงเชื่อมโยงกันได้ โดยไม่มีชื่อหรือบัญชีใดๆ การเริ่มเซสชันใหม่จะจำกัดสิ่งนี้ เซสชันใหม่จะได้มุมมองที่สั้นลงจาก Google สักระยะ (รีวิวน้อยลง บางสถานที่ไม่มีช่วงเวลาที่มีคนเยอะ)</string>
     <string name="settings_google_session_week">เริ่มเซสชันใหม่ทุกสัปดาห์ (แนะนำ)</string>
     <string name="settings_google_session_day">เริ่มเซสชันใหม่ทุกวัน</string>
-    <string name="settings_google_session_launch">เริ่มเซสชันใหม่ทุกครั้งที่เปิด Atlas Map (เป็นส่วนตัวที่สุด)</string>
+    <string name="settings_google_session_launch">เริ่มเซสชันใหม่ทุกครั้งที่เปิด Orestro Maps (เป็นส่วนตัวที่สุด)</string>
     <string name="settings_google_session_launch_hint">ข้อเสีย: Google จะถือว่าทุกเซสชันเป็นผู้เข้าชมใหม่ คุณจึงมักได้มุมมองแบบสั้น (รีวิวประมาณห้ารายการ มักไม่มีช่วงเวลาที่มีคนเยอะ) สถานที่โหลดช้าลงเล็กน้อยและใช้เน็ตมากขึ้น เพราะคำตอบแรกของเซสชันใหม่จะถูกตัดทอนและต้องขอใหม่ Android รีสตาร์ทแอปในเบื้องหลัง จึงอาจเกิดเซสชันใหม่หลายครั้งต่อวัน และผู้เข้าชมใหม่จำนวนมากจากการเชื่อมต่อเดียวอาจทำให้ Google ตรวจสอบบอทบ่อยขึ้น Google ยังเห็นที่อยู่ IP ของคุณ ซึ่งเชื่อมโยงเซสชันจากการเชื่อมต่อเดียวกันในช่วงเวลาสั้นๆ ได้อยู่ดี</string>
     <string name="settings_google_session_now">เริ่มเซสชันใหม่ตอนนี้</string>
     <string name="settings_google_session_done">เริ่มเซสชัน Google ใหม่แล้ว</string>
@@ -392,10 +392,10 @@
     <string name="settings_clear_history_confirm_body">การค้นหาล่าสุด สถานที่ล่าสุด ประวัติที่จอดรถ และการเดินทางที่บันทึกไว้ทั้งหมดจะถูกลบ และเรียกคืนไม่ได้ สถานที่และรายการที่บันทึกไว้จะไม่ได้รับผลกระทบ</string>
     <string name="settings_clear_history_done">ล้างประวัติแล้ว</string>
     <string name="settings_privacy_button">Google ได้รับข้อมูลอะไรบ้าง</string>
-    <string name="settings_google_free">ใช้ Atlas Map โดยไม่มี Google</string>
+    <string name="settings_google_free">ใช้ Orestro Maps โดยไม่มี Google</string>
     <string name="settings_google_free_hint">ไม่มีข้อมูลใดส่งไปยัง Google การค้นหาใช้ OpenStreetMap และภูมิภาคที่คุณดาวน์โหลดไว้ สถานที่บนแผนที่มาจากข้อมูลของ Vela เอง และเส้นทางมาจากระบบหาเส้นทางแบบเปิดโดยไม่มีการจราจรสด คุณจะไม่มีรีวิว รูปภาพ เวลาทำการจาก Google เวลาถึงแบบสด Street View และภาพดาวเทียมระยะใกล้ เส้นทางขนส่งสาธารณะมาจากระบบวางแผนแบบเปิด ภูมิภาคที่ดาวน์โหลดไว้ยังใช้งานแบบออฟไลน์ได้เต็มที่</string>
     <string name="settings_diagnostics">การวินิจฉัย</string>
-    <string name="settings_diagnostics_hint">ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด Atlas Map จะเก็บบันทึกสั้นๆ ไว้ในเครื่องที่คุณส่งออกและส่งให้นักพัฒนาได้ ไม่มีการอัปโหลดใดๆ และการปิดจะลบบันทึกนั้น</string>
+    <string name="settings_diagnostics_hint">ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด Orestro Maps จะเก็บบันทึกสั้นๆ ไว้ในเครื่องที่คุณส่งออกและส่งให้นักพัฒนาได้ ไม่มีการอัปโหลดใดๆ และการปิดจะลบบันทึกนั้น</string>
     <string name="settings_share_diagnostics">แชร์ข้อมูลการวินิจฉัย</string>
     <string name="settings_diag_nothing">ยังไม่มีบันทึก ใช้งานแอปก่อนแล้วจึงส่งออก</string>
     <string name="settings_diag_export">ส่งออกเซสชันดีบัก</string>
@@ -439,30 +439,30 @@
     <string name="settings_trip_batch_confirm">แชร์ zip</string>
     <string name="settings_trip_batch_saved">บันทึกเส้นทางทั้งหมดแล้ว</string>
     <string name="settings_name_trips">ตั้งชื่อการเดินทางแต่ละครั้งเมื่อบันทึก</string>
-    <string name="settings_name_trips_hint">หลังการขับที่บันทึกไว้จบลง Vela จะถามว่าจะตั้งชื่ออะไร ปิดไว้เป็นค่าเริ่มต้น คุณเปลี่ยนชื่อการเดินทางในรายการด้านล่างได้เสมอ</string>
+    <string name="settings_name_trips_hint">หลังการขับที่บันทึกไว้จบลง Orestro Maps จะถามว่าจะตั้งชื่ออะไร ปิดไว้เป็นค่าเริ่มต้น คุณเปลี่ยนชื่อการเดินทางในรายการด้านล่างได้เสมอ</string>
     <string name="trip_name_prompt_title">ตั้งชื่อการขับครั้งนี้</string>
     <string name="trip_name_prompt_save">บันทึกชื่อ</string>
     <string name="trip_name_prompt_skip">ไว้ทีหลัง</string>
     <string name="settings_no_trips_hint">ยังไม่มีการเดินทางที่บันทึกไว้ เปิดตัวเลือกนี้แล้วนำทางไปที่ใดที่หนึ่ง การเดินทางจะแสดงที่นี่ให้เล่นซ้ำ</string>
     <string name="settings_trip_consent_title">บันทึกการเดินทางของคุณไหม</string>
-    <string name="settings_trip_consent_body">Atlas Map จะบันทึกเส้นทาง GPS ของการนำทางแต่ละครั้งไว้ในโทรศัพท์เครื่องนี้ เพื่อเล่นซ้ำสำหรับการทดสอบได้โดยไม่ต้องขับใหม่ ข้อมูลนี้เปิดเผยมากกว่าการวินิจฉัย (บันทึกเส้นทางที่คุณใช้จริง) แต่จะอยู่ในโทรศัพท์และไม่ถูกอัปโหลด ปิดได้ทุกเมื่อ</string>
+    <string name="settings_trip_consent_body">Orestro Maps จะบันทึกเส้นทาง GPS ของการนำทางแต่ละครั้งไว้ในโทรศัพท์เครื่องนี้ เพื่อเล่นซ้ำสำหรับการทดสอบได้โดยไม่ต้องขับใหม่ ข้อมูลนี้เปิดเผยมากกว่าการวินิจฉัย (บันทึกเส้นทางที่คุณใช้จริง) แต่จะอยู่ในโทรศัพท์และไม่ถูกอัปโหลด ปิดได้ทุกเมื่อ</string>
     <string name="settings_turn_on">เปิด</string>
     <string name="settings_cancel">ยกเลิก</string>
-    <string name="settings_crash_hint">Atlas Map ปิดตัวลงโดยไม่คาดคิดเมื่อเร็วๆ นี้ การส่งรายงานข้อขัดข้อง (stack trace) จะช่วยให้แก้ไขได้ เป็นไฟล์ข้อความธรรมดา ไม่มีข้อมูลส่วนตัว</string>
+    <string name="settings_crash_hint">Orestro Maps ปิดตัวลงโดยไม่คาดคิดเมื่อเร็วๆ นี้ การส่งรายงานข้อขัดข้อง (stack trace) จะช่วยให้แก้ไขได้ เป็นไฟล์ข้อความธรรมดา ไม่มีข้อมูลส่วนตัว</string>
     <string name="settings_crash_export">ส่งออกรายงานข้อขัดข้อง</string>
     <string name="settings_crash_discard">ทิ้ง</string>
     <string name="settings_crash_diag_offer">การวินิจฉัยปิดอยู่ จึงไม่มีการบันทึกสิ่งที่เกิดขึ้นก่อนหน้านี้ เปิดการวินิจฉัยเพื่อเก็บรายละเอียดเพิ่มเติมหากเกิดขึ้นอีก</string>
     <string name="settings_crash_enable_diag">เปิดการวินิจฉัย</string>
     <string name="settings_diag_consent_title">เปิดการวินิจฉัยไหม</string>
-    <string name="settings_diag_consent_body">Atlas Map จะเก็บบันทึกสั้นๆ ในเครื่องเกี่ยวกับการค้นหา เส้นทาง และข้อผิดพลาดต่างๆ บันทึกจะไม่ออกจากโทรศัพท์ เว้นแต่คุณแตะส่งออกและเลือกปลายทางเอง ปิดได้ทุกเมื่อเพื่อลบบันทึก</string>
+    <string name="settings_diag_consent_body">Orestro Maps จะเก็บบันทึกสั้นๆ ในเครื่องเกี่ยวกับการค้นหา เส้นทาง และข้อผิดพลาดต่างๆ บันทึกจะไม่ออกจากโทรศัพท์ เว้นแต่คุณแตะส่งออกและเลือกปลายทางเอง ปิดได้ทุกเมื่อเพื่อลบบันทึก</string>
     <string name="settings_about">เกี่ยวกับ</string>
-    <string name="settings_about_hint">Vela คือแอปแผนที่ที่ไม่พึ่งบริการของ Google: ใช้ไทล์แบบเปิดเป็นแผนที่ฐาน ดึงข้อมูลสถานที่ เส้นทาง และเวลาถึงตามสภาพจราจรจาก Google และมีเสียง Piper ที่ทำงานบนโทรศัพท์ GPLv3 ไม่ต้องใช้ Play Services</string>
+    <string name="settings_about_hint">Orestro Maps คือแอปแผนที่ที่ไม่พึ่งบริการของ Google: ใช้ไทล์แบบเปิดเป็นแผนที่ฐาน ดึงข้อมูลสถานที่ เส้นทาง และเวลาถึงตามสภาพจราจรจาก Google และมีเสียง Piper ที่ทำงานบนโทรศัพท์ GPLv3 ไม่ต้องใช้ Play Services</string>
     <string name="settings_support">สนับสนุน</string>
     <string name="settings_support_hint">Vela ใช้ฟรีและไม่มีโฆษณา หากแอปมีประโยชน์กับคุณ การบริจาคจะช่วยให้การพัฒนาเดินหน้าต่อไป ไม่บังคับแต่อย่างใด</string>
     <string name="settings_support_button">สนับสนุน Vela</string>
     <string name="donate_no_browser">ไม่มีเบราว์เซอร์สำหรับเปิดหน้าบริจาค</string>
     <string name="settings_version">เวอร์ชัน</string>
-    <string name="settings_version_line">Atlas Map %1$s  (บิลด์ %2$d)</string>
+    <string name="settings_version_line">Orestro Maps %1$s  (บิลด์ %2$d)</string>
     <string name="settings_installer_play">ติดตั้งโดย %1$s การติดตั้งนี้ตั้งค่าไว้สำหรับ Android Auto การอัปเดตภายในแอปจะยกเลิกการตั้งค่านั้น จึงควรอัปเดตผ่านตัวติดตั้งเดิม</string>
     <string name="settings_installer_started_by">การติดตั้งเริ่มโดย %1$s ซึ่งเป็นสิ่งที่ Android Auto เวอร์ชันใหม่ตรวจสอบ</string>
     <string name="settings_installer_none">ติดตั้งเอง (ไม่มีการบันทึกตัวติดตั้ง) Android Auto จะไม่แสดงการติดตั้งนี้</string>
@@ -739,7 +739,7 @@
     <!-- welcome: WelcomeScreen.kt -->
     <string name="welcome_tagline">แผนที่และการนำทาง ไร้ Google</string>
     <string name="welcome_feature_no_tracking_title">ไม่มีการติดตาม</string>
-    <string name="welcome_feature_private_body">ไม่มีบัญชี ไม่มีโฆษณา ไม่มีการเก็บสถิติ และไม่มีเซิร์ฟเวอร์ของ Vela</string>
+    <string name="welcome_feature_private_body">ไม่มีบัญชี ไม่มีโฆษณา ไม่มีการเก็บสถิติ และไม่มีเซิร์ฟเวอร์ของ Orestro Maps</string>
     <string name="welcome_feature_places_title">สถานที่และเส้นทางจริง</string>
     <string name="welcome_feature_places_body">ค้นหาแบบสด รีวิว รูปภาพ ขนส่งสาธารณะ และเส้นทางที่คำนึงถึงสภาพการจราจร</string>
     <string name="welcome_feature_open_source_title">ฟรีและโอเพนซอร์ส</string>
@@ -747,7 +747,7 @@
     <string name="welcome_get_started">เริ่มต้นใช้งาน</string>
     <string name="welcome_continue">ต่อไป</string>
     <string name="welcome_cameras_title">กล้องอ่านป้ายทะเบียน</string>
-    <string name="welcome_cameras_intro">สัญลักษณ์นี้ระบุกล้อง Flock หรือกล้องอ่านป้ายทะเบียนอื่นบนแผนที่ Vela ยังสามารถ:</string>
+    <string name="welcome_cameras_intro">สัญลักษณ์นี้ระบุกล้อง Flock หรือกล้องอ่านป้ายทะเบียนอื่นบนแผนที่ Orestro Maps ยังสามารถ:</string>
     <string name="camera_badge_plate">เครื่องหมายกล้องอ่านป้ายทะเบียน</string>
     <string name="camera_badge_speed">เครื่องหมายกล้องจับความเร็ว</string>
     <string name="welcome_cameras_avoid">วางเส้นทางเลี่ยงกล้อง</string>
@@ -767,7 +767,7 @@
     <string name="settings_whatsnew">มีอะไรใหม่ในเวอร์ชันนี้</string>
     <string name="settings_whatsnew_hint">บันทึกประจำรุ่นของบิลด์ที่คุณใช้อยู่</string>
     <string name="whatsnew_show_after_updates">แสดงสิ่งที่มีใหม่หลังการอัปเดต</string>
-    <string name="welcome_donate_title">ชอบ Vela ไหม</string>
+    <string name="welcome_donate_title">ชอบ Orestro Maps ไหม</string>
     <string name="welcome_donate_body">Vela ใช้ฟรีและไม่มีโฆษณา สร้างด้วยทุนอันจำกัด หากแอปมีประโยชน์กับคุณ การบริจาคเล็กๆ น้อยๆ ครั้งเดียวจะช่วยให้แอปไปต่อได้ ไม่บังคับแต่อย่างใด และจะถามแค่ครั้งนี้ครั้งเดียว ในการตั้งค่ายังมีเมนูสนับสนุนอยู่เสมอ</string>
     <string name="welcome_donate_confirm">สนับสนุน Vela</string>
     <string name="welcome_donate_dismiss">ไว้ทีหลัง</string>
@@ -822,11 +822,11 @@
     <string name="mapvm_replaying">กำลังเล่นซ้ำ %1$s…</string>
     <string name="replay_play">เล่น</string>
     <string name="replay_pause">หยุดชั่วคราว</string>
-    <string name="mapvm_export_saved_subject">สถานที่ที่บันทึกไว้ใน Atlas Map (%1$d)</string>
+    <string name="mapvm_export_saved_subject">สถานที่ที่บันทึกไว้ใน Orestro Maps (%1$d)</string>
     <string name="mapvm_export_saved_chooser">ส่งออกสถานที่ที่บันทึกไว้</string>
-    <string name="mapvm_export_trip_subject">การเดินทางใน Atlas Map: %1$s (%2$d จุด)</string>
-    <string name="mapvm_export_trips_subject">การเดินทางใน Atlas Map: %1$d ครั้ง (%2$d จุด)</string>
-    <string name="mapvm_export_trip_scrubbed_subject">การเดินทางใน Atlas Map: %1$d จุด ตัดปลายทั้งสองด้านแล้ว</string>
+    <string name="mapvm_export_trip_subject">การเดินทางใน Orestro Maps: %1$s (%2$d จุด)</string>
+    <string name="mapvm_export_trips_subject">การเดินทางใน Orestro Maps: %1$d ครั้ง (%2$d จุด)</string>
+    <string name="mapvm_export_trip_scrubbed_subject">การเดินทางใน Orestro Maps: %1$d จุด ตัดปลายทั้งสองด้านแล้ว</string>
     <string name="mapvm_share_trip_chooser">แชร์การเดินทาง</string>
     <string name="mapvm_voice_sample">อีก 400 เมตร เลี้ยวขวาเข้าสู่ถนนสายหลัก</string>
     <string name="mapvm_not_enough_space">พื้นที่ว่างไม่พอสำหรับ %1$s (%2$d MB)</string>
@@ -856,19 +856,19 @@
     <string name="navservice_channel_name">การนำทาง</string>
     <string name="navservice_channel_turns_name">เสียงแจ้งเตือนการเลี้ยว</string>
 
-    <string name="update_available_title">Vela %1$s พร้อมให้ใช้งานแล้ว</string>
+    <string name="update_available_title">Orestro Maps %1$s พร้อมให้ใช้งานแล้ว</string>
     <string name="update_downloading">กำลังดาวน์โหลด… %1$d%%</string>
     <string name="update_later">ไว้ทีหลัง</string>
     <string name="update_install">อัปเดต</string>
     <string name="update_download_failed">ดาวน์โหลดอัปเดตไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง</string>
-    <string name="update_car_title">การอัปเดตนี้จะทำให้ Vela หายไปจาก Android Auto</string>
-    <string name="update_car_body">Vela ถูกติดตั้งด้วยวิธีที่ Android Auto ยอมรับ การติดตั้งอัปเดตนี้ที่นี่จะแทนที่การติดตั้งนั้น และรถจะไม่แสดง Vela อีกจนกว่าคุณจะติดตั้งไฟล์ด้วยเครื่องมือเดียวกับที่ใช้ครั้งแรก (AAEnabler, King Installer)\n\nบันทึกไฟล์แล้วติดตั้งด้วยวิธีนั้นเพื่อให้ใช้กับรถได้ต่อ</string>
+    <string name="update_car_title">การอัปเดตนี้จะทำให้ Orestro Maps หายไปจาก Android Auto</string>
+    <string name="update_car_body">Orestro Maps ถูกติดตั้งด้วยวิธีที่ Android Auto ยอมรับ การติดตั้งอัปเดตนี้ที่นี่จะแทนที่การติดตั้งนั้น และรถจะไม่แสดง Orestro Maps อีกจนกว่าคุณจะติดตั้งไฟล์ด้วยเครื่องมือเดียวกับที่ใช้ครั้งแรก (AAEnabler, King Installer)\n\nบันทึกไฟล์แล้วติดตั้งด้วยวิธีนั้นเพื่อให้ใช้กับรถได้ต่อ</string>
     <string name="update_car_save">บันทึกไฟล์</string>
     <string name="update_car_anyway">อัปเดตต่อไป</string>
     <!-- Background-download keeper notification (DownloadService, issue #212). -->
     <string name="download_notif_channel">การดาวน์โหลด</string>
     <string name="download_notif_title">กำลังดาวน์โหลด %1$s</string>
-    <string name="download_label_update">อัปเดต Vela</string>
+    <string name="download_label_update">อัปเดต Orestro Maps</string>
     <string name="download_label_map_data">ข้อมูลแผนที่</string>
     <string name="download_label_offline_places">สถานที่ออฟไลน์</string>
     <string name="map_area_downloading">กำลังบันทึกพื้นที่นี้สำหรับใช้ออฟไลน์ · %1$d%%</string>
@@ -955,8 +955,8 @@
     <string name="car_setting_avoid_ferries">เลี่ยงเรือข้ามฟาก</string>
     <string name="car_setting_traffic">การจราจร</string>
     <string name="car_location_title">อนุญาตให้เข้าถึงตำแหน่ง</string>
-    <string name="car_location_body">Atlas Map ต้องใช้ตำแหน่งเพื่อแสดงว่าคุณอยู่ที่ไหนและบอกเส้นทาง</string>
-    <string name="car_location_denied">ตำแหน่งปิดอยู่ เปิดให้ Atlas Map ในการตั้งค่าของโทรศัพท์</string>
+    <string name="car_location_body">Orestro Maps ต้องใช้ตำแหน่งเพื่อแสดงว่าคุณอยู่ที่ไหนและบอกเส้นทาง</string>
+    <string name="car_location_denied">ตำแหน่งปิดอยู่ เปิดให้ Orestro Maps ในการตั้งค่าของโทรศัพท์</string>
     <string name="car_no_route">ไม่มีเส้นทาง ตรวจสอบตำแหน่งของคุณ</string>
     <string name="map_parking_saved">บันทึกที่จอดรถแล้ว</string>
     <string name="map_parking_no_fix">กำลังรอจับตำแหน่ง</string>
@@ -968,7 +968,7 @@
     <string name="map_parking_earlier">ที่จอดก่อนหน้า</string>
     <string name="map_parking_clear">ล้างที่จอดรถ</string>
     <string name="map_parking_moved">ย้ายที่จอดรถมาที่นี่แล้ว</string>
-    <string name="map_import_needs_google">เปิดรายการ Google Maps ที่แชร์ไม่ได้ขณะ Vela ทำงานแบบไม่ใช้ Google</string>
+    <string name="map_import_needs_google">เปิดรายการ Google Maps ที่แชร์ไม่ได้ขณะ Orestro Maps ทำงานแบบไม่ใช้ Google</string>
     <string name="map_link_needs_google">\"เปิดลิงก์ Google Maps ที่แชร์\" ปิดอยู่ในการตั้งค่า > ความเป็นส่วนตัว</string>
     <string name="map_link_unreadable">เปิดลิงก์นั้นไม่ได้</string>
     <string name="settings_performance">ประสิทธิภาพ</string>
@@ -977,9 +977,9 @@
     <string name="settings_full_place_load">โหลดรูปภาพและรีวิวทั้งหมด</string>
     <string name="settings_full_place_load_hint">ปิด: สถานที่จะโหลดรูปภาพแรกๆ และรีวิวหน้าแรก แล้วรูปภาพเพิ่มเติมหรือรีวิวทั้งหมดจะโหลดส่วนที่เหลือ เปิด: ทุกสถานที่ที่คุณเปิดจะโหลดแกลเลอรีรูปภาพทั้งหมดและรีวิวสูงสุด 50 รายการ ซึ่งช้ากว่าและส่งคำขอไปยัง Google มากขึ้นมาก</string>
     <string name="settings_speech_preload">โหลดการค้นหาด้วยเสียงตอนเริ่มแอป</string>
-    <string name="settings_speech_preload_hint">โหลดโมเดลค้นหาด้วยเสียงเมื่อเปิด Vela ไมค์จึงฟังได้ทันที ใช้หน่วยความจำประมาณ 300 MB จนกว่าจะไม่ได้ใช้งานสองนาที ปิด: จะโหลดเมื่อคุณแตะช่องค้นหา เปิดไว้เป็นค่าเริ่มต้นในโทรศัพท์ที่มีหน่วยความจำประมาณ 8 GB ขึ้นไป</string>
+    <string name="settings_speech_preload_hint">โหลดโมเดลค้นหาด้วยเสียงเมื่อเปิด Orestro Maps ไมค์จึงฟังได้ทันที ใช้หน่วยความจำประมาณ 300 MB จนกว่าจะไม่ได้ใช้งานสองนาที ปิด: จะโหลดเมื่อคุณแตะช่องค้นหา เปิดไว้เป็นค่าเริ่มต้นในโทรศัพท์ที่มีหน่วยความจำประมาณ 8 GB ขึ้นไป</string>
     <string name="settings_google_uses">ใช้ Google ทำอะไรบ้าง</string>
-    <string name="settings_google_uses_hint">ปิดรายการใด Vela จะหยุดขอข้อมูลนั้นจาก Google สวิตช์แต่ละตัวยังอยู่ในหน้าของตัวเองด้วย</string>
+    <string name="settings_google_uses_hint">ปิดรายการใด Orestro Maps จะหยุดขอข้อมูลนั้นจาก Google สวิตช์แต่ละตัวยังอยู่ในหน้าของตัวเองด้วย</string>
     <string name="settings_google_uses_traffic">การจราจรและเส้นทาง</string>
     <string name="settings_google_free_links">เปิดลิงก์ Google Maps ที่แชร์</string>
     <string name="settings_maps_links">ลิงก์ Google Maps</string>
@@ -994,11 +994,11 @@
     <string name="settings_storage_no_space">พื้นที่ไม่พอ: ข้อมูลออฟไลน์ต้องใช้ประมาณ %1$d MB</string>
     <string name="settings_storage_moved">ย้ายข้อมูลออฟไลน์แล้ว</string>
     <string name="settings_storage_failed">การย้ายไม่เสร็จสมบูรณ์ ข้อมูลออฟไลน์ยังอยู่ที่เดิม</string>
-    <string name="settings_maps_links_on">ลิงก์ไปยัง Google Maps จะเปิดใน Vela</string>
-    <string name="settings_maps_links_partial">ลิงก์ Google Maps บางแบบเปิดใน Vela เพิ่มลิงก์ที่เหลือในเปิดโดยค่าเริ่มต้น เพื่อให้ลิงก์ทุกแบบเปิดใน Vela</string>
-    <string name="settings_maps_links_off">Android เปิดลิงก์ Google Maps ในเบราว์เซอร์ หากต้องการเปิดใน Vela ให้เปิดเปิดลิงก์ที่รองรับ และเพิ่มลิงก์ในเปิดโดยค่าเริ่มต้น</string>
+    <string name="settings_maps_links_on">ลิงก์ไปยัง Google Maps จะเปิดใน Orestro Maps</string>
+    <string name="settings_maps_links_partial">ลิงก์ Google Maps บางแบบเปิดใน Orestro Maps เพิ่มลิงก์ที่เหลือในเปิดโดยค่าเริ่มต้น เพื่อให้ลิงก์ทุกแบบเปิดใน Orestro Maps</string>
+    <string name="settings_maps_links_off">Android เปิดลิงก์ Google Maps ในเบราว์เซอร์ หากต้องการเปิดใน Orestro Maps ให้เปิดเปิดลิงก์ที่รองรับ และเพิ่มลิงก์ในเปิดโดยค่าเริ่มต้น</string>
     <string name="settings_maps_links_open">การตั้งค่าเปิดโดยค่าเริ่มต้น</string>
-    <string name="settings_google_free_links_hint">ลิงก์ Google Maps แบบสั้น (maps.app.goo.gl) ไม่ได้บอกว่าชี้ไปที่ใด เมื่อเปิดตัวเลือกนี้ Vela จะถามตัวย่อลิงก์ของ Google หนึ่งครั้งโดยไม่ใช้คุกกี้ แล้วเปิดสถานที่ด้วยแหล่งข้อมูลแบบเปิด ลิงก์ google.com/maps แบบเต็มจะเปิดได้โดยไม่ต้องถาม รายการที่แชร์ยังต้องใช้ Google</string>
+    <string name="settings_google_free_links_hint">ลิงก์ Google Maps แบบสั้น (maps.app.goo.gl) ไม่ได้บอกว่าชี้ไปที่ใด เมื่อเปิดตัวเลือกนี้ Orestro Maps จะถามตัวย่อลิงก์ของ Google หนึ่งครั้งโดยไม่ใช้คุกกี้ แล้วเปิดสถานที่ด้วยแหล่งข้อมูลแบบเปิด ลิงก์ google.com/maps แบบเต็มจะเปิดได้โดยไม่ต้องถาม รายการที่แชร์ยังต้องใช้ Google</string>
     <string name="map_mymap_failed">เปิดแผนที่ที่กำหนดเองนั้นไม่ได้ อาจไม่ได้แชร์ด้วยลิงก์</string>
     <string name="map_import_failed">นำเข้ารายการนั้นไม่ได้ ตรวจสอบลิงก์แล้วลองอีกครั้ง</string>
     <string name="place_clear_parking">ล้างที่จอดรถ</string>
@@ -1072,7 +1072,7 @@
     <string name="settings_voice_volume_louder">ดังขึ้น</string>
     <string name="settings_voice_volume_loudest">ดังที่สุด</string>
     <string name="settings_voice_volume_hint">ความดังของเสียงบอกทางเมื่อเล่นทับสื่อของคุณ ระดับที่ดังขึ้นใช้ได้กับเสียง Vela ส่วนเสียงของระบบปรับได้เพียงให้เบาลง</string>
-    <string name="place_avoid_not_honored">เส้นทางเหล่านี้อาจยังผ่านทางที่เก็บค่าผ่านทาง ทางหลวง หรือเรือข้ามฟาก: ติดต่อ Google เพื่อวางเส้นทางเลี่ยงไม่ได้ และระบบหาเส้นทางแบบเปิดเลี่ยงไม่ได้ ในพื้นที่ที่ดาวน์โหลดไว้ Atlas Map จะเลี่ยงให้แบบออฟไลน์</string>
+    <string name="place_avoid_not_honored">เส้นทางเหล่านี้อาจยังผ่านทางที่เก็บค่าผ่านทาง ทางหลวง หรือเรือข้ามฟาก: ติดต่อ Google เพื่อวางเส้นทางเลี่ยงไม่ได้ และระบบหาเส้นทางแบบเปิดเลี่ยงไม่ได้ ในพื้นที่ที่ดาวน์โหลดไว้ Orestro Maps จะเลี่ยงให้แบบออฟไลน์</string>
     <string name="settings_lists_export_hint">สำรองรายการของคุณเป็นไฟล์ หรือกู้คืนบนอุปกรณ์อื่น การนำเข้ายังรับรายการจากโฟลเดอร์ Saved ของ Google Takeout ได้ (หนึ่งไฟล์ CSV ต่อหนึ่งรายการ) แต่ละสถานที่ในรายการจะถูกค้นหา จึงต้องเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="settings_lists_imported">นำเข้า %1$d รายการแล้ว</string>
     <string name="settings_takeout_list_default">รายการที่นำเข้า</string>
@@ -1097,9 +1097,9 @@
     <string name="settings_takeout_busy">ยังนำเข้ารายการอยู่ โปรดรอให้เสร็จก่อน</string>
     <string name="settings_places_imported">นำเข้า %1$d สถานที่แล้ว</string>
     <string name="settings_no_lists">ยังไม่มีรายการให้ส่งออก</string>
-    <string name="mapvm_export_lists_subject">รายการใน Vela (%1$d)</string>
+    <string name="mapvm_export_lists_subject">รายการใน Orestro Maps (%1$d)</string>
     <string name="mapvm_export_lists_chooser">ส่งออกรายการ</string>
-    <string name="mapvm_export_list_subject">รายการใน Vela: %1$s</string>
+    <string name="mapvm_export_list_subject">รายการใน Orestro Maps: %1$s</string>
     <string name="mapvm_export_list_chooser">ส่งออกรายการ</string>
     <string name="lists_empty_hint">ยังไม่มีรายการ แตะใหม่เพื่อสร้าง หรือบันทึกสถานที่จากหน้าของสถานที่นั้น</string>
     <plurals name="lists_place_count">
@@ -1128,7 +1128,7 @@
     <string name="settings_asr_engines_title">เอนจินรู้จำเสียงบนเครื่อง</string>
     <string name="settings_asr_engines_hint">เสียงพูดจะกลายเป็นการค้นหาบนโทรศัพท์ของคุณโดยตรง: ไม่ต้องใช้แอปอื่นและไม่มีการอัปโหลดใดๆ ดาวน์โหลดเอนจินหนึ่งตัวหรือมากกว่า แล้วเลือกว่าจะให้ไมค์ใช้ตัวไหน</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>
-    <string name="settings_asr_langs_whisper">ทุกภาษาที่ Vela รองรับ</string>
+    <string name="settings_asr_langs_whisper">ทุกภาษาที่ Orestro Maps รองรับ</string>
     <string name="settings_asr_langs_sensevoice">อังกฤษ จีน ญี่ปุ่น เกาหลี กวางตุ้ง</string>
     <string name="settings_asr_langs_moonshine">ภาษาอังกฤษเท่านั้น</string>
     <string name="settings_asr_active">ใช้งานอยู่</string>
@@ -1153,29 +1153,29 @@
     <string name="voice_cmd_eta">เวลาถึง ขณะขับรถ</string>
     <string name="voice_cmd_hint">คำสั่งเหล่านี้ใช้ได้ทั้งพูดหรือพิมพ์ในแถบค้นหา เป็นภาษาอังกฤษ (ยังไม่รองรับคำสั่งภาษาไทย) คำอื่นๆ จะค้นหาตามปกติ</string>
     <string name="nav_precise_title">ต้องใช้ตำแหน่งที่แม่นยำ</string>
-    <string name="nav_precise_body">การนำทางแบบเลี้ยวต่อเลี้ยวติดตามคุณด้วย GPS ซึ่งต้องใช้ตำแหน่งที่แม่นยำ ตอนนี้ Atlas Map รู้เพียงบริเวณคร่าวๆ ที่คุณอยู่</string>
+    <string name="nav_precise_body">การนำทางแบบเลี้ยวต่อเลี้ยวติดตามคุณด้วย GPS ซึ่งต้องใช้ตำแหน่งที่แม่นยำ ตอนนี้ Orestro Maps รู้เพียงบริเวณคร่าวๆ ที่คุณอยู่</string>
     <string name="nav_precise_allow">อนุญาตตำแหน่งที่แม่นยำ</string>
     <string name="nav_precise_toast">การนำทางแบบเลี้ยวต่อเลี้ยวต้องใช้ตำแหน่งที่แม่นยำ</string>
     <string name="loc_off_title">ตำแหน่งปิดอยู่</string>
-    <string name="loc_off_body">Vela ไม่มีสิทธิ์เข้าถึงตำแหน่ง คุณอนุญาตได้ในการตั้งค่าระบบ</string>
+    <string name="loc_off_body">Orestro Maps ไม่มีสิทธิ์เข้าถึงตำแหน่ง คุณอนุญาตได้ในการตั้งค่าระบบ</string>
     <string name="loc_off_settings">เปิดการตั้งค่า</string>
     <string name="loc_approx_title">ตำแหน่งโดยประมาณ</string>
-    <string name="loc_approx_body">Vela รู้เพียงบริเวณคร่าวๆ ไม่รู้ว่าคุณอยู่ตรงไหน แผนที่จะแสดงวงกลมกว้างแทนจุด และการนำทางแบบเลี้ยวต่อเลี้ยวจะใช้ไม่ได้ คุณเปลี่ยนเป็นตำแหน่งที่แม่นยำได้ทุกเมื่อ</string>
+    <string name="loc_approx_body">Orestro Maps รู้เพียงบริเวณคร่าวๆ ไม่รู้ว่าคุณอยู่ตรงไหน แผนที่จะแสดงวงกลมกว้างแทนจุด และการนำทางแบบเลี้ยวต่อเลี้ยวจะใช้ไม่ได้ คุณเปลี่ยนเป็นตำแหน่งที่แม่นยำได้ทุกเมื่อ</string>
     <string name="loc_approx_allow">อนุญาตตำแหน่งที่แม่นยำ</string>
     <string name="loc_approx_keep">ใช้ตำแหน่งโดยประมาณต่อ</string>
     <string name="notif_ask_title">ข้ามการแจ้งเตือนไหม</string>
-    <string name="notif_ask_body">การนำทางจะแสดงจุดเลี้ยวถัดไปในการแจ้งเตือน เส้นทางจึงยังอยู่กับคุณเมื่อปิดหน้าจอหรือสลับแอป หากไม่มีการแจ้งเตือน เส้นทางจะแสดงเฉพาะใน Vela</string>
+    <string name="notif_ask_body">การนำทางจะแสดงจุดเลี้ยวถัดไปในการแจ้งเตือน เส้นทางจึงยังอยู่กับคุณเมื่อปิดหน้าจอหรือสลับแอป หากไม่มีการแจ้งเตือน เส้นทางจะแสดงเฉพาะใน Orestro Maps</string>
     <string name="notif_ask_allow">อนุญาต</string>
     <string name="notif_ask_skip">ข้าม</string>
     <string name="place_time_past_toast">เวลานั้นผ่านไปแล้ว ตั้งเป็นตอนนี้แทน</string>
     <string name="settings_ui_scale">ขนาดอินเทอร์เฟซ</string>
     <string name="settings_map_look">รูปลักษณ์แผนที่</string>
-    <string name="settings_map_look_liberty">Atlas Map</string>
+    <string name="settings_map_look_liberty">Orestro Maps</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
-    <string name="settings_map_look_hint">Vela คือรูปแบบ Liberty ของ OpenFreeMap ที่ใช้สี ไอคอน และความกว้างถนนของ Vela เอง แบบอื่นคือ Bright, Positron, Fiord และ Black (รูปแบบ Dark) ของ OpenFreeMap ตามต้นฉบับ Fiord และ Black เป็นโทนมืดไม่ว่าจะใช้ธีมใด</string>
+    <string name="settings_map_look_hint">Orestro Maps คือรูปแบบ Liberty ของ OpenFreeMap ที่ใช้สี ไอคอน และความกว้างถนนของ Vela เอง แบบอื่นคือ Bright, Positron, Fiord และ Black (รูปแบบ Dark) ของ OpenFreeMap ตามต้นฉบับ Fiord และ Black เป็นโทนมืดไม่ว่าจะใช้ธีมใด</string>
     <string name="settings_map_colors">สีแผนที่</string>
     <string name="settings_map_buttons">ปุ่มบนแผนที่</string>
     <string name="settings_map_buttons_round">กลม</string>
@@ -1304,12 +1304,12 @@
     <string name="settings_map_names_local_english">ชื่อท้องถิ่นและภาษาอังกฤษ</string>
     <string name="settings_map_names_hint">ชื่ออักษรโรมันสร้างโดยเครื่องในที่ที่ OpenStreetMap ไม่มีชื่อภาษาอังกฤษ และอ่านได้ไม่ดีในภาษาฮีบรูและอักษรอื่นบางระบบ ภาษาของแอปและเสียงจะไม่เปลี่ยน</string>
     <string name="settings_project">โครงการ</string>
-    <string name="settings_project_hint">เว็บไซต์มีภาพรวมและหน้าสำหรับสื่อมวลชน ซอร์สโค้ด รายงานข้อบกพร่อง และการพูดคุยอยู่บน GitHub</string>
+    <string name="settings_project_hint">ดูข้อมูลเพิ่มเติมเกี่ยวกับ Orestro Maps ได้ที่เว็บไซต์ ดูซอร์สโค้ดหรือรายงานข้อผิดพลาดได้ที่ GitHub</string>
     <string name="settings_project_site_button">เว็บไซต์</string>
-    <string name="settings_project_github_button">Vela บน GitHub</string>
+    <string name="settings_project_github_button">GitHub</string>
     <string name="mapvm_rechecking_connection">กำลังตรวจสอบการเชื่อมต่อ…</string>
     <string name="mapvm_back_online">กลับมาออนไลน์แล้ว</string>
-    <string name="mapvm_still_offline">ยังออฟไลน์อยู่ Atlas Map จะรู้ทันทีที่การเชื่อมต่อกลับมา</string>
+    <string name="mapvm_still_offline">ยังออฟไลน์อยู่ Orestro Maps จะรู้ทันทีที่การเชื่อมต่อกลับมา</string>
     <string name="search_offline_recheck">ออฟไลน์ แตะเพื่อตรวจสอบอีกครั้ง</string>
     <string name="settings_turn_declutter">ลดรายละเอียดแผนที่ขณะเลี้ยว</string>
     <string name="settings_turn_declutter_hint">ขณะแผนที่หมุนตามการเลี้ยว จะแสดงเฉพาะชื่อถนน สถานที่ ป้าย และกล้องจะกลับมาทันทีที่แผนที่นิ่ง ช่วยให้การเลี้ยวลื่นไหลในโทรศัพท์ที่ช้ากว่า</string>
@@ -1317,11 +1317,11 @@
     <string name="settings_bike_safe">เส้นทางจักรยานเลือกเลนจักรยานและถนนที่เงียบสงบ</string>
     <string name="settings_bike_safe_hint">เส้นทางปั่นจักรยานจะเลือกเส้นทางจักรยานที่มีป้าย เลนจักรยาน และถนนในย่านที่พักอาศัยมากกว่าถนนที่เร็วที่สุด แบบเดียวกับที่ Google วางเส้นทางจักรยาน ใช้แผนที่ออฟไลน์หากดาวน์โหลดไว้ ไม่เช่นนั้นใช้ระบบหาเส้นทางแบบเปิดทางออนไลน์ ปิด: ให้เส้นทางจักรยานที่เร็วที่สุดตามปกติ</string>
     <string name="settings_route_picker">ตัวเลือกเส้นทางแบบ Google</string>
-    <string name="settings_route_picker_hint">แสดงทีละเส้นทาง เส้นทางอื่นจะแสดงเมื่อแตะพร้อมเวลาบนแผนที่ และปุ่มเริ่มอยู่ด้านล่าง ปิดเพื่อใช้แผงแบบคลาสสิกของ Vela ที่แสดงทุกเส้นทางพร้อมกัน</string>
+    <string name="settings_route_picker_hint">แสดงทีละเส้นทาง เส้นทางอื่นจะแสดงเมื่อแตะพร้อมเวลาบนแผนที่ และปุ่มเริ่มอยู่ด้านล่าง ปิดเพื่อใช้แผงแบบคลาสสิกของ Orestro Maps ที่แสดงทุกเส้นทางพร้อมกัน</string>
     <string name="settings_turn_arrows">ลูกศรเลี้ยวบนเส้นทาง</string>
     <string name="settings_turn_arrows_hint">ลูกศรสั้นๆ บนเส้นทางที่จุดเลี้ยวข้างหน้าขณะขับรถ</string>
     <string name="settings_route_bar">แถบถนนข้างหน้า</string>
-    <string name="settings_route_bar_hint">แถบข้างแผนที่ที่แสดงการจราจรและสิ่งที่กำลังจะเจอในเส้นทางที่เหลือ แสดงเฉพาะสิ่งที่ Vela รู้จริง: การจราจรติดขัด สัญญาณไฟ ป้ายหยุด ทางรถไฟตัดผ่าน ลูกระนาด และกล้องวงจรปิดตรวจจับ เฉพาะแนวตั้งเท่านั้น</string>
+    <string name="settings_route_bar_hint">แถบข้างแผนที่ที่แสดงการจราจรและสิ่งที่กำลังจะเจอในเส้นทางที่เหลือ แสดงเฉพาะสิ่งที่ Orestro Maps รู้จริง: การจราจรติดขัด สัญญาณไฟ ป้ายหยุด ทางรถไฟตัดผ่าน ลูกระนาด และกล้องวงจรปิดตรวจจับ เฉพาะแนวตั้งเท่านั้น</string>
     <string name="settings_font">แบบอักษร</string>
     <string name="settings_font_system">แบบอักษรของระบบ</string>
     <string name="settings_font_choose">เลือกไฟล์แบบอักษร…</string>
@@ -1336,7 +1336,7 @@
     <string name="settings_softkeys">ปุ่มซอฟต์คีย์</string>
     <string name="settings_softkeys_hint">ซูมแผนที่ด้วยปุ่มซอฟต์คีย์สองปุ่มของโทรศัพท์ เฉพาะโทรศัพท์ปุ่มกดเท่านั้น</string>
     <string name="settings_softkeys_calibrate">ปรับเทียบปุ่มซอฟต์คีย์</string>
-    <string name="settings_softkeys_calibrate_hint">หากปุ่มซอฟต์คีย์ซูมไม่ได้ ให้แตะที่นี่แล้วกดปุ่มซอฟต์คีย์ซ้ายตามด้วยขวา เพื่อให้ Vela เรียนรู้รหัสของปุ่ม</string>
+    <string name="settings_softkeys_calibrate_hint">หากปุ่มซอฟต์คีย์ซูมไม่ได้ ให้แตะที่นี่แล้วกดปุ่มซอฟต์คีย์ซ้ายตามด้วยขวา เพื่อให้ Orestro Maps เรียนรู้รหัสของปุ่ม</string>
     <string name="map_zoom_mode_hint">ซูม:  ◀ ออก   ·   เข้า ▶      กลับ เพื่อออก</string>
     <string name="map_move_mode_hint">เลื่อนแผนที่:  ◀ ▲ ▼ ▶      กลับ เพื่อออก</string>
     <string name="softkey_options">ตัวเลือก</string>
@@ -1353,7 +1353,7 @@
     <string name="mapscreen_filter_top_rated">4.0★</string>
     <string name="mapscreen_section_recent_searches">การค้นหาล่าสุด</string>
     <string name="mapscreen_clear_recent_searches">ล้างการค้นหาล่าสุด</string>
-    <string name="root_diag_title">ช่วยปรับปรุง Vela ไหม</string>
+    <string name="root_diag_title">ช่วยปรับปรุง Orestro Maps ไหม</string>
     <string name="root_diag_body">ทั้งสองอย่างจะอยู่ในโทรศัพท์ของคุณ ไม่มีการส่งสิ่งใด เว้นแต่คุณจะส่งออกเอง เปลี่ยนได้ทุกเมื่อในการตั้งค่า</string>
     <string name="root_diag_share_title">แชร์ข้อมูลการวินิจฉัย</string>
     <string name="root_diag_share_desc">บันทึกสั้นๆ ในเครื่องเกี่ยวกับการค้นหา เส้นทาง และข้อผิดพลาด</string>
@@ -1366,15 +1366,15 @@
     <string name="root_voice_mic_desc">พูดค้นหาโดยไม่ต้องพิมพ์ หากไม่มี ไมค์จะใช้ Google ดาวน์โหลดครั้งเดียว %1$d MB</string>
     <string name="root_voice_none_picked">เลือกตัวเลือกก่อน หรือเลือกไว้ทีหลัง</string>
     <string name="root_offline_title">แผนที่ออฟไลน์</string>
-    <string name="root_offline_body">Vela ดึงสถานที่ การค้นหา และเส้นทางจาก Google ดังนั้นเมื่อไม่มีสัญญาณ จะใช้ได้เฉพาะพื้นที่ที่ดาวน์โหลดไว้ ตั้งค่าพื้นที่ไว้ตอนนี้เพื่อให้พร้อมเมื่อสัญญาณหาย</string>
+    <string name="root_offline_body">Orestro Maps ดึงสถานที่ การค้นหา และเส้นทางจาก Google ดังนั้นเมื่อไม่มีสัญญาณ จะใช้ได้เฉพาะพื้นที่ที่ดาวน์โหลดไว้ ตั้งค่าพื้นที่ไว้ตอนนี้เพื่อให้พร้อมเมื่อสัญญาณหาย</string>
     <string name="root_offline_setup">ตั้งค่าออฟไลน์</string>
     <string name="mapvm_stop_added">เพิ่มจุดแวะแล้ว</string>
     <string name="voice_error_title">ค้นหาด้วยเสียงไม่เริ่มทำงาน</string>
     <string name="voice_error_retry">ลองอีกครั้ง</string>
     <string name="voice_error_model">โมเดลเสียงยังไม่พร้อม ดาวน์โหลดใหม่ได้ในการตั้งค่า \u2192 ค้นหา</string>
-    <string name="voice_error_permission">Vela ต้องได้รับสิทธิ์ใช้ไมโครโฟนเพื่อฟัง อนุญาตได้ในการตั้งค่าแอปของ Android</string>
+    <string name="voice_error_permission">Orestro Maps ต้องได้รับสิทธิ์ใช้ไมโครโฟนเพื่อฟัง อนุญาตได้ในการตั้งค่าแอปของ Android</string>
     <string name="voice_error_vad">โมเดลเสียงขาดไปบางส่วน ดาวน์โหลดใหม่ได้ในการตั้งค่า \u2192 ค้นหา</string>
-    <string name="voice_error_audio">โทรศัพท์เครื่องนี้ไม่ยอมเปิดไมโครโฟนให้ Vela ปิดแอปอื่นที่กำลังบันทึกเสียงแล้วลองอีกครั้ง</string>
+    <string name="voice_error_audio">โทรศัพท์เครื่องนี้ไม่ยอมเปิดไมโครโฟนให้ Orestro Maps ปิดแอปอื่นที่กำลังบันทึกเสียงแล้วลองอีกครั้ง</string>
     <string name="voice_error_recording">การบันทึกหยุดโดยไม่คาดคิด โปรดลองอีกครั้ง</string>
     <string name="no_browser_installed">อุปกรณ์ของคุณไม่มีเบราว์เซอร์</string>
     <string name="routing_offer_title">ดาวน์โหลดเส้นทางออฟไลน์สำหรับ %1$s ไหม</string>
@@ -1412,7 +1412,7 @@
     <string name="settings_photos_on_tap">โหลดรูปภาพเมื่อฉันแตะเท่านั้น</string>
     <string name="settings_photos_on_tap_hint">สถานที่จะแสดงปุ่มแสดงรูปภาพแทนการโหลดรูปภาพ ช่วยลดคำขอไปยัง Google หนึ่งครั้งต่อสถานที่</string>
     <string name="settings_details_retry">รอข้อมูลช่วงเวลาที่มีคนเยอะ</string>
-    <string name="settings_details_retry_hint">Google มักไม่ส่งช่วงเวลาที่มีคนเยอะมาในคำตอบแรก Vela จึงขอซ้ำได้อีกสูงสุดสองครั้ง ปิด = ขอหนึ่งครั้งต่อสถานที่ และอาจไม่มีช่วงเวลาที่มีคนเยอะ</string>
+    <string name="settings_details_retry_hint">Google มักไม่ส่งช่วงเวลาที่มีคนเยอะมาในคำตอบแรก Orestro Maps จึงขอซ้ำได้อีกสูงสุดสองครั้ง ปิด = ขอหนึ่งครั้งต่อสถานที่ และอาจไม่มีช่วงเวลาที่มีคนเยอะ</string>
     <string name="place_show_photos">แสดงรูปภาพ</string>
     <string name="place_no_photos">ยังไม่มีรูปภาพ</string>
     <string name="place_all_n_reviews_open">รีวิวทั้งหมด %1$d รายการ</string>

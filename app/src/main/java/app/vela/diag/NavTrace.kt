@@ -213,7 +213,7 @@ object NavTrace {
 
     /** The lines a file starts with: what it is, the build, the phone and the camera settings. */
     private fun header(context: Context): String = buildString {
-        append("# Vela nav smoothness trace for one trip. No position data: bearings, along-route\n")
+        append("# Orestro Maps nav smoothness trace for one trip. No position data: bearings, along-route\n")
         append("# distance, speed and frame timings. t_ms counts from the trip's start (its META time).\n")
         append(buildLines(context))
         append(app.vela.core.replay.TripNavTrace.COLUMNS).append('\n')
@@ -222,7 +222,7 @@ object NavTrace {
     // The build, phone and settings lines both exports start with.
     private fun buildLines(context: Context): String = buildString {
         // What a report is read against: without the build nobody can tell which camera ran.
-        append("# vela ${app.vela.BuildConfig.VERSION_NAME} (build ${app.vela.BuildConfig.VERSION_CODE})\n")
+        append("# Orestro Maps ${app.vela.BuildConfig.VERSION_NAME} (build ${app.vela.BuildConfig.VERSION_CODE})\n")
         append("# android ${android.os.Build.VERSION.RELEASE} (sdk ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n")
         val sp = runCatching { prefs(context) }.getOrNull()
         append("# settings: north_up_start=${sp?.getBoolean("nav_north_up", false)} texture_render=${sp?.getBoolean("texture_render", false)}" +
@@ -253,9 +253,9 @@ object NavTrace {
         val (snapshot, evs) = synchronized(rows) { if (rows.isEmpty()) return null else rows.toList() to events.toList() }
         return runCatching {
             val dir = File(context.cacheDir, "export").apply { mkdirs() }
-            val file = File(dir, "vela-nav-trace-${java.text.SimpleDateFormat("yyyy-MM-dd-HHmm", java.util.Locale.US).format(java.util.Date())}.csv")
+            val file = File(dir, "orestro-maps-nav-trace-${java.text.SimpleDateFormat("yyyy-MM-dd-HHmm", java.util.Locale.US).format(java.util.Date())}.csv")
             file.bufferedWriter().use { w ->
-                w.write("# Vela nav smoothness trace. No position data: bearings, along-route\n")
+                w.write("# Orestro Maps nav smoothness trace. No position data: bearings, along-route\n")
                 w.write("# distance, speed and frame timings only, safe to attach to an issue.\n")
                 w.write(buildLines(context))
                 w.write("# rows ${snapshot.size}, events ${evs.size}; events (route changes and why) are listed after the rows\n")
@@ -270,7 +270,7 @@ object NavTrace {
             }
             shareFileIntent(
                 context, file, "text/csv",
-                "Vela nav smoothness trace",
+                "Orestro Maps nav smoothness trace",
                 "Nav camera trace (no location data).",
                 "Share nav trace",
             )
