@@ -74,8 +74,8 @@ internal object MapCover {
 internal fun Modifier.coversMap(withOthersOnly: Boolean = false): Modifier =
     this then if (withOthersOnly) CoversMapElement.WITH_OTHERS else CoversMapElement.ALWAYS
 
-/** For an opaque page that covers the whole map while it is composed and [on]: the search page,
- *  search along the route in portrait, the photo viewer, the reviews page at rest, a transit
+/** For an opaque page that covers the whole map while it is composed and [on]:
+ *  the photo viewer, the reviews page at rest, a transit
  *  line's stops and Street View at full screen. The map draws nothing under it ([MapHidden]). A
  *  page that leaves some of the map in view (a landscape column, a pull to close) passes false. */
 @Composable

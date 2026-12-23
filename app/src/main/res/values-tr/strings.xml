@@ -1038,7 +1038,7 @@
     <string name="settings_voice_volume_louder">Daha yüksek</string>
     <string name="settings_voice_volume_loudest">En yüksek</string>
     <string name="settings_voice_volume_hint">Sesli yol tarifinin medyanızın üzerinde ne kadar yüksek çalacağı. Yüksek düzeyler Vela sesi için geçerlidir; sistem sesleri yalnızca kısılabilir.</string>
-    <string name="place_avoid_not_honored">Bu rotalar ücretli yol, otoyol veya feribot içerebilir: bunlardan kaçınmak için Google\'a ulaşılamadı ve açık rota sağlayıcısı bunu yapamıyor. İndirilen alanlarda Vela bunlardan çevrimdışı kaçınır.</string>
+    <string name="place_avoid_not_honored">Bu rotalar ücretli yol, otoyol veya feribot içerebilir: bunlardan kaçınmak için Google\'a ulaşılamadı ve açık rota sağlayıcısı bunu yapamıyor. İndirilen alanlarda Atlas Map bunlardan çevrimdışı kaçınır.</string>
     <string name="settings_lists_export_hint">Listelerinizi bir dosyaya yedekleyin veya başka cihazda geri yükleyin. İçe aktarma, Google Takeout\'un Kaydedilenler klasöründeki listeleri de alır (liste başına bir CSV); her yer sorgulandığı için bağlantı gerekir.</string>
     <string name="settings_lists_imported">%1$d liste içe aktarıldı</string>
     <string name="settings_takeout_list_default">İçe aktarılan liste</string>
@@ -1120,7 +1120,7 @@
     <string name="voice_cmd_eta">Sürüş sırasında varış zamanı</string>
     <string name="voice_cmd_hint">Bunlar uygulama dilinde veya İngilizce olarak söylenebilir ya da arama çubuğuna yazılabilir. Diğer metinler normal arama olarak işlenir.</string>
     <string name="nav_precise_title">Kesin konum gerekiyor</string>
-    <string name="nav_precise_body">Adım adım navigasyon sizi kesin konum gerektiren GPS ile takip eder. Vela şu anda yalnızca yaklaşık bölgenizi biliyor.</string>
+    <string name="nav_precise_body">Adım adım navigasyon sizi kesin konum gerektiren GPS ile takip eder. Atlas Map şu anda yalnızca yaklaşık bölgenizi biliyor.</string>
     <string name="nav_precise_allow">Kesin konuma izin ver</string>
     <string name="nav_precise_toast">Adım adım navigasyon için kesin konum gerekiyor</string>
     <string name="loc_off_title">Konum kapalı</string>
@@ -1279,7 +1279,7 @@
     <string name="settings_project_github_button">GitHub\'da Vela</string>
     <string name="mapvm_rechecking_connection">Bağlantı kontrol ediliyor…</string>
     <string name="mapvm_back_online">Yeniden çevrimiçi</string>
-    <string name="mapvm_still_offline">Hâlâ çevrimdışı. Bağlantı döner dönmez Vela fark edecek.</string>
+    <string name="mapvm_still_offline">Hâlâ çevrimdışı. Bağlantı döner dönmez Atlas Map fark edecek.</string>
     <string name="search_offline_recheck">Çevrimdışı. Tekrar kontrol etmek için dokunun</string>
     <string name="settings_turn_declutter">Dönüşlerde haritayı sadeleştir</string>
     <string name="settings_turn_declutter_hint">Harita dönüş sırasında dönerken yalnızca sokak adları kalır. Yerler, işaretler ve kameralar durulunca geri gelir. Yavaş telefonlarda dönüşleri akıcı tutar.</string>

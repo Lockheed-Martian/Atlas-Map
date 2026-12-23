@@ -3,6 +3,7 @@ package app.vela.ui.theme
 import android.animation.ValueAnimator
 import android.app.ActivityManager
 import android.app.UiModeManager
+import android.database.ContentObserver
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.os.Build
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
@@ -56,12 +58,21 @@ import org.maplibre.android.maps.MapView
 import kotlin.math.roundToInt
 
 private const val GLASS_FRAME_MS = 40L
+private const val HIGH_CONTRAST = "high_text_contrast_enabled"
 
 @Composable
 internal fun rememberAtlasContrast(): Boolean {
-    val context = LocalContext.current
-    if (Build.VERSION.SDK_INT < 34) return Settings.Secure.getInt(context.contentResolver, "high_text_contrast_enabled", 0) == 1
-    return platformContrast()
+    val resolver = LocalContext.current.contentResolver
+    fun enabled() = Settings.Secure.getInt(resolver, HIGH_CONTRAST, 0) == 1
+    var high by remember(resolver) { mutableStateOf(enabled()) }
+    DisposableEffect(resolver) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { high = enabled() }
+        }
+        resolver.registerContentObserver(Settings.Secure.getUriFor(HIGH_CONTRAST), false, observer)
+        onDispose { resolver.unregisterContentObserver(observer) }
+    }
+    return (Build.VERSION.SDK_INT >= 34 && platformContrast()) || high
 }
 
 @RequiresApi(34)
@@ -75,8 +86,14 @@ private fun platformContrast(): Boolean {
         manager?.addContrastChangeListener(context.mainExecutor, listener)
         onDispose { manager?.removeContrastChangeListener(listener) }
     }
-    return high || Settings.Secure.getInt(context.contentResolver, "high_text_contrast_enabled", 0) == 1
+    return high
 }
+
+/** Keep the ambient and cast shadows soft even over light roads. */
+internal fun Modifier.atlasPanelShadow(shape: Shape) = shadow(
+    elevation = 7.dp, shape = shape, clip = true,
+    ambientColor = Color(0x56112035), spotColor = Color(0x6B101B2D),
+)
 
 /** The card owns its shape and content. Only the map bitmap underneath is blurred. */
 @Composable
@@ -86,7 +103,7 @@ internal fun AtlasGlassCard(
     contentColor: Color,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(modifier.shadow(4.dp, shape), propagateMinConstraints = true) {
+    Box(modifier.atlasPanelShadow(shape), propagateMinConstraints = true) {
         AtlasGlass(Modifier.matchParentSize(), shape, panel = true) {}
         CompositionLocalProvider(LocalContentColor provides contentColor) {
             Column(content = content)
@@ -119,7 +136,7 @@ fun AtlasGlass(
     val dark = isAppInDarkTheme()
     // Compose ignores blur on pre-Android 12 and software canvases.
     val solid = Build.VERSION.SDK_INT < 31 || !view.isHardwareAccelerated ||
-        rememberAtlasContrast() || isAppInAmoled() || !ValueAnimator.areAnimatorsEnabled() ||
+        LocalAtlasHighContrast.current || isAppInAmoled() || !ValueAnimator.areAnimatorsEnabled() ||
         context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true ||
         context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
     val region = remember(view) { GlassRegion() }
@@ -212,6 +229,26 @@ fun AtlasGlass(
     }
     val base = MaterialTheme.colorScheme.surface
     val tint = AtlasControls.tint(dark, panel)
+    // The top catches a little more light. All stops stay on the safe side of the
+    // contrast floor, regardless of the map under the panel or the selected theme.
+    val wash = remember(base, tint) {
+        Brush.verticalGradient(
+            0f to base.copy(alpha = tint + .13f),
+            .3f to base.copy(alpha = tint),
+            1f to base.copy(alpha = tint + .04f),
+        )
+    }
+    // Narrow highlights at opposite corners follow the actual shape. Keep dark
+    // sheets borderless, including where a horizontal carousel meets the edge.
+    val rim = remember(dark, panel, solid, shape) {
+        if (solid || (dark && panel)) Modifier else {
+            val glint = Color.White.copy(alpha = if (dark) .19f else .78f)
+            val shade = Color.Black.copy(alpha = if (dark) .1f else .06f)
+            Modifier.border(.65.dp, Brush.linearGradient(
+                0f to glint, .38f to Color.Transparent, .74f to shade, 1f to glint,
+            ), shape)
+        }
+    }
     val limit = remember(dark) {
         ColorFilter.tint(AtlasControls.mapLimit, if (dark) BlendMode.Darken else BlendMode.Lighten)
     }
@@ -221,16 +258,17 @@ fun AtlasGlass(
         val y = position.y.roundToInt()
         region.moveTo(x, y, it.size)
     }.clip(shape).background(base)) {
-        Canvas(Modifier.matchParentSize().blur(14.dp)) {
-            image.value?.let {
-                drawImage(
-                    it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-                    filterQuality = FilterQuality.Medium, colorFilter = limit,
-                )
+        if (!solid) {
+            Canvas(Modifier.matchParentSize().blur(14.dp)) {
+                image.value?.let {
+                    drawImage(
+                        it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+                        filterQuality = FilterQuality.Medium, colorFilter = limit,
+                    )
+                }
             }
+            Box(Modifier.matchParentSize().background(wash).then(rim))
         }
-        Box(Modifier.matchParentSize().background(base.copy(alpha = tint))
-            .then(if (dark) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = .42f), shape)))
         content()
     }
 }

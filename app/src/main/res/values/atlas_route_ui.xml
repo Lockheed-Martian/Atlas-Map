@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="atlas_nav_arrival">Arrival</string>
+    <string name="atlas_north_up">Switch to north up</string>
+    <string name="atlas_follow_heading">Follow direction of travel</string>
 </resources>

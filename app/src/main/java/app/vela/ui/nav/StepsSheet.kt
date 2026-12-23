@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.padding
@@ -29,8 +28,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +51,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.clip
+import app.vela.ui.theme.AtlasGlassCard
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.platform.LocalDensity
@@ -79,8 +78,6 @@ import app.vela.ui.SheetPalette
 import app.vela.ui.formatDistance
 import app.vela.ui.formatDuration
 import app.vela.ui.theme.isAppInDarkTheme
-import app.vela.ui.theme.isAppInAmoled
-import androidx.compose.foundation.BorderStroke
 import app.vela.ui.dpadHighlight // D-pad-only operation (docs/dpad.md)
 import app.vela.ui.rememberDpadAutoFocus
 import androidx.compose.ui.focus.focusRequester
@@ -144,7 +141,6 @@ fun StepsSheet(
         if (s.isEmpty() || roadLatin.isEmpty()) s
         else app.vela.core.voice.SpokenScript.forDisplay(s, uiLang, roadLatin)
     val dark = isAppInDarkTheme() || (header != null && navBarLook().onDark)
-    val amoled = isAppInAmoled()
     val ink = SheetPalette.ink(dark)
     val dim = SheetPalette.dim(dark)
     // Swipe-down to dismiss (user 2026-07-15): the card rides the finger (down only) and a
@@ -265,7 +261,7 @@ fun StepsSheet(
             }
         }
     }
-    Card(
+    AtlasGlassCard(
         modifier
             .coversMap() // docs/dpad.md, map keys
             .fillMaxWidth()
@@ -281,19 +277,14 @@ fun StepsSheet(
                     settle = settleDrag,
                 )
             },
-        shape = if (header != null) navBarShape() else RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
-        border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
-        elevation = if (header != null) CardDefaults.cardElevation(defaultElevation = 6.dp) else CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = if (header != null) navBarLook().bg else SheetPalette.bg(dark, amoled), contentColor = ink),
+        shape = navBarShape(),
+        contentColor = ink,
     ) {
-        // The nav form sits on the bar's near-black in every theme, so its rows take the dark inks.
         val headerOnDark = header != null && navBarLook().onDark
         CompositionLocalProvider(LocalStepsOnDark provides headerOnDark) {
-            // Fill the card to the screen bottom; pad content off the nav bar (the floating nav form
-            // gets its margins from the host, so only the list padding applies there).
             Column(
-                if (header != null) (if (navBarFlush()) Modifier.navigationBarsPadding() else Modifier)
-                else Modifier.navigationBarsPadding().padding(start = 20.dp, end = 8.dp, top = 14.dp, bottom = 8.dp),
+                if (header != null) Modifier
+                else Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
             ) {
                 if (header != null) {
                     header(dismiss)
@@ -390,6 +381,8 @@ fun StepsSheet(
                     }
                     if (cur != null) steps(0 until cur)
                     if (stopsRow != null) item(key = "stops") { stopsRow() }
+                    // Drive options under the stops row (issue #1121); Settings closes the list first.
+                    if (navForm) item(key = "options") { DriveOptions(onSettings = dismiss) }
                     steps((cur ?: 0) until maneuvers.size)
                     if (navForm) item(key = "tail") {
                         Spacer(Modifier.height(with(LocalDensity.current) { (if (tailPx < 0) capPx else tailPx).toDp() }))
@@ -401,7 +394,7 @@ fun StepsSheet(
 }
 
 /** The rows the nav bar's drag well shows under the figures: exactly what [StepsSheet] opens on in
- *  the nav form (stops row, then the current step and those after it, dividers included), so the
+ *  the nav form (stops row, Drive options, then the current step and those after it, dividers included), so the
  *  handover from the bar to the sheet moves nothing. Passed steps are left out: the well does not
  *  scroll, and the sheet opens with them scrolled out of view above. */
 @Composable
@@ -417,6 +410,7 @@ fun NavStepsPreview(
 ) {
     CompositionLocalProvider(LocalStepsOnDark provides navBarLook().onDark) {
         stopsRow?.invoke()
+        DriveOptions(onSettings = {}, interactive = false)
         val from = currentStep.coerceIn(0, (maneuvers.size - 1).coerceAtLeast(0))
         for (i in from until minOf(maneuvers.size, from + maxRows)) {
             legStarts.firstOrNull { it.first == i }?.let { (_, name) -> StopDividerRow(name) }
@@ -609,18 +603,19 @@ fun StepRow(
                     Row(
                         Modifier
                             .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
                             .background(
-                                if (highlighted || active) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                                if (highlighted || active) MaterialTheme.colorScheme.primary.copy(alpha = 0.105f)
                                 else Color.Transparent,
                             )
-                            .then(if (onClick != null) Modifier.dpadHighlight(RoundedCornerShape(6.dp)).clickable(onClick = onClick) else Modifier)
-                            .padding(vertical = 12.dp, horizontal = 4.dp),
+                            .then(if (onClick != null) Modifier.dpadHighlight(RoundedCornerShape(18.dp)).clickable(onClick = onClick) else Modifier)
+                            .padding(vertical = 12.dp, horizontal = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(
                             Modifier.size(38.dp).background(
                                 if (active && !passed) MaterialTheme.colorScheme.primary else SheetPalette.row(dark),
-                                RoundedCornerShape(11.dp)),
+                                androidx.compose.foundation.shape.CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(maneuverIconFor(m), contentDescription = null,
@@ -633,7 +628,7 @@ fun StepRow(
                             Text(
                                 m.instruction.ifEmpty { continueLabel }.let { romanize(it) },
                                 style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                                 color = ink,
                             )
                             if (m.mayBeBanned) TurnBanWarning(ink)

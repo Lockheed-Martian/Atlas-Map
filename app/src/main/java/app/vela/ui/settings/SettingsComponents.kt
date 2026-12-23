@@ -123,15 +123,16 @@ internal fun CollapsibleSectionTitle(text: String, expanded: Boolean, modifier: 
 }
 
 @Composable
-internal fun SelectableRow(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun SelectableRow(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     Row(
         modifier.fillMaxWidth().settingsAnchor(label).dpadHighlight(DpadShape(12.dp))
             .semantics { this.selected = selected; role = Role.RadioButton }
-            .dpadClickable(onClick = onClick).heightIn(min = 48.dp)
+            .dpadClickable(enabled = enabled, onClick = onClick).heightIn(min = 48.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f),
+            color = if (enabled) androidx.compose.ui.graphics.Color.Unspecified else MaterialTheme.colorScheme.onSurface.copy(alpha = .38f))
         if (selected) Icon(Sym.Check, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
     }
 }

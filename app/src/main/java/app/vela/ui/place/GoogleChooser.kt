@@ -10,12 +10,12 @@ import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,19 +26,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,13 +56,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.vela.R
 import app.vela.core.model.Route
 import app.vela.core.model.TravelMode
@@ -82,24 +71,11 @@ import app.vela.ui.nav.StopDividerRow
 import app.vela.ui.theme.isAppInDarkTheme
 import kotlinx.coroutines.launch
 
-/**
- * The route chooser laid out like Google Maps' own (the 2026 layout, read off the app on the 4a),
- * an EXPERIMENT behind Settings > Diagnostics so it can be compared with [DirectionsPanel] on the
- * same build. What differs from the shipped chooser, all on purpose:
- *
- * - A header with the MODE as the title ("Drive") and three round actions: options, share, close.
- * - Underlined mode TABS (glyph + time) instead of pill chips, with a divider under them.
- * - ONE route summary - the selected route's time in its traffic color, the distance, and a line
- *   saying why it is the pick - instead of a list of route cards. The other routes are chosen
- *   from their time bubbles on the map ([app.vela.ui.map.RouteBubble]), or by tapping their line.
- * - Expanding the sheet shows the time and avoid chips, "add a stop along the way", and the TURN
- *   LIST inline (Google's expanded sheet), with the stop bands from the steps sheet.
- * - A sticky bottom bar: Start, Add stops, Share.
- *
- * Transit keeps [DirectionsPanel]: Google's transit chooser is a different list entirely.
- */
+/** A single floating sheet keeps the route and its endpoints together. The map
+ *  remains interactive above it, including Vela's alternative route bubbles. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-fun GoogleStyleDirectionsPanel(
+fun AtlasDirectionsPanel(
     currentMode: TravelMode,
     routes: List<Route>,
     activeRoute: Route?,
@@ -128,37 +104,39 @@ fun GoogleStyleDirectionsPanel(
     legStarts: List<Pair<Int, String>> = emptyList(),
     minimizeTick: Int = 0,
     onCollapsedChange: (Boolean) -> Unit = {},
-    bodyMaxDp: Float? = null,
-    /** Landscape: the column is short, so the card tightens up and its middle scrolls. */
-    compact: Boolean = false,
+    endpoints: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     onShowTraffic: (() -> Unit)? = null,
 ) {
     val dark = isAppInDarkTheme()
     val ink = SheetPalette.ink(dark)
     val dim = SheetPalette.dim(dark)
-    val collapsed = remember { mutableStateOf(true) } // Google opens at the summary, not the list
+    val collapsed = remember { mutableStateOf(true) }
     val firstFocus = app.vela.ui.rememberDpadAutoFocus() // D-pad: the panel opens on the Drive tab
     // Start asks first on a drive with tolls while "Warn before a route with tolls" is on (#909).
     val startClick = tollCheckedStart(currentMode, activeRoute, avoidTolls, onAvoidTollsThisTrip, onStartNav)
     // A third, smaller state below the summary (issue #616): the time and Start on one line, so a
-    // small screen can see the route. Handle tap: summary <-> minimized (list -> summary); swipe
+    // small screen can see the route. Handle tap: minimized -> summary -> details. Swipe
     // down from the summary minimizes, swipe up restores; a map pan minimizes.
     val minimized = remember { mutableStateOf(false) }
     // Back on the minimized picker brings the picker back; only the next Back leaves the route.
     RoutePanelBack(minimized.value) { minimized.value = false }
     var downPull by remember { mutableStateOf(0f) }
-    val bodyMax = (LocalConfiguration.current.screenHeightDp * 0.58f).let { cap -> bodyMaxDp?.let { minOf(cap, it) } ?: cap }
+    val bodyMax = LocalConfiguration.current.screenHeightDp * .58f
     val bodyH = remember { Animatable(0f) }
     val settleSpec = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f) }
     val decay = remember { exponentialDecay<Float>(frictionMultiplier = 1.6f) }
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val bodyScroll = rememberScrollState()
+    val options = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var showOptions by remember { mutableStateOf(false) }
     LaunchedEffect(collapsed.value, bodyMax) {
         onCollapsedChange(collapsed.value)
         val target = if (collapsed.value) 0f else bodyMax
         if (bodyH.targetValue != target) bodyH.animateTo(target, settleSpec)
+        if (!collapsed.value && showOptions) options.bringIntoView()
+        showOptions = false
     }
     fun dragBy(dyPx: Float) {
         val dyDp = with(density) { dyPx.toDp().value }
@@ -185,13 +163,20 @@ fun GoogleStyleDirectionsPanel(
             collapsed.value = target == 0f
         }
     }
-    val conn = remember(bodyMax, density) {
+    val conn = remember(bodyMax, density, activeRoute != null) {
         object : NestedScrollConnection {
             private var dragging = false
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (available.y > 0f && bodyScroll.value == 0 && bodyH.value > 0f) { dragging = true; dragBy(available.y); return available }
-                if (available.y < 0f && bodyH.value < bodyMax) { dragging = true; dragBy(available.y); return available }
-                return Offset.Zero
+                if (source != NestedScrollSource.UserInput) return Offset.Zero
+                // Give a short viewport its own scroll before growing the sheet. Keep
+                // ownership through a drag even as newly revealed steps add scroll range.
+                val pullDown = available.y > 0f && bodyScroll.value == 0
+                val pullUp = available.y < 0f && bodyH.value < bodyMax && activeRoute != null &&
+                    (dragging || bodyScroll.value == bodyScroll.maxValue)
+                if (!pullDown && !pullUp) return Offset.Zero
+                dragging = true
+                dragBy(available.y)
+                return Offset(0f, available.y)
             }
             override suspend fun onPreFling(available: Velocity): Velocity {
                 if (dragging) { dragging = false; settle(available.y); return available }
@@ -208,260 +193,111 @@ fun GoogleStyleDirectionsPanel(
         collapsed.value = true
     }
 
+    val route = activeRoute ?: routes.firstOrNull()
+    val short = LocalConfiguration.current.screenHeightDp < 560 || density.fontScale > 1.4f
     app.vela.ui.theme.AtlasGlassCard(
         modifier.mapCardBounds(),
         shape = MapCardShape,
         contentColor = ink,
     ) {
         Column(
-            Modifier
-                .pointerInput(bodyMax, density) { sheetDragGestures(dragBy = { dragBy(it) }, settle = { settle(it) }) }
-                .padding(top = if (compact) 2.dp else 6.dp, bottom = if (compact) 6.dp else 12.dp),
+            Modifier.pointerInput(bodyMax, density) {
+                sheetDragGestures(dragBy = { dragBy(it) }, settle = { settle(it) })
+            }.padding(bottom = 10.dp),
         ) {
             app.vela.ui.map.AtlasSheetHandle(
-                Modifier.fillMaxWidth().height(if (compact) 10.dp else 16.dp),
-                label = stringResource(if (collapsed.value) R.string.settings_expand else R.string.settings_collapse),
+                // Reserve the handle’s expanded 48dp tap area above the actions.
+                Modifier.fillMaxWidth().padding(bottom = 10.dp).height(28.dp),
+                label = stringResource(if (minimized.value || (collapsed.value && !altsOpen)) R.string.settings_expand else R.string.settings_collapse),
             ) {
-                if (!collapsed.value) collapsed.value = true else minimized.value = !minimized.value
+                when {
+                    minimized.value -> minimized.value = false
+                    altsOpen -> onAltsOpenChange(false)
+                    else -> collapsed.value = !collapsed.value
+                }
             }
             if (minimized.value) {
-                val r = activeRoute ?: routes.firstOrNull()
                 Row(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 2.dp),
+                    Modifier.fillMaxWidth().padding(start = 18.dp, end = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    if (r == null) {
+                    if (route == null) {
                         CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.weight(1f))
                     } else {
-                        val eta = r.durationInTrafficSeconds ?: r.durationSeconds
-                        Text(
-                            buildAnnotatedString {
-                                withStyle(SpanStyle(color = trafficEtaColor(r, dark) ?: ink, fontWeight = FontWeight.Medium, fontSize = 20.sp)) { append(formatDuration(eta)) }
-                                withStyle(SpanStyle(color = dim, fontSize = 16.sp)) { append(" (${formatDistance(r.distanceMeters)})") }
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
-                        Button(onClick = startClick, shape = RoundedCornerShape(50), colors = atlasGoColors()) {
-                            Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.place_start))
+                        val duration = formatDuration(route.durationInTrafficSeconds ?: route.durationSeconds)
+                        val distance = formatDistance(route.distanceMeters)
+                        Column(Modifier.weight(1f)) {
+                            Text(duration, style = MaterialTheme.typography.headlineSmall, color = trafficEtaColor(route, dark) ?: ink)
+                            Text(distance, style = MaterialTheme.typography.bodyMedium, color = dim)
                         }
+                        RouteGo(duration, distance, route.summary, startClick.active)
                     }
+                    RoundAction(Sym.Close, stringResource(R.string.place_close_directions), dark, onClick = onClose)
                 }
                 return@Column
             }
-            // Header: the mode is the title, the actions are round buttons (Google's grammar). In
-            // landscape the title gives way to the tabs, which name the mode anyway.
-            Row(
-                Modifier.padding(start = if (compact) 8.dp else 20.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (compact) {
-                    ModeTabs(currentMode, modeEtas, ink, onModeSelected, Modifier.weight(1f), firstFocus = firstFocus)
+            DirectionsHeader(onShare, onClose, onOptions = if (route == null) null else ({
+                onAltsOpenChange(false)
+                if (collapsed.value) {
+                    showOptions = true
+                    collapsed.value = false
                 } else {
-                    Text(
-                        stringResource(R.string.place_directions),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = ink,
-                        modifier = Modifier.weight(1f),
+                    scope.launch { options.bringIntoView() }
+                }
+            }))
+            // A single viewport works on both short sidebars and phones at large text sizes.
+            Column(Modifier.weight(1f, fill = false).nestedScroll(conn).verticalScroll(bodyScroll)) {
+                Spacer(Modifier.height(6.dp))
+                ModeTabs(currentMode, modeEtas, ink, onModeSelected, firstFocus = firstFocus)
+                val locations: @Composable () -> Unit = {
+                    Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { endpoints() }
+                }
+                if (!short) locations()
+                if (route == null) {
+                    Row(
+                        Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                        Text(stringResource(R.string.place_finding_route), style = MaterialTheme.typography.bodyMedium, color = dim)
+                    }
+                } else {
+                    AtlasRouteChoices(
+                        routes, activeRoute, flockOnRoute, altsOpen, startClick,
+                        onSelect = { i -> onSelectRoute(i); onAltsOpenChange(false) },
+                        modifier = Modifier.padding(horizontal = 10.dp),
                     )
                 }
-                // Landscape: smaller circles, or they stand taller than the tab row and cross the divider.
-                RoundAction(Sym.Tune, stringResource(R.string.exp_chooser_options), dark, small = compact) {
-                    collapsed.value = false
-                    scope.launch { bodyScroll.animateScrollTo(0) }
-                }
-                Spacer(Modifier.width(8.dp))
-                RoundAction(Sym.Share, stringResource(R.string.place_share), dark, small = compact, onClick = onShare)
-                Spacer(Modifier.width(8.dp))
-                RoundAction(Sym.Close, stringResource(R.string.place_close_directions), dark, small = compact, onClick = onClose)
-            }
-            if (!compact) {
-                Spacer(Modifier.height(10.dp))
-                ModeTabs(currentMode, modeEtas, ink, onModeSelected, firstFocus = firstFocus)
-            }
-            Spacer(Modifier.height(5.dp))
-            // The selected route, summarized. Always visible (the collapsed sheet is this).
-            val route = activeRoute ?: routes.firstOrNull()
-            // LANDSCAPE (compact): everything between the tabs and the action bar scrolls, so a
-            // short column can never push the Start button off the card or grow over the endpoints
-            // card above it (user 2026-09-17).
-            Column(
-                if (compact) Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()) else Modifier,
-            ) {
-                Column(Modifier.padding(start = 20.dp, end = 16.dp, top = if (compact) 6.dp else 12.dp)) {
-                    // Bike tab: the "Bike share" chip and its trips above the summary, in sight
-                    // without opening the options (SPEC 8, Bike share in directions).
-                    if (currentMode == TravelMode.BICYCLE) {
+                if (short) locations()
+                if (currentMode == TravelMode.BICYCLE) {
+                    Column(Modifier.padding(horizontal = 18.dp)) {
                         BikeShareTripsChip()
                         BikeShareTripCards(ink, dim, dark)
-                        Spacer(Modifier.height(10.dp))
                     }
-                    if (route == null) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                            Text(stringResource(R.string.place_finding_route), style = MaterialTheme.typography.bodyMedium, color = dim)
-                        }
-                    } else {
-                        val eta = route.durationInTrafficSeconds ?: route.durationSeconds
-                        val fastest = routes.minOfOrNull { it.durationInTrafficSeconds ?: it.durationSeconds } ?: eta
-                        route.savedName?.let { SavedRouteChip(it, Modifier.padding(bottom = 6.dp)) }
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Column(Modifier.weight(1f)) {
-                                Text(formatDuration(eta), color = trafficEtaColor(route, dark) ?: ink,
-                                    fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineMedium)
-                                Text(formatDistance(route.distanceMeters), color = dim,
-                                    style = MaterialTheme.typography.bodyMedium)
-                            }
-                            if (!compact) Button(onClick = startClick, colors = atlasGoColors(), shape = RoundedCornerShape(50)) {
-                                Text(stringResource(R.string.place_start), style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        Spacer(Modifier.height(2.dp))
-                        // "Fastest" belongs to the fastest route only: a near-tie a few seconds slower
-                        // rounds to the same minute and used to claim it too.
-                        val isFastest = routes.indexOfFirst { (it.durationInTrafficSeconds ?: it.durationSeconds) == fastest } == routes.indexOf(route)
-                        val via = route.summary?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.exp_chooser_via, it) }
-                        // The toll note shows on the open route too, as Google's card says it, not only
-                        // in the list of other routes.
-                        // A road in the toll file gives the price in place of the note.
-                        val tolls = routeTollText(route) ?: route.tolls?.let { stringResource(if (it == app.vela.core.model.TollNote.NO_TOLLS) R.string.route_no_tolls else R.string.route_may_have_tolls) }
-                        // The same words the list of routes gives this route ([routeTimeWord]).
-                        val word = if (routes.size > 1) routeTimeWord(isFastest, eta, fastest) else null
-                        Text(
-                            when (word) {
-                                RouteTimeWord.FASTEST -> listOfNotNull(stringResource(R.string.exp_chooser_fastest), via, tolls).joinToString(" · ")
-                                RouteTimeWord.SLOWER -> listOfNotNull(stringResource(R.string.exp_chooser_slower, formatDuration(eta - fastest)), via, tolls).joinToString(" · ")
-                                RouteTimeWord.SAME -> listOfNotNull(stringResource(R.string.exp_chooser_alts_same), via, tolls).joinToString(" · ")
-                                null -> listOfNotNull(via, tolls).joinToString(" · ")
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = dim,
-                        )
-                        val idx = routes.indexOf(route).coerceAtLeast(0)
-                        val cams = flockOnRoute.getOrElse(idx) { 0 }
-                        if (cams > 0) {
-                            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.dir_cameras_on_route, cams, cams), style = MaterialTheme.typography.bodyMedium, color = SheetPalette.TrafficAmber)
-                        }
-                        // Why a slower route leads (discussion #676): with "Avoid surveillance cameras"
-                        // on, the picker puts a route with fewer cameras first, and said nothing about it.
-                        val fastestCams = flockOnRoute.getOrElse(routes.indexOfFirst { (it.durationInTrafficSeconds ?: it.durationSeconds) == fastest }) { 0 }
-                        if (!isFastest && flockOnRoute.size == routes.size && fastestCams > cams) {
-                            val n = fastestCams - cams
-                            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.dir_cameras_avoided, n, n), style = MaterialTheme.typography.bodyMedium, color = SheetPalette.TrafficGreen)
-                        }
-                        // The alternates affordance sits with the ETA, not down in the button row: it is
-                        // about THIS number ("29 min ... and what else?"). Always there, so its absence
-                        // never has to be interpreted; with one route it says so and does nothing.
-                        Spacer(Modifier.height(6.dp))
+                }
+                if (route != null) {
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         if (routes.size > 1) {
-                            Row(
-                                Modifier
-                                    .clip(CircleShape)
-                                    .dpadHighlight(CircleShape)
-                                    .clickable { onAltsOpenChange(!altsOpen) }
-                                    .padding(vertical = 6.dp, horizontal = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(Sym.AltRoute, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(
+                            RoutePill(
+                                if (altsOpen) stringResource(R.string.exp_chooser_alts_back) else
                                     androidx.compose.ui.res.pluralStringResource(R.plurals.exp_chooser_alts, routes.size - 1, routes.size - 1),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
+                                if (altsOpen) Sym.ArrowBack else Sym.AltRoute,
+                            ) { onAltsOpenChange(!altsOpen) }
                         } else {
-                            Spacer(Modifier.height(6.dp))
                             Text(stringResource(R.string.exp_chooser_alts_none), style = MaterialTheme.typography.bodyMedium, color = dim)
                         }
-                        if (onShowTraffic != null && routes.isNotEmpty()) {
-                            TrafficOnTapRow(onShowTraffic, ink, Modifier.padding(top = 2.dp))
-                        }
+                        RoutePill(stringResource(R.string.exp_chooser_add_stops), Sym.AddLocationAlt, onClick = onEditStops)
                     }
+                    if (onShowTraffic != null) TrafficOnTapRow(onShowTraffic, ink, Modifier.padding(horizontal = 18.dp))
                 }
-                // The alternates pane, over the body: every route with its time, how much longer it is,
-                // its distance, the roads it uses and its camera count. Back returns to the Google view.
-                if (altsOpen && routes.size > 1) {
-                    val fastestEta = routes.minOf { it.durationInTrafficSeconds ?: it.durationSeconds }
-                    Column(Modifier.padding(top = 6.dp, bottom = 4.dp)) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            IconButton(onClick = { onAltsOpenChange(false) }, modifier = Modifier.dpadHighlight(CircleShape)) {
-                                Icon(Sym.ArrowBack, contentDescription = stringResource(R.string.exp_chooser_alts_back), tint = ink)
-                            }
-                            Text(
-                                stringResource(R.string.exp_chooser_alts_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = ink,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        val fastestIdx = routes.indexOfFirst { (it.durationInTrafficSeconds ?: it.durationSeconds) == fastestEta }
-                        // With "Avoid surveillance cameras" on, the counts are computed and the app may
-                        // already have picked a route that is not the fastest. Say which one has the
-                        // fewest, so the choice it made explains itself (user 2026-09-17).
-                        val fewestCamIdx = flockOnRoute.takeIf { it.size == routes.size && it.distinct().size > 1 }
-                            ?.let { counts -> counts.indices.minByOrNull { counts[it] } }
-                        routes.forEachIndexed { i, r ->
-                            val eta = r.durationInTrafficSeconds ?: r.durationSeconds
-                            val chosen = r === activeRoute
-                            val cams = flockOnRoute.getOrElse(i) { 0 }
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 3.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(if (chosen) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
-                                    .dpadHighlight(RoundedCornerShape(14.dp))
-                                    .clickable { onSelectRoute(i); onAltsOpenChange(false) }
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Column(Modifier.weight(1f)) {
-                                    r.savedName?.let { SavedRouteChip(it, Modifier.padding(bottom = 4.dp)) }
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            formatDuration(eta),
-                                            style = MaterialTheme.typography.titleMedium,
-                                            color = trafficEtaColor(r, dark) ?: ink,
-                                            fontWeight = FontWeight.Medium,
-                                        )
-                                        Spacer(Modifier.width(8.dp))
-                                        Text(
-                                            when (routeTimeWord(i == fastestIdx, eta, fastestEta)) {
-                                                RouteTimeWord.FASTEST -> stringResource(R.string.exp_chooser_fastest)
-                                                RouteTimeWord.SAME -> stringResource(R.string.exp_chooser_alts_same)
-                                                RouteTimeWord.SLOWER -> stringResource(R.string.exp_chooser_slower, formatDuration(eta - fastestEta))
-                                            },
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = dim,
-                                        )
-                                    }
-                                    Text(
-                                        listOfNotNull(
-                                            formatDistance(r.distanceMeters),
-                                            r.summary?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.exp_chooser_via, it) },
-                                            routeTollText(r) ?: r.tolls?.let { stringResource(if (it == app.vela.core.model.TollNote.NO_TOLLS) R.string.route_no_tolls else R.string.route_may_have_tolls) },
-                                            if (cams > 0) androidx.compose.ui.res.pluralStringResource(R.plurals.dir_cameras_on_route, cams, cams) else null,
-                                            if (i == fewestCamIdx) stringResource(R.string.exp_chooser_fewest_cams) else null,
-                                        ).joinToString(" · "),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = if (cams > 0) SheetPalette.TrafficAmber else dim,
-                                    )
-                                }
-                                if (chosen) Icon(Sym.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                    }
-                }
-                // Expandable body: options, add-along-the-way, and the inline turn list.
+                // Options, search along the route and the turn list share the same scroll.
                 val bodyComposed by remember { derivedStateOf { !collapsed.value || bodyH.value > 1f } }
                 if (bodyComposed && route != null) {
                     Column(
@@ -472,44 +308,28 @@ fun GoogleStyleDirectionsPanel(
                                 compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             }
                             .layout { measurable, constraints ->
-                                val cap = bodyH.value.dp.roundToPx().coerceAtLeast(0)
-                                val pl = measurable.measure(constraints.copy(maxHeight = minOf(constraints.maxHeight, cap)))
-                                layout(pl.width, pl.height) { pl.place(0, 0) }
+                                val pl = measurable.measure(constraints)
+                                // Reveal only the dragged distance, even for a 100-turn
+                                // route. At full height the viewport scrolls to the end.
+                                val h = if (bodyH.value >= bodyMax) pl.height
+                                    else minOf(pl.height, bodyH.value.dp.roundToPx().coerceAtLeast(0))
+                                layout(pl.width, h) { pl.place(0, 0) }
                             },
                     ) {
-                        Column(Modifier.nestedScroll(conn).verticalScroll(bodyScroll).padding(top = 12.dp)) {
-                            Box(Modifier.padding(horizontal = 16.dp)) {
+                        Column(Modifier.padding(top = 12.dp)) {
+                            Box(Modifier.bringIntoViewRequester(options).padding(horizontal = 16.dp)) {
                                 DepartTimeChooser(route, dim, isTransit = false, onTimeSelected = onTimeSelected)
                             }
                             if (currentMode == TravelMode.DRIVE) {
-                                Row(
-                                    Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    // One "Avoid" label and four short chips: with "Avoid" on every
-                                    // chip the fourth sat off the edge of a phone, unseen.
-                                    Text(stringResource(R.string.place_avoid_label), style = MaterialTheme.typography.labelLarge, color = dim)
-                                    FilterChip(
-                                        selected = avoidTolls, onClick = { onAvoidTolls(!avoidTolls) },
-                                        label = { Text(stringResource(R.string.place_avoid_short_tolls)) },
-                                        shape = CircleShape,
-                                        modifier = Modifier.dpadHighlight(CircleShape),
-                                    )
-                                    FilterChip(
-                                        selected = avoidHighways, onClick = { onAvoidHighways(!avoidHighways) },
-                                        label = { Text(stringResource(R.string.place_avoid_short_highways)) },
-                                        shape = CircleShape,
-                                        modifier = Modifier.dpadHighlight(CircleShape),
-                                    )
-                                    FilterChip(
-                                        selected = avoidFerries, onClick = { onAvoidFerries(!avoidFerries) },
-                                        label = { Text(stringResource(R.string.place_avoid_short_ferries)) },
-                                        shape = CircleShape,
-                                        modifier = Modifier.dpadHighlight(CircleShape),
-                                    )
-                                    AvoidCamerasChip()
-                                }
+                                val camerasOn = app.vela.ui.FlockRouteAlert.on.value
+                                val ctx = androidx.compose.ui.platform.LocalContext.current
+                                AvoidChipsRow(
+                                    avoidTolls, avoidHighways, avoidFerries, camerasOn,
+                                    onAvoidTolls, onAvoidHighways, onAvoidFerries,
+                                    onCameras = { toggleAvoidCameras(ctx, it) },
+                                    labelColor = dim,
+                                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                                )
                                 if ((avoidTolls || avoidHighways || avoidFerries) && routes.isNotEmpty() && routes.all { it.avoidNotHonored }) {
                                     Row(Modifier.padding(start = 20.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.Top) {
                                         Icon(SymOutlined.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
@@ -529,13 +349,7 @@ fun GoogleStyleDirectionsPanel(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 app.vela.ui.QuickCategories.all().map { Triple(it.label, it.query, it.icon) }.forEach { (labelRes, query, icon) ->
-                                    FilterChip(
-                                        selected = false,
-                                        onClick = { onSearchAlongRoute(query) },
-                                        label = { Text(stringResource(labelRes)) },
-                                        leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = dim) },
-                                        shape = CircleShape,
-                                    )
+                                    RoutePill(stringResource(labelRes), icon) { onSearchAlongRoute(query) }
                                 }
                             }
                             if (route.maneuvers.isNotEmpty()) {
@@ -545,11 +359,16 @@ fun GoogleStyleDirectionsPanel(
                                     color = ink,
                                     modifier = Modifier.padding(start = 20.dp, top = 18.dp, bottom = 4.dp),
                                 )
+                                // A street in a script the app's language cannot read shows the
+                                // Latin name the route brought for it (Route.roadNamesLatin, SPEC 9.2).
+                                val uiLang = app.vela.ui.AppLocale.effective().language
+                                val latin = route.roadNamesLatin
                                 Column(Modifier.padding(start = 20.dp, end = 8.dp)) {
                                     route.maneuvers.forEachIndexed { i, m ->
                                         legStarts.firstOrNull { it.first == i }?.let { (_, name) -> StopDividerRow(name) }
                                         StepRow(
-                                            m = m, active = false, highlighted = false, romanize = { it },
+                                            m = m, active = false, highlighted = false,
+                                            romanize = { s -> if (s.isEmpty() || latin.isEmpty()) s else app.vela.core.voice.SpokenScript.forDisplay(s, uiLang, latin) },
                                             destName = destName, destAddress = destAddress,
                                             // The list drops to the summary, or it covers the map
                                             // the step is shown on. Keys go back to the Drive tab.
@@ -564,26 +383,6 @@ fun GoogleStyleDirectionsPanel(
                             }
                         }
                     }
-                }
-            }
-            // Sticky action bar.
-            if (route != null) {
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = if (compact) 6.dp else 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (compact) Button(onClick = startClick, shape = RoundedCornerShape(50), colors = atlasGoColors()) {
-                        Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.place_start))
-                    }
-                    androidx.compose.material3.TextButton(onClick = onEditStops) {
-                        Icon(Sym.AddLocationAlt, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.exp_chooser_add_stops))
-                    }
-                    // Share is the header's round button alone (issue #814): a second one here did
-                    // the same thing.
                 }
             }
         }
@@ -602,16 +401,6 @@ internal fun routeTimeWord(isFastest: Boolean, etaS: Double, fastestS: Double): 
     else -> RouteTimeWord.SLOWER
 }
 
-@Composable
-internal fun modeTitle(mode: TravelMode): String = stringResource(
-    when (mode) {
-        TravelMode.DRIVE -> R.string.place_mode_drive
-        TravelMode.TRANSIT -> R.string.place_mode_transit
-        TravelMode.WALK -> R.string.place_mode_walk
-        TravelMode.BICYCLE -> R.string.place_mode_bike
-    },
-)
-
 /** Whether the route picker on screen is minimized. MapScreen reads it to leave Back to the
  *  picker (it cannot take another argument: the method size limit). */
 internal object RoutePanelState {
@@ -629,19 +418,10 @@ internal fun RoutePanelBack(minimized: Boolean, restore: () -> Unit) {
     androidx.activity.compose.BackHandler(enabled = minimized && app.vela.ui.LocalSheetActive.current, onBack = restore)
 }
 
-/** Google's round header action: a tonal circle with a glyph. */
 @Composable
-internal fun RoundAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, dark: Boolean, small: Boolean = false, onClick: () -> Unit) {
-    if (small) {
-        // A plain box: IconButton keeps a 48 dp minimum, which is what stood over the divider.
-        Box(
-            Modifier.size(32.dp).clip(CircleShape).background(SheetPalette.row(dark)).dpadHighlight(CircleShape).clickable(onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) { Icon(icon, contentDescription = label, tint = SheetPalette.ink(dark), modifier = Modifier.size(18.dp)) }
-        return
-    }
+internal fun RoundAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, dark: Boolean, onClick: () -> Unit) {
     val tint = SheetPalette.dim(dark)
-    HeaderCircleButton(icon, label, tint, tint, onClick = onClick)
+    HeaderCircleButton(icon, label, tint, tint, size = 48.dp, onClick = onClick)
 }
 
 
@@ -658,13 +438,19 @@ internal fun ModeTabs(
     firstFocus: androidx.compose.ui.focus.FocusRequester? = null,
 ) {
     BoxWithConstraints(modifier.padding(horizontal = 12.dp)) {
-        val stacked = maxWidth < 356.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
-        val group = RoundedCornerShape(if (stacked) 19.dp else 25.dp)
-        val chip = RoundedCornerShape(if (stacked) 16.dp else 22.dp)
-        val minWidth = ((maxWidth - 12.dp) / 4).coerceAtLeast(46.dp)
+        val dark = isAppInDarkTheme()
+        val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val stacked = maxWidth < 380.dp * scale
+        // Large text wraps within equal quarters. Scroll only when four touch
+        // targets cannot physically fit, so Bike stays visible at 150% type.
+        val scroll = maxWidth < 210.dp
+        val group = RoundedCornerShape(if (stacked) 20.dp else 26.dp)
+        val chip = RoundedCornerShape(if (stacked) 17.dp else 23.dp)
+        val background = if (dark) androidx.compose.ui.graphics.Color(0xFF515159) else androidx.compose.ui.graphics.Color.White
         Row(
-            Modifier.clip(group).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .horizontalScroll(rememberScrollState()).padding(3.dp),
+            Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(group).background(app.vela.ui.theme.AtlasControls.field(dark))
+                .then(if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier)
+                .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             listOf(
@@ -674,18 +460,20 @@ internal fun ModeTabs(
                 Triple(TravelMode.BICYCLE, R.string.place_mode_bike, Sym.DirectionsBike),
             ).forEach { (mode, label, icon) ->
                 val selected = mode == currentMode
-                val tint = if (selected) androidx.compose.ui.graphics.Color.White else ink
+                val tint = if (selected) MaterialTheme.colorScheme.primary else ink
                 val item = (if (mode == TravelMode.DRIVE && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
-                    .widthIn(min = minWidth).clip(chip)
-                    .background(if (selected) app.vela.ui.theme.AtlasControls.direction else androidx.compose.ui.graphics.Color.Transparent)
+                    .then(if (scroll) Modifier.widthIn(min = 72.dp * scale) else Modifier.weight(1f))
+                    .fillMaxHeight().clip(chip)
+                    .background(if (selected) background else androidx.compose.ui.graphics.Color.Transparent)
                     .dpadHighlight(chip)
                     .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab) { onModeSelected(mode) }
-                    .heightIn(min = 44.dp).padding(horizontal = 5.dp, vertical = 4.dp)
+                    .heightIn(min = 48.dp).padding(horizontal = 3.dp, vertical = 4.dp)
                 val content: @Composable () -> Unit = {
                     Icon(icon, contentDescription = stringResource(label), tint = tint, modifier = Modifier.size(20.dp))
                     Text(
                         modeEtas[mode] ?: stringResource(label), style = MaterialTheme.typography.labelMedium,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = tint,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )
                 }
                 if (stacked) {
@@ -725,22 +513,46 @@ internal fun SavedRouteChip(name: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** The per-trip door to Settings > Navigation > "Avoid surveillance cameras" (discussion #676: it
- *  was switched on once in Settings and forgotten, and a route that was not the fastest led the
- *  list with no way to say "not this time" where the other avoid options are). Same switch, same
- *  stickiness as the tolls, highways and ferries chips beside it. */
+/** The pickers' "Avoid cameras": flips the saved switch and asks for the routes again. */
+internal fun toggleAvoidCameras(context: android.content.Context, on: Boolean) {
+    app.vela.ui.FlockRouteAlert.set(context, on)
+    app.vela.ui.RouteActions.camerasChanged?.invoke()
+}
+
+/** One avoid chip: a stadium pill with a focus ring; a tap asks for the other state. */
 @Composable
-internal fun AvoidCamerasChip() {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val on = app.vela.ui.FlockRouteAlert.on.value
-    FilterChip(
-        selected = on,
-        onClick = {
-            app.vela.ui.FlockRouteAlert.set(context, !on)
-            app.vela.ui.RouteActions.camerasChanged?.invoke()
-        },
-        label = { Text(stringResource(R.string.place_avoid_short_cameras)) },
-        shape = CircleShape,
-        modifier = Modifier.dpadHighlight(CircleShape),
-    )
+private fun AvoidChip(label: Int, selected: Boolean, onChange: (Boolean) -> Unit) {
+    RoutePill(stringResource(label), selected = selected) { onChange(!selected) }
+}
+
+/**
+ * The route picker's avoid row: one "Avoid" label and four short chips, tolls, highways, ferries
+ * and cameras (with "Avoid" on every chip the fourth sat off the edge of a phone, unseen). It
+ * scrolls sideways when the four do not fit. The step list's Drive options draw the same row
+ * (issue #1121); each caller decides what a change does.
+ */
+@Composable
+internal fun AvoidChipsRow(
+    tolls: Boolean,
+    highways: Boolean,
+    ferries: Boolean,
+    cameras: Boolean,
+    onTolls: (Boolean) -> Unit,
+    onHighways: (Boolean) -> Unit,
+    onFerries: (Boolean) -> Unit,
+    onCameras: (Boolean) -> Unit,
+    labelColor: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        Modifier.horizontalScroll(rememberScrollState()).then(modifier),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.place_avoid_label), style = MaterialTheme.typography.labelLarge, color = labelColor)
+        AvoidChip(R.string.place_avoid_short_tolls, tolls, onTolls)
+        AvoidChip(R.string.place_avoid_short_highways, highways, onHighways)
+        AvoidChip(R.string.place_avoid_short_ferries, ferries, onFerries)
+        AvoidChip(R.string.place_avoid_short_cameras, cameras, onCameras)
+    }
 }

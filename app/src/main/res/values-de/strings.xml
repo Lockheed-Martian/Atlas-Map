@@ -562,7 +562,7 @@
     <string name="map_asr_offer_title">Sprachsuche</string>
     <string name="map_asr_offer_body">Lade die Vela-Stimme herunter, um Suchen zu sprechen. Sie läuft komplett auf deinem Gerät und lädt nichts hoch.</string>
     <string name="nav_precise_title">Genauer Standort nötig</string>
-    <string name="nav_precise_body">Die Navigation folgt dir per GPS und braucht dafür den genauen Standort. Aktuell kennt Vela nur deine ungefähre Umgebung.</string>
+    <string name="nav_precise_body">Die Navigation folgt dir per GPS und braucht dafür den genauen Standort. Aktuell kennt Atlas Map nur deine ungefähre Umgebung.</string>
     <string name="nav_precise_allow">Genau erlauben</string>
     <string name="nav_precise_toast">Die Navigation braucht den genauen Standort</string>
     <string name="loc_off_title">Standort ist aus</string>
@@ -1023,7 +1023,7 @@
     <string name="settings_speech_preload_hint">Lädt das Sprachsuchmodell beim Öffnen von Vela, damit das Mikrofon sofort zuhört. Es belegt etwa 300 MB, bis zwei ruhige Minuten vergangen sind. Wenn aus, wird es geladen, sobald Sie ins Suchfeld tippen. Standardmäßig an auf Telefonen mit etwa 8 GB Arbeitsspeicher oder mehr.</string>
     <string name="settings_google_free_links">Geteilte Google Maps-Links öffnen</string>
     <string name="settings_google_free_links_hint">Ein kurzer Google Maps-Link (maps.app.goo.gl) verrät nicht, wohin er führt. Wenn an, fragt Vela einmal ohne Cookies bei Googles Link-Kürzer nach und öffnet den Ort mit den offenen Quellen. Vollständige google.com/maps-Links öffnen sich ohne Nachfrage. Geteilte Listen brauchen weiterhin Google.</string>
-    <string name="place_avoid_not_honored">Diese Routen nutzen eventuell trotzdem Mautstraßen, Autobahnen oder Fähren: Google war nicht erreichbar, um sie zu umfahren, und der offene Routing-Dienst kann das nicht. In einem heruntergeladenen Gebiet vermeidet Vela sie offline.</string>
+    <string name="place_avoid_not_honored">Diese Routen nutzen eventuell trotzdem Mautstraßen, Autobahnen oder Fähren: Google war nicht erreichbar, um sie zu umfahren, und der offene Routing-Dienst kann das nicht. In einem heruntergeladenen Gebiet vermeidet Atlas Map sie offline.</string>
     <string name="settings_road_label_inbar">In der unteren Leiste</string>
     <string name="settings_faster_auto">Schnellere Routen automatisch nehmen</string>
     <string name="settings_faster_auto_hint">Wenn unterwegs eine schnellere Route auftaucht, wird sie genommen, sofern Sie nicht innerhalb weniger Sekunden reagieren. Ist dies aus, wird ein unbeantwortetes Angebot stattdessen verworfen. So oder so bleibt das Angebot nie wartend auf der Karte.</string>
@@ -1238,7 +1238,7 @@
     <string name="exp_chooser_share_text">Route nach %1$s: %2$s, %3$s</string>
     <string name="settings_flock_route_alert">Überwachungskameras meiden</string>
     <string name="settings_flock_detour">Nebenstraßen um Kameras herum versuchen</string>
-    <string name="settings_flock_detour_hint">Wenn die beste Route trotzdem an Kameras vorbeiführt, wird bei jeder Kamera ein Punkt knapp neben der Straße ausprobiert und die Route darüber geführt, so wie Sie es mit langem Drücken auf die Karte tun würden. Eine Route, die bei gleich kleinem Umweg an weniger Kameras vorbeiführt, rückt an die Spitze der Liste. Kostet pro Fahrt ein paar zusätzliche Routenanfragen. Standardmäßig aus.</string>
+    <string name="settings_flock_detour_hint">Wenn die beste Route trotzdem an Kameras vorbeiführt, wird bei jeder Kamera ein Punkt knapp neben der Straße ausprobiert und die Route darüber geführt, so wie Sie es mit langem Drücken auf die Karte tun\t \n würden. Eine Route, die bei gleich kleinem Umweg an weniger Kameras vorbeiführt, rückt an die Spitze der Liste. Kostet pro Fahrt ein paar zusätzliche Routenanfragen. Standardmäßig aus.</string>
     <string name="settings_flock_route_alert_hint">Zählt die Kennzeichenkameras (Flock) auf jeder Route (eine quer zur Straße ausgerichtete Kamera wird ausgelassen, da sie den Querverkehr erfasst) und wählt automatisch eine Route mit weniger Kameras, wenn sie nur wenig länger dauert. Sie werden nie weit vom Weg abgeführt: Wo Kameras unvermeidbar sind, werden nur die Zahlen angezeigt und die Wahl bleibt bei Ihnen. Drücken Sie lange auf die Karte, um selbst über einen Punkt zu routen. Standardmäßig aus.</string>
     <plurals name="dir_cameras_avoided">
         <item quantity="one">%1$d Kamera weniger als auf der schnellsten Route</item>
@@ -1307,7 +1307,7 @@
     <string name="settings_project_github_button">Vela auf GitHub</string>
     <string name="mapvm_rechecking_connection">Verbindung wird geprüft…</string>
     <string name="mapvm_back_online">Wieder online</string>
-    <string name="mapvm_still_offline">Noch offline. Vela merkt sofort, wenn die Verbindung wieder da ist.</string>
+    <string name="mapvm_still_offline">Noch offline. Atlas Map merkt sofort, wenn die Verbindung wieder da ist.</string>
     <string name="search_offline_recheck">Offline. Tippen, um erneut zu prüfen</string>
     <string name="settings_turn_declutter">Karte beim Abbiegen vereinfachen</string>
     <string name="settings_turn_declutter_hint">Während die Karte durch eine Abbiegung schwenkt, bleiben nur Straßennamen sichtbar. Orte, Schilder und Kameras kehren zurück, sobald sie zur Ruhe kommt. Hält Abbiegungen auf langsameren Telefonen flüssig.</string>
@@ -1656,4 +1656,6 @@
     <string name="settings_pin_lookup_hint">Ein gesetzter Pin oder eine eingegebene Hausnummer führt dazu, dass die Adresse von Google Maps angezeigt wird. Aus = Die Adresse stammt aus OpenStreetMap und der Punkt wird nie an Google weitergeleitet.</string>
     <string name="settings_place_names">Ortsnamen</string>
     <string name="settings_location_test_hint">Zeichnet jede Positionsbestimmung, jeden Schritt und die Position des Punktes für den von Ihnen gewählten Zeitraum auf und stoppt dann. Jeder Test wird als neuer Eintrag in der untenstehenden Liste gespeichert und kann geteilt werden.</string>
+    <string name="settings_region_updates_metered_wifi">WLAN mit Datenvolumen einbeziehen</string>
+    <string name="settings_region_updates_metered_wifi_hint">Außerdem gibt es eine Aktualisierung bezüglich WLAN-Verbindungen, die als „mit Datenvolumen begrenzt“ gekennzeichnet sind, wie beispielsweise der Hotspot eines Smartphones.</string>
 </resources>

@@ -174,6 +174,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import app.vela.ui.dpadHighlight
 import app.vela.ui.dpadLongClick
+import app.vela.ui.dpadReadable
 import androidx.compose.ui.composed
 import androidx.compose.foundation.combinedClickable
 import app.vela.ui.dpadFieldEscape
@@ -350,6 +351,8 @@ fun PlaceSheet(
     val dim = if (dark) DimDark else DimLight
     // The saved parking spot's own sheet: car glyph beside the name, a Clear action pill.
     val isParking = place.id.startsWith("parking:")
+    // A service-area listing has no visitable coordinates. Keep contact and link actions.
+    val located = !app.vela.core.search.UnlocatedPlaces.has(place)
     // Match by feature id too — the volatile place id can change between visits for a
     // multi-listing chain, which hid the "Edit note"/"Saved" affordances (see ListPlace.matches).
     val containingLists = lists.filter { l -> l.places.any { it.matches(place.id, place.featureId) } }
@@ -806,7 +809,7 @@ fun PlaceSheet(
                         // category on their own line so a long category ("Hamburger restaurant")
                         // doesn't wrap mid-word next to the stars; ellipsized if huge.
                         val rest = listOfNotNull(
-                            place.distanceMeters?.let { formatDistance(it) },
+                            place.distanceMeters?.takeIf { located }?.let { formatDistance(it) },
                             // The parked car: how long ago, in the phone's words ("2 hours ago").
                             if (isParking) app.vela.ui.ParkingActions.parkedAt?.invoke()?.takeIf { it > 0L }?.let {
                                 android.text.format.DateUtils.getRelativeTimeSpanString(
@@ -838,7 +841,7 @@ fun PlaceSheet(
                         val isDroppedPin = place.id.startsWith("pin:")
                         val snappedToAddress = place.name.substringBefore(' ')
                             .let { it.isNotEmpty() && it.all(Char::isDigit) } && place.name.contains(' ')
-                        if (isDroppedPin && !snappedToAddress) {
+                        if (located && isDroppedPin && !snappedToAddress) {
                             val coords = "%.5f, %.5f".format(Locale.US, place.location.lat, place.location.lng)
                             Row(
                                 Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
@@ -935,19 +938,19 @@ fun PlaceSheet(
                 }
             }
             PlaceActionGrid(Modifier.onSizeChanged { actionsPx = it.height }) {
-                ActionPill(Sym.Directions, stringResource(R.string.place_directions), emphasized = true, onClick = onDirections)
+                if (located) ActionPill(Sym.Directions, stringResource(R.string.place_directions), emphasized = true, onClick = onDirections)
                 // START, right beside Directions (issue #272). Directions opens the picker, whose
                 // own Start sits BELOW the route list - with three routes on a large-font screen
                 // that is off the bottom of the sheet, so the common case (just take me there)
                 // needed a scroll. Not offered for the parked car, where you are already at the
                 // start of the walk and "Directions" is the useful verb.
-                if (onStartNavigation != null && !isParking) {
+                if (located && onStartNavigation != null && !isParking) {
                     ActionPill(Sym.Navigation, stringResource(R.string.place_start), onClick = onStartNavigation)
                 }
                 if (isParking) {
                     ActionPill(Sym.Delete, stringResource(R.string.place_clear_parking), onClick = onClearParking)
                 }
-                if (!app.vela.ui.GoogleFree.on.value) {
+                if (located && !app.vela.ui.GoogleFree.on.value) {
                     StreetViewAction(place, offline, onStreetView)
                 }
                 // Google's own action (Order online / Reserve a table / Book online) when parsed.
@@ -967,7 +970,7 @@ fun PlaceSheet(
                 // quick save, the lists, the note, the icon, the name, Home and Work; a drawn shape
                 // adds edit and delete. Filled for a place in any list too. D-pad-first via
                 // VelaMenu (docs/dpad.md).
-                Box {
+                if (located) Box {
                     ActionPill(
                         if (marked) Sym.Bookmark else Sym.BookmarkBorder,
                         stringResource(if (marked) R.string.place_saved else R.string.place_save),
@@ -1031,15 +1034,17 @@ fun PlaceSheet(
                 // (The All/Menu category chips that used to sit here are gone — the Menu TAB is
                 // the menu surface now, and the other categories read as noise; user 2026-07-10.)
                 val shown = remember(place.photoUrls) { place.photoUrls.indices.toList() }
+                // Each tile asks for a photo its own size, not the gallery's 1024 px: ten of those at
+                // once on a slow link all ran out of time together and the strip stayed gray.
+                val stripPx = photoWidthPx(152.dp)
                 LazyRow(
                     Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     items(shown, key = { it }) { i ->
-                        AsyncImage(
-                            model = place.photoUrls[i],
+                        PlacePhoto(
+                            url = place.photoUrls[i].atWidth(stripPx),
                             contentDescription = stringResource(R.string.place_photo_number, i + 1),
-                            contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .size(width = 152.dp, height = 110.dp)
                                 .clip(RoundedCornerShape(12.dp))
@@ -1573,16 +1578,9 @@ fun DirectionsPanel(
     onTransitRoutePref: (Int) -> Unit = {},
     minimizeTick: Int = 0, // bumped when the user grabs the map — glide down, then flip collapsed
     onCollapsedChange: (Boolean) -> Unit = {}, // MapScreen shrinks the route-fit camera inset while minimized
-    // Tallest the BODY may open (dp), from the host: what the endpoints card leaves above a
-    // minimum map strip. Null = the old 58%-of-screen cap alone. On a 240x320 phone (issue #400)
-    // the 58% cap plus the card covered the whole map, so the route was chosen blind.
-    bodyMaxDp: Float? = null,
+    endpoints: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     onShowTraffic: (() -> Unit)? = null,
-    // The Google-style picker's header (the mode as the title, share and close as round buttons,
-    // the underlined mode tabs) over this panel's body. The transit tab uses it when the
-    // Google-style picker is on, so switching modes reads as one sheet.
-    googleHeader: Boolean = false,
     onShare: () -> Unit = {},
     onClose: () -> Unit = {},
 ) {
@@ -1599,7 +1597,7 @@ fun DirectionsPanel(
     // 1:1, release projects the throw's decay to the nearest end (0 = minimized, bodyMax = open)
     // and rides the coast there. The body and the minimized Start bar both fold WITH this height
     // (SheetFold), so the collapsed flip changes nothing visible.
-    val bodyMax = (LocalConfiguration.current.screenHeightDp * 0.58f).let { cap -> bodyMaxDp?.let { minOf(cap, it) } ?: cap }
+    val bodyMax = LocalConfiguration.current.screenHeightDp * .58f
     val dirH = remember(destinationName) { Animatable(if (collapsed.value) 0f else bodyMax) }
     RoutePanelBack(collapsed.value) { collapsed.value = false }
     val dirSettle = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f) }
@@ -1679,11 +1677,10 @@ fun DirectionsPanel(
         if (dirH.value > 0.5f) dirH.animateTo(0f, glideSpec)
         collapsed.value = true
     }
-    Card(
+    app.vela.ui.theme.AtlasGlassCard(
         modifier.mapCardBounds(),
         shape = MapCardShape,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface, contentColor = ink),
+        contentColor = ink,
     ) {
         Column(
             Modifier
@@ -1694,46 +1691,14 @@ fun DirectionsPanel(
                 .pointerInput(destinationName, bodyMax, dirDensity) {
                     sheetDragGestures(dragBy = { dragDirBy(it) }, settle = { settleDir(it) })
                 }
-                .padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+                .padding(bottom = 10.dp),
         ) {
-            // Drag handle — swipe down to minimize the chooser (peek the route on the
-            // map before you Start), swipe up or tap to bring it back.
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .dpadHighlight(RoundedCornerShape(3.dp)) // D-pad: OK toggles (docs/dpad.md)
-                    .clickable { collapsed.value = !collapsed.value }
-                    .padding(vertical = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.width(36.dp).height(4.dp).clip(CircleShape).background(dim.copy(alpha = 0.4f)))
-            }
-            // D-pad-first (docs/dpad.md): land focus on the Drive tab when the directions panel
-            // opens, so it's the active surface (else focus stays on the search bar behind it).
-            // No-op under touch.
+            app.vela.ui.map.AtlasSheetHandle(
+                Modifier.fillMaxWidth().padding(bottom = 10.dp).height(28.dp),
+                label = stringResource(if (collapsed.value) R.string.settings_expand else R.string.settings_collapse),
+            ) { collapsed.value = !collapsed.value }
             val dirAutoFocus = rememberDpadAutoFocus()
-            if (googleHeader) {
-                Row(Modifier.padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        stringResource(R.string.place_directions),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = ink,
-                        modifier = Modifier.weight(1f),
-                    )
-                    RoundAction(Sym.Share, stringResource(R.string.place_share), dark, onClick = onShare)
-                    Spacer(Modifier.width(8.dp))
-                    RoundAction(Sym.Close, stringResource(R.string.place_close_directions), dark, onClick = onClose)
-                }
-                Spacer(Modifier.height(10.dp))
-                // The tabs run edge to edge like the picker's: pull them back over the panel's
-                // start padding so the first glyph lines up with the title.
-                ModeTabs(currentMode, modeEtas, ink, onModeSelected, Modifier.bleed(20.dp, 8.dp), firstFocus = dirAutoFocus)
-                HorizontalDivider(color = dim.copy(alpha = 0.25f), modifier = Modifier.bleed(20.dp, 8.dp))
-            }
-            // The endpoint rows (origin / stops / destination, swap, close) live in the
-            // Google-style RouteTopCard at the top of the screen now — this panel keeps the
-            // mode chips, time chooser, routes and Start.
+            DirectionsHeader(onShare, onClose)
             // The body caps at the ANIMATED height (bodyMax when open = the old ~58% screen cap,
             // still scrollable inside) and fades over its last stretch; composed while any of it
             // shows, unmounted once settled at zero (the extras-gate pattern).
@@ -1741,252 +1706,165 @@ fun DirectionsPanel(
                 derivedStateOf { !collapsed.value || dirH.value > 1f }
             }
             if (bodyComposed) {
-              // Start is a FOOTER under the scrolling list (2026-09-13, Google's layout): with
-              // four alternates it used to scroll off the bottom of the open chooser. The cap
-              // and fade wrap BOTH, so the footer folds away with the body when it collapses.
-              Column(
-                  Modifier
-                      .graphicsLayer {
-                          alpha = (dirH.value / 160f).coerceIn(0f, 1f)
-                          clip = true
-                          // No offscreen buffer for the fade (see SheetFold for the measurement).
-                          compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                      }
-                      .layout { measurable, constraints ->
-                          val capPx = dirH.value.dp.roundToPx().coerceAtLeast(0)
-                          val pl = measurable.measure(constraints.copy(maxHeight = minOf(constraints.maxHeight, capPx)))
-                          layout(pl.width, pl.height) { pl.place(0, 0) }
-                      },
-              ) {
-              Column(
-                  Modifier
-                      .weight(1f, fill = false)
-                      .nestedScroll(dirConn)
-                      .verticalScroll(dirBodyScroll),
-              ) {
-            Spacer(Modifier.height(10.dp))
-            // Scrollable so all four mode pills keep full size on a narrow screen — without this the
-            // 4th (Bike) overflowed the row and got clipped to the edge as an icon-only stub.
-            if (!googleHeader) {
-                ModeTabs(currentMode, modeEtas, ink, onModeSelected, Modifier.bleed(20.dp, 8.dp), firstFocus = dirAutoFocus)
-            }
-            // ONE depart/arrive time chooser, right under the mode chips — it applies to ALL modes
-            // (drive/transit/walk/bike), so it lives above the mode-specific results, not inside them.
-            Spacer(Modifier.height(12.dp))
-            DepartTimeChooser(
-                activeRoute ?: routes.firstOrNull(), dim,
-                isTransit = currentMode == TravelMode.TRANSIT,
-                onTimeSelected = onTimeSelected,
-            )
-            // Transit only (issue #431): which vehicles to prefer. Google's own option, carried on
-            // the request, so a bus-only rider sees the all-bus itinerary instead of the train.
-            if (currentMode == TravelMode.TRANSIT) {
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.place_transit_prefer), style = MaterialTheme.typography.labelLarge, color = dim)
-                    listOf(
-                        0 to R.string.place_transit_bus,
-                        1 to R.string.place_transit_subway,
-                        2 to R.string.place_transit_train,
-                        3 to R.string.place_transit_tram,
-                    ).forEach { (kind, label) ->
-                        FilterChip(
-                            selected = kind in transitPrefer,
-                            onClick = { onTransitPrefer(if (kind in transitPrefer) transitPrefer - kind else transitPrefer + kind) },
-                            label = { Text(stringResource(label)) },
-                            shape = androidx.compose.foundation.shape.CircleShape,
-                        )
-                    }
-                }
-                // Google's route preference, carried on its request (2 fewer transfers, 3 less
-                // walking). One or neither: tapping the selected chip goes back to the best route.
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.place_transit_route), style = MaterialTheme.typography.labelLarge, color = dim)
-                    listOf(
-                        2 to R.string.place_transit_fewer_transfers,
-                        3 to R.string.place_transit_less_walking,
-                    ).forEach { (pref, label) ->
-                        FilterChip(
-                            selected = transitRoutePref == pref,
-                            onClick = { onTransitRoutePref(if (transitRoutePref == pref) 0 else pref) },
-                            label = { Text(stringResource(label)) },
-                            shape = androidx.compose.foundation.shape.CircleShape,
-                        )
-                    }
-                }
-            }
-            // Bike only: the "Bike share" chip, in sight under the time chooser (SPEC 8, Bike share
-            // in directions). Its trips show above the bike routes.
-            if (currentMode == TravelMode.BICYCLE) {
-                Spacer(Modifier.height(8.dp))
-                BikeShareTripsChip()
-            }
-            // Route preferences, drive only (tolls/motorways/ferries mean nothing on foot or transit).
-            // Honored on-device where the region graph carries the avoid profiles; online the
-            // route falls back to normal rather than failing (the public OSRM can't exclude).
-            if (currentMode == TravelMode.DRIVE) {
-                Spacer(Modifier.height(10.dp))
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.place_avoid_label), style = MaterialTheme.typography.labelLarge, color = dim)
-                    FilterChip(
-                        selected = avoidTolls,
-                        onClick = { onAvoidTolls(!avoidTolls) },
-                        label = { Text(stringResource(R.string.place_avoid_short_tolls)) },
-                        shape = androidx.compose.foundation.shape.CircleShape,
-                        modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-                    )
-                    FilterChip(
-                        selected = avoidHighways,
-                        onClick = { onAvoidHighways(!avoidHighways) },
-                        label = { Text(stringResource(R.string.place_avoid_short_highways)) },
-                        shape = androidx.compose.foundation.shape.CircleShape,
-                        modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-                    )
-                    FilterChip(
-                        selected = avoidFerries,
-                        onClick = { onAvoidFerries(!avoidFerries) },
-                        label = { Text(stringResource(R.string.place_avoid_short_ferries)) },
-                        shape = androidx.compose.foundation.shape.CircleShape,
-                        modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-                    )
-                    AvoidCamerasChip()
-                }
-                // Honesty note: with a toggle on but no offline region covering the trip, the online
-                // routers cannot honor it and used to just quietly route through tolls/highways
-                // anyway - say so instead of pretending (the "still routed me through the motorway"
-                // report). Keyed on the routes' own tag so it never shows when avoid worked.
-                if ((avoidTolls || avoidHighways || avoidFerries) && routes.isNotEmpty() && routes.all { it.avoidNotHonored }) {
-                    // Treatment upgraded (issue #286): this is the EXPLANATION for a control that
-                    // otherwise looks broken - a new user flips Avoid tolls, gets routed down the
-                    // toll road, and concludes the button does nothing. As dim bodySmall under the
-                    // chips it read as decoration. It is the same weight as any other advisory now,
-                    // with a glyph so the eye lands on it, and the text says what to DO rather than
-                    // only what went wrong. (The public OSRM still rejects `exclude=` for every
-                    // value; Google's keyless request honors tolls/highways/ferries since
-                    // 2026-09-06 / 2026-09-16, so today this mostly shows on trips with stops.)
-                    Row(
-                        Modifier.fillMaxWidth().padding(top = 8.dp),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        Icon(
-                            SymOutlined.Info,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp).padding(top = 2.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            stringResource(R.string.place_avoid_not_honored),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = ink,
-                        )
-                    }
-                }
-            }
-            if (onShowTraffic != null && currentMode != TravelMode.TRANSIT && routes.isNotEmpty()) {
-                TrafficOnTapRow(onShowTraffic, ink, Modifier.padding(top = 8.dp))
-            }
-            if (currentMode == TravelMode.TRANSIT) {
-                TransitBoard(transit, transitLoading, ink, dim, dark, onWalkDirections, onStartTransit, onTransitPreview)
-            } else {
-                if (currentMode == TravelMode.BICYCLE) BikeShareSection(ink, dim, dark)
-                Spacer(Modifier.height(12.dp))
-                if (routes.isEmpty()) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Text(stringResource(R.string.place_finding_route), style = MaterialTheme.typography.bodyMedium, color = dim)
-                    }
-                } else {
-                    // Fastest ETA across the alternates (list is sorted fastest-first, but take the min
-                    // so the "+N min" deltas are robust even if two tie) → each slower route shows how much
-                    // longer it is, Google-style, so you can weigh the alternates at a glance.
-                    val fastestEta = routes.minOf { it.durationInTrafficSeconds ?: it.durationSeconds }
-                    // The tag follows the ETA, not the position: with avoid-cameras on, the
-                    // low-camera pick leads the list and the true fastest can sit below it -
-                    // tagging row 0 called a slower route "Fastest" (screenshot-caught 2026-07-14).
-                    val fastestIdx = routes.indexOfFirst { (it.durationInTrafficSeconds ?: it.durationSeconds) == fastestEta }
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        routes.forEachIndexed { i, r ->
-                            val selected = r === activeRoute || (activeRoute == null && i == 0)
-                            RouteOption(r, selected, fastestEtaSeconds = fastestEta, isFastest = i == fastestIdx, dark = dark, ink = ink, dim = dim, flockCount = flockOnRoute.getOrElse(i) { 0 }) { onSelectRoute(i) }
+                // The scrollable list and the steps shortcut fold away together.
+                Column(
+                    Modifier
+                        .graphicsLayer {
+                            alpha = (dirH.value / 160f).coerceIn(0f, 1f)
+                            clip = true
+                            // No offscreen buffer for the fade (see SheetFold for the measurement).
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                         }
-                    }
-                    Spacer(Modifier.height(14.dp))
-                    Text(stringResource(R.string.place_search_along_route), style = MaterialTheme.typography.labelMedium, color = dim)
-                    Spacer(Modifier.height(6.dp))
-                    Row(
-                        Modifier.horizontalScroll(rememberScrollState()).padding(end = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        .layout { measurable, constraints ->
+                            val capPx = dirH.value.dp.roundToPx().coerceAtLeast(0)
+                            val pl = measurable.measure(constraints.copy(maxHeight = minOf(constraints.maxHeight, capPx)))
+                            layout(pl.width, pl.height) { pl.place(0, 0) }
+                        },
+                ) {
+                    Column(
+                        Modifier
+                            .weight(1f, fill = false)
+                            .nestedScroll(dirConn)
+                            .verticalScroll(dirBodyScroll)
+                            .padding(horizontal = 14.dp),
                     ) {
-                        // (localized label, STABLE English query, icon) — query is the logic key, label localizes.
-                        app.vela.ui.QuickCategories.all().map { Triple(it.label, it.query, it.icon) }.forEach { (labelRes, query, icon) ->
-                            // One-shot ACTION chips, not selection state - a permanently
-                            // unselected FilterChip read as unfilled/disabled next to the
-                            // filled pills (user 2026-07-11); solid tonal fill, no border.
-                            FilterChip(
-                                selected = false,
-                                onClick = { onSearchAlongRoute(query) },
-                                border = null,
-                                colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                                    containerColor = if (isAppInDarkTheme()) Color(0xFF333539) else Color(0xFFF1F3F4),
-                                    labelColor = ink,
-                                ),
-                                label = { Text(stringResource(labelRes)) },
-                                leadingIcon = {
-                                    // dim, not ink: solid glyphs at the label color read darker
-                                    // than the text (user 2026-07-11) - soft ink matches weight.
-                                    Icon(
-                                        icon,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                        tint = dim,
-                                    )
-                                },
-                                // Stadium pill, matching the map category chips + the mode chips above.
-                                shape = androidx.compose.foundation.shape.CircleShape,
+                        Spacer(Modifier.height(6.dp))
+                        ModeTabs(currentMode, modeEtas, ink, onModeSelected, Modifier.bleed(14.dp, 14.dp), firstFocus = dirAutoFocus)
+                        Box(Modifier.bleed(14.dp, 14.dp).padding(horizontal = 14.dp, vertical = 8.dp)) { endpoints() }
+                        DepartTimeChooser(
+                            activeRoute ?: routes.firstOrNull(), dim,
+                            isTransit = currentMode == TravelMode.TRANSIT,
+                            onTimeSelected = onTimeSelected,
+                        )
+                        // Transit only (issue #431): which vehicles to prefer. Google's own option, carried on
+                        // the request, so a bus-only rider sees the all-bus itinerary instead of the train.
+                        if (currentMode == TravelMode.TRANSIT) {
+                            Spacer(Modifier.height(8.dp))
+                            Row(
+                                Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(stringResource(R.string.place_transit_prefer), style = MaterialTheme.typography.labelLarge, color = dim)
+                                listOf(
+                                    0 to R.string.place_transit_bus,
+                                    1 to R.string.place_transit_subway,
+                                    2 to R.string.place_transit_train,
+                                    3 to R.string.place_transit_tram,
+                                ).forEach { (kind, label) ->
+                                    RoutePill(stringResource(label), selected = kind in transitPrefer) {
+                                        onTransitPrefer(if (kind in transitPrefer) transitPrefer - kind else transitPrefer + kind)
+                                    }
+                                }
+                            }
+                            // Google's route preference, carried on its request (2 fewer transfers, 3 less
+                            // walking). One or neither: tapping the selected chip goes back to the best route.
+                            Spacer(Modifier.height(8.dp))
+                            Row(
+                                Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(stringResource(R.string.place_transit_route), style = MaterialTheme.typography.labelLarge, color = dim)
+                                listOf(
+                                    2 to R.string.place_transit_fewer_transfers,
+                                    3 to R.string.place_transit_less_walking,
+                                ).forEach { (pref, label) ->
+                                    RoutePill(stringResource(label), selected = transitRoutePref == pref) {
+                                        onTransitRoutePref(if (transitRoutePref == pref) 0 else pref)
+                                    }
+                                }
+                            }
+                        }
+                        // Bike only: the "Bike share" chip, in sight under the time chooser (SPEC 8, Bike share
+                        // in directions). Its trips show above the bike routes.
+                        if (currentMode == TravelMode.BICYCLE) {
+                            Spacer(Modifier.height(8.dp))
+                            BikeShareTripsChip()
+                        }
+                        // Route preferences, drive only (tolls/motorways/ferries mean nothing on foot or transit).
+                        // Honored on-device where the region graph carries the avoid profiles; online the
+                        // route falls back to normal rather than failing (the public OSRM can't exclude).
+                        if (currentMode == TravelMode.DRIVE) {
+                            val ctx = androidx.compose.ui.platform.LocalContext.current
+                            AvoidChipsRow(
+                                avoidTolls, avoidHighways, avoidFerries, app.vela.ui.FlockRouteAlert.on.value,
+                                onAvoidTolls, onAvoidHighways, onAvoidFerries,
+                                onCameras = { toggleAvoidCameras(ctx, it) }, labelColor = dim,
+                                modifier = Modifier.padding(top = 8.dp),
                             )
+                            // Honesty note: with a toggle on but no offline region covering the trip, the online
+                            // routers cannot honor it and used to just quietly route through tolls/highways
+                            // anyway - say so instead of pretending (the "still routed me through the motorway"
+                            // report). Keyed on the routes' own tag so it never shows when avoid worked.
+                            if ((avoidTolls || avoidHighways || avoidFerries) && routes.isNotEmpty() && routes.all { it.avoidNotHonored }) {
+                                // Treatment upgraded (issue #286): this is the EXPLANATION for a control that
+                                // otherwise looks broken - a new user flips Avoid tolls, gets routed down the
+                                // toll road, and concludes the button does nothing. As dim bodySmall under the
+                                // chips it read as decoration. It is the same weight as any other advisory now,
+                                // with a glyph so the eye lands on it, and the text says what to DO rather than
+                                // only what went wrong. (The public OSRM still rejects `exclude=` for every
+                                // value; Google's keyless request honors tolls/highways/ferries since
+                                // 2026-09-06 / 2026-09-16, so today this mostly shows on trips with stops.)
+                                Row(
+                                    Modifier.fillMaxWidth().padding(top = 8.dp),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Icon(
+                                        SymOutlined.Info,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(16.dp).padding(top = 2.dp),
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        stringResource(R.string.place_avoid_not_honored),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = ink,
+                                    )
+                                }
+                            }
                         }
-                    }
-                }
-            }
-              }
-                if (routes.isNotEmpty()) {
-                    Spacer(Modifier.height(10.dp))
-                    Row(Modifier.padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Button(onClick = startClick, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp), colors = atlasGoColors()) {
-                            Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                            Text(stringResource(R.string.place_start))
+                        if (onShowTraffic != null && currentMode != TravelMode.TRANSIT && routes.isNotEmpty()) {
+                            TrafficOnTapRow(onShowTraffic, ink, Modifier.padding(top = 8.dp))
                         }
-                        onSteps?.let {
-                            FilledTonalButton(onClick = it) {
-                                // Soft glyph ink: the solid List glyph at the label's own color
-                                // read darker than the word beside it (user 2026-07-11).
-                                Icon(
-                                    Sym.List,
-                                    contentDescription = null,
-                                    modifier = Modifier.padding(end = 8.dp),
-                                    tint = dim,
+                        if (currentMode == TravelMode.TRANSIT) {
+                            TransitBoard(transit, transitLoading, ink, dim, dark, onWalkDirections, onStartTransit, onTransitPreview)
+                        } else {
+                            if (currentMode == TravelMode.BICYCLE) BikeShareSection(ink, dim, dark)
+                            Spacer(Modifier.height(12.dp))
+                            if (routes.isEmpty()) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                                    Text(stringResource(R.string.place_finding_route), style = MaterialTheme.typography.bodyMedium, color = dim)
+                                }
+                            } else {
+                                AtlasRouteChoices(
+                                    routes, activeRoute, flockOnRoute, showAll = true, start = startClick,
+                                    onSelect = onSelectRoute,
+                                    modifier = Modifier.bleed(14.dp, 14.dp).padding(horizontal = 10.dp),
                                 )
-                                Text(stringResource(R.string.place_steps))
+                                Spacer(Modifier.height(14.dp))
+                                Text(stringResource(R.string.place_search_along_route), style = MaterialTheme.typography.labelMedium, color = dim)
+                                Spacer(Modifier.height(6.dp))
+                                Row(
+                                    Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    // (localized label, STABLE English query, icon) — query is the logic key, label localizes.
+                                    app.vela.ui.QuickCategories.all().map { Triple(it.label, it.query, it.icon) }.forEach { (labelRes, query, icon) ->
+                                        RoutePill(stringResource(labelRes), icon) { onSearchAlongRoute(query) }
+                                    }
+                                }
                             }
                         }
                     }
-                    Spacer(Modifier.height(10.dp))
+                    if (routes.isNotEmpty() && currentMode != TravelMode.TRANSIT && onSteps != null) {
+                        Box(Modifier.padding(horizontal = 14.dp)) {
+                            RoutePill(stringResource(R.string.place_steps), Sym.List, onClick = onSteps)
+                        }
+                    }
                 }
-              }
             }
             // Minimized: keep a Start button reachable without expanding. It FOLDS IN as the
             // body folds out (inverse fraction of the same height), so neither end pops.
@@ -1996,12 +1874,23 @@ fun DirectionsPanel(
             // Grows in only over the SAME last-160dp window the body fades out in - starting
             // it at the first pixel of travel had two Start buttons on screen mid-drag.
             app.vela.ui.SheetFold(startComposed, { ((160f - dirH.value) / 160f).coerceIn(0f, 1f) }) {
-                Button(
-                    onClick = startClick, shape = RoundedCornerShape(14.dp), colors = atlasGoColors(),
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp),
-                ) {
-                    Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                    Text(stringResource(R.string.place_start))
+                val route = activeRoute ?: routes.firstOrNull()
+                if (route != null && currentMode != TravelMode.TRANSIT) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        val duration = formatDuration(route.durationInTrafficSeconds ?: route.durationSeconds)
+                        val distance = formatDistance(route.distanceMeters)
+                        Column(Modifier.weight(1f)) {
+                            Text(duration, style = MaterialTheme.typography.headlineSmall, color = trafficEtaColor(route, dark) ?: ink)
+                            Text(distance, style = MaterialTheme.typography.bodyMedium, color = dim)
+                        }
+                        RouteGo(duration, distance, route.summary, startClick.active)
+                    }
+                } else {
+                    Text(
+                        destinationName, style = MaterialTheme.typography.titleMedium, color = ink,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth().clickable { collapsed.value = false }.padding(horizontal = 18.dp, vertical = 12.dp),
+                    )
                 }
             }
         }
@@ -2109,15 +1998,11 @@ internal fun DepartTimeChooser(
             Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            // Stadium pills, matching every other Vela chip (CLAUDE.md chip style). Switching
-            // into Depart at / Arrive by opens the time picker DIRECTLY (Google's flow) and
-            // nothing is emitted until a picker confirms — the old flow fired a fetch on the
-            // bare chip tap with an unpicked "now" (user 2026-07-11).
-            val pill = androidx.compose.foundation.shape.CircleShape
-            FilterChip(selected = mode == 0, onClick = { mode = 0; emit() }, label = { Text(stringResource(R.string.place_leave_now)) }, shape = pill)
-            FilterChip(selected = mode == 1, onClick = { mode = 1; showTimePicker = true }, label = { Text(stringResource(R.string.place_depart_at)) }, shape = pill)
-            FilterChip(selected = mode == 2, onClick = { mode = 2; showTimePicker = true }, label = { Text(stringResource(R.string.place_arrive_by)) }, shape = pill)
-            if (isTransit) FilterChip(selected = mode == 3, onClick = { mode = 3; emit() }, label = { Text(stringResource(R.string.place_last_available)) }, shape = pill)
+            // Wait for the clock picker before requesting a dated itinerary.
+            RoutePill(stringResource(R.string.place_leave_now), selected = mode == 0) { mode = 0; emit() }
+            RoutePill(stringResource(R.string.place_depart_at), selected = mode == 1) { mode = 1; showTimePicker = true }
+            RoutePill(stringResource(R.string.place_arrive_by), selected = mode == 2) { mode = 2; showTimePicker = true }
+            if (isTransit) RoutePill(stringResource(R.string.place_last_available), selected = mode == 3) { mode = 3; emit() }
         }
         // Time + date fields for depart/arrive (Google-style: a time field AND a date field).
         if (mode == 1 || mode == 2) {
@@ -2242,94 +2127,6 @@ private fun PickerDialog(onConfirm: () -> Unit, onDismiss: () -> Unit, content: 
     }
 }
 
-/** One route choice in the directions panel: a traffic-colored ETA + distance/
- *  via, highlighted when it's the active one. The fastest carries a "Fastest" tag; each slower
- *  alternate shows how much longer it is ("+5 min") so the choice is legible at a glance. */
-@Composable
-private fun RouteOption(r: Route, selected: Boolean, fastestEtaSeconds: Double, isFastest: Boolean, dark: Boolean, ink: Color, dim: Color, flockCount: Int = 0, onClick: () -> Unit) {
-    val etaSeconds = r.durationInTrafficSeconds ?: r.durationSeconds
-    val eta = formatDuration(etaSeconds)
-    val etaColor = trafficEtaColor(r, dark) ?: ink
-    // Delta vs the fastest, rounded to the nearest minute. Only ONE route wears the "Fastest" tag
-    // (the caller passes isFastest for the top row — the list is sorted by this exact ETA). A
-    // near-tie under ~30 s used to round its delta to 0 and ALSO earn the tag, which read as two
-    // "Fastest" routes with different displayed times; now it just shows its ETA with no badge.
-    val deltaMin = ((etaSeconds - fastestEtaSeconds) / 60.0).roundToInt()
-    val bg = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-    else SheetPalette.row(dark)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(bg)
-            .dpadHighlight(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(eta, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = etaColor)
-                Spacer(Modifier.width(8.dp))
-                if (isFastest) {
-                    Text(
-                        stringResource(R.string.place_fastest),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                            .padding(horizontal = 6.dp, vertical = 1.dp),
-                    )
-                } else if (deltaMin >= 1) {
-                    // "+5 min" vs the fastest — a quiet tag so the fastest still reads as primary.
-                    Text(
-                        stringResource(R.string.place_delta_min, deltaMin),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = dim,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(ink.copy(alpha = 0.08f))
-                            .padding(horizontal = 6.dp, vertical = 1.dp),
-                    )
-                }
-            }
-            // The traffic word is the grade that colors the ETA (Route.trafficGrade, trafficEtaColor),
-            // so "heavy traffic" in words backs up the red time - color alone isn't readable for
-            // everyone. A live route whose typical time is unknown keeps the plain "live traffic".
-            // An on-device route says so in the traffic slot (issue #350): the user asked to know
-            // which kind of route they are looking at, and "no traffic word" alone did not say.
-            val trafficWord = if (r.offline) stringResource(R.string.place_route_offline) else if (!r.hasLiveTraffic) null else when (r.trafficGrade) {
-                null -> stringResource(R.string.place_live_traffic)
-                app.vela.core.model.TrafficGrade.HEAVY -> stringResource(R.string.place_traffic_heavy)
-                app.vela.core.model.TrafficGrade.MODERATE -> stringResource(R.string.place_traffic_moderate)
-                app.vela.core.model.TrafficGrade.LIGHT -> stringResource(R.string.place_traffic_light)
-            }
-            val sub = listOfNotNull(
-                formatDistance(r.distanceMeters),
-                r.summary?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.place_via, it) },
-                routeTollText(r) ?: r.tolls?.let { stringResource(if (it == app.vela.core.model.TollNote.NO_TOLLS) R.string.route_no_tolls else R.string.route_may_have_tolls) },
-                trafficWord,
-            ).joinToString("  ·  ")
-            r.savedName?.let { SavedRouteChip(it, Modifier.padding(vertical = 2.dp)) }
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = dim)
-            // Opt-in surveillance-camera warning: how many ALPR/Flock cameras this route passes.
-            if (flockCount > 0) {
-                Spacer(Modifier.height(3.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Icon(Sym.Videocam, contentDescription = null, tint = SheetPalette.TrafficAmber, modifier = Modifier.size(14.dp))
-                    Text(
-                        pluralStringResource(R.plurals.dir_cameras_on_route, flockCount, flockCount),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SheetPalette.TrafficAmber,
-                    )
-                }
-            }
-        }
-        if (selected) Icon(Sym.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-    }
-}
-
 /** The traffic grade is common to all surfaces. The foreground needs contrast on each sheet. */
 internal fun trafficEtaColor(r: Route, dark: Boolean): Color? = when (r.trafficGrade) {
     null -> null
@@ -2380,8 +2177,8 @@ private fun TransitBoard(
     }
 }
 
-/** Full-screen step-by-step transit guidance (Moovit-style): the current leg large, the remaining
- *  legs as a timeline, Back / Next controls. Advances automatically as GPS reaches each leg's end. */
+/** Keep the current leg in view as GPS advances, with independent controls for
+ *  stepping through the journey and the remaining stops. */
 @Composable
 fun TransitNavSheet(
     nav: TransitNavState,
@@ -2392,63 +2189,90 @@ fun TransitNavSheet(
     modifier: Modifier = Modifier,
 ) {
     val dark = isAppInDarkTheme()
-    val ink = if (dark) InkDark else InkLight
-    val dim = if (dark) DimDark else DimLight
+    val ink = SheetPalette.ink(dark)
+    val dim = SheetPalette.dim(dark)
     val itin = nav.itinerary
     val step = itin.steps.getOrNull(nav.stepIndex)
-    // A BOTTOM PANE, not a full-screen takeover (issue #232, 2026-08-08): the top half stays live
-    // map, where the guided itinerary draws (colored ride legs + stop dots + dotted walks) and
-    // the camera frames the CURRENT leg, re-framing on each advance — the old full-screen sheet
-    // hid the map entirely and the guidance read as a text list ("it just tells you the
-    // instructions"). Same top-aligned-pane grammar as Street View's half-screen viewer.
-    Surface(
-        modifier.mapCardBounds().fillMaxHeight(0.48f),
-        shape = MapCardShape,
-        shadowElevation = 4.dp,
-        color = MaterialTheme.colorScheme.surface,
-    ) {
-        Column(Modifier.fillMaxSize().padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    val sidebar = app.vela.ui.map.usesMapSidebar(LocalConfiguration.current)
+    // The camera reserves the bottom of the map on phones and the left side on
+    // wider displays. A short sidebar needs the full height for an open stop list.
+    val bounds = if (sidebar) modifier.statusBarsPadding().mapCardBounds().fillMaxHeight(.88f)
+        else modifier.mapCardBounds().fillMaxHeight(.48f)
+    app.vela.ui.theme.AtlasGlassCard(bounds, shape = MapCardShape, contentColor = ink) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 5.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    if (nav.arrived) Sym.CheckCircle else step?.let { transitModeIcon(it.mode) } ?: Sym.DirectionsTransit,
+                    null, Modifier.size(24.dp),
+                    tint = if (nav.arrived) SheetPalette.statusGreen(dark) else MaterialTheme.colorScheme.primary,
+                )
                 Text(
                     if (nav.arrived) stringResource(R.string.transit_nav_arrived)
                     else "${nav.stepIndex + 1} / ${itin.steps.size}",
-                    style = MaterialTheme.typography.titleMedium, color = dim, modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = ink, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f, fill = nav.arrived),
                 )
-                IconButton(onClick = onEnd) { Icon(Sym.Close, contentDescription = stringResource(R.string.place_close_directions), tint = dim) }
+                if (!nav.arrived) {
+                    Text(
+                        itin.arrivalText?.let { stringResource(R.string.place_arrive_approx, it) } ?: itin.durationText.orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium, color = dim,
+                        modifier = Modifier.weight(2f), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                HeaderCircleButton(Sym.Close, stringResource(R.string.place_close_directions), dim, dim, onClick = onEnd)
             }
-            Spacer(Modifier.height(8.dp))
-            // The legs scroll in all the room between the header and the buttons, so Back and Next
-            // stay at the bottom on every card (issue #831) and a leg with its walk steps or stops
-            // open never squeezes them (issue #853).
+            // A long list of stops can scroll without displacing Back and Next (#831).
             val scroll = rememberScrollState()
             LaunchedEffect(nav.stepIndex) { scroll.scrollTo(0) }
             Column(Modifier.weight(1f).verticalScroll(scroll)) {
-                // Current leg, large. Keyed on the step, so a leg left open closes on Next.
                 if (step != null && !nav.arrived) key(nav.stepIndex) {
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SheetPalette.row(dark)).padding(14.dp),
+                        Modifier.fillMaxWidth().background(SheetPalette.bg(dark).copy(alpha = .85f), RoundedCornerShape(20.dp))
+                            .padding(14.dp),
                     ) { TransitStepRow(step, ink, dim, onWalkDirections) }
                 } else {
-                    Text(itin.arrivalText?.let { stringResource(R.string.place_arrive_approx, it) } ?: "", style = MaterialTheme.typography.bodyLarge, color = ink)
+                    itin.arrivalText?.let {
+                        Text(stringResource(R.string.place_arrive_approx, it), style = MaterialTheme.typography.bodyLarge, color = ink)
+                    }
                 }
-                Spacer(Modifier.height(16.dp))
-                // Remaining legs as a compact timeline.
                 val remaining = itin.steps.drop(nav.stepIndex + 1)
                 if (remaining.isNotEmpty()) {
-                    Text(stringResource(R.string.transit_nav_next), style = MaterialTheme.typography.labelMedium, color = dim)
-                    Spacer(Modifier.height(6.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { remaining.forEach { TransitStepRow(it, ink, dim) } }
+                    Text(
+                        stringResource(R.string.transit_nav_next), style = MaterialTheme.typography.titleSmall, color = dim,
+                        modifier = Modifier.padding(start = 6.dp, top = 14.dp, bottom = 8.dp),
+                    )
+                    Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        remaining.forEachIndexed { index, leg ->
+                            if (index > 0) HorizontalDivider(Modifier.padding(start = 28.dp), thickness = .5.dp, color = dim.copy(alpha = .2f))
+                            TransitStepRow(leg, ink, dim, onWalkDirections)
+                        }
+                    }
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FilledTonalButton(onClick = onBack, enabled = nav.stepIndex > 0, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_back))
-                }
-                // The last card's button ends the guidance (issue #811): Next had nothing left
-                // to advance to and only said the arrival line again.
-                Button(onClick = if (nav.arrived) onEnd else onNext, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(if (nav.arrived) R.string.nav_done else R.string.transit_nav_next))
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FilledTonalButton(
+                    onClick = onBack, enabled = nav.stepIndex > 0,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).dpadHighlight(CircleShape),
+                    colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                        containerColor = AtlasControls.field(dark), contentColor = MaterialTheme.colorScheme.primary,
+                    ),
+                    shape = CircleShape,
+                ) { Text(stringResource(R.string.settings_back), style = MaterialTheme.typography.titleMedium) }
+                Button(
+                    onClick = if (nav.arrived) onEnd else onNext,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).dpadHighlight(CircleShape),
+                    colors = atlasGoColors(), shape = CircleShape,
+                ) {
+                    Text(
+                        stringResource(if (nav.arrived) R.string.nav_done else R.string.transit_nav_next),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                 }
             }
         }
@@ -2494,18 +2318,17 @@ private fun TransitRow(t: TransitItinerary, nowSec: Long, ink: Color, dim: Color
     val countdown = departsInLabel(t.departureEpochSec, nowSec)
     val live = t.steps.any { it.delayText != null || it.boardStop?.scheduledText != null }
     val boardDelay = t.steps.firstOrNull { it.mode != TransitMode.WALK && it.delayText != null }?.delayText
+    val shape = RoundedCornerShape(20.dp)
     Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SheetPalette.row(dark)),
+        Modifier.fillMaxWidth().clip(shape)
+            .background(SheetPalette.bg(dark).copy(alpha = if (dark) .88f else .78f)),
     ) {
         // Only the summary opens and closes the card, so the Start button and the steps under it
         // are D-pad stops of their own: a card focused whole hid them (issue #1024).
         Column(
             Modifier
                 .fillMaxWidth()
-                .then(if (canExpand) Modifier.dpadHighlight(RoundedCornerShape(12.dp)).clickable { app.vela.ui.TransitExpanded.open[expandedKey] = !expanded; onPreview(t, !expanded) } else Modifier)
+                .then(if (canExpand) Modifier.dpadHighlight(shape).clickable { app.vela.ui.TransitExpanded.open[expandedKey] = !expanded; onPreview(t, !expanded) } else Modifier)
                 .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = if (expanded) 6.dp else 10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -2519,49 +2342,51 @@ private fun TransitRow(t: TransitItinerary, nowSec: Long, ink: Color, dim: Color
                             it,
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (live) SheetPalette.TrafficGreen else ink,
+                            color = if (live) SheetPalette.statusGreen(dark) else ink,
                         )
                     }
                     if (live) {
-                        Box(Modifier.size(6.dp).clip(CircleShape).background(SheetPalette.TrafficGreen))
+                        Box(Modifier.size(6.dp).clip(CircleShape).background(SheetPalette.statusGreen(dark)))
                         Text(
                             stringResource(R.string.place_transit_live),
                             style = MaterialTheme.typography.labelMedium,
-                            color = SheetPalette.TrafficGreen,
+                            color = SheetPalette.statusGreen(dark),
                         )
                     }
                     boardDelay?.let {
                         Text(
                             it,
                             style = MaterialTheme.typography.labelMedium,
-                            color = SheetPalette.TrafficRed,
+                            color = SheetPalette.statusRed(dark),
                             modifier = Modifier.weight(1f, fill = false),
                         )
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val range = listOfNotNull(t.departureText, t.arrivalText).joinToString(" – ")
-                Text(
-                    range.ifEmpty { t.durationText.orEmpty() },
-                    style = MaterialTheme.typography.titleSmall,
-                    color = ink,
-                    modifier = Modifier.weight(1f),
-                )
-                if (range.isNotEmpty()) {
-                    t.durationText?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = dim) }
+            val range = listOfNotNull(t.departureText, t.arrivalText).joinToString(" – ")
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        t.durationText?.takeIf { it.isNotBlank() } ?: range,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold, color = ink,
+                    )
+                    if (range.isNotEmpty() && !t.durationText.isNullOrBlank()) {
+                        Text(range, style = MaterialTheme.typography.bodyMedium, color = dim)
+                    }
                 }
                 if (canExpand) {
                     Icon(
                         if (expanded) Sym.ExpandLess else Sym.ExpandMore,
                         contentDescription = if (expanded) stringResource(R.string.place_hide_steps) else stringResource(R.string.place_show_steps),
-                        tint = dim,
-                        modifier = Modifier.padding(start = 4.dp).size(20.dp),
+                        tint = dim, modifier = Modifier.size(20.dp),
                     )
+                    RouteGo(t.durationText.orEmpty(), range, t.agency) { onStartTransit(t) }
                 }
             }
             if (t.lines.isNotEmpty()) {
                 Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -2588,13 +2413,6 @@ private fun TransitRow(t: TransitItinerary, nowSec: Long, ink: Color, dim: Color
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 HorizontalDivider(color = dim.copy(alpha = 0.25f))
-                // Step-by-step guidance (Moovit-style) for this itinerary.
-                if (t.steps.isNotEmpty()) {
-                    Button(onClick = { onStartTransit(t) }, modifier = Modifier.fillMaxWidth().dpadHighlight(CircleShape)) {
-                        Icon(Sym.Navigation, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                        Text(stringResource(R.string.place_start))
-                    }
-                }
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     t.steps.forEach { TransitStepRow(it, ink, dim, onWalkDirections) }
                 }
@@ -2674,7 +2492,8 @@ private fun TransitStepRow(s: TransitStep, ink: Color, dim: Color, onWalkDirecti
                             else -> if (list.isEmpty()) {
                                 Text(stringResource(R.string.place_walk), style = MaterialTheme.typography.labelSmall, color = dim)
                             } else list.forEach { instr ->
-                                Text("•  $instr", style = MaterialTheme.typography.labelSmall, color = dim)
+                                // Each line is a D-pad stop, so the keys read the walk line by line.
+                                Text("•  $instr", style = MaterialTheme.typography.labelSmall, color = dim, modifier = Modifier.fillMaxWidth().dpadReadable())
                             }
                         }
                     }
@@ -2718,8 +2537,10 @@ private fun TransitStepRow(s: TransitStep, ink: Color, dim: Color, onWalkDirecti
                     )
                 }
                 if (stopsOpen) {
+                    // Each stop is a D-pad stop of its own: with only the expanders focusable, Down
+                    // jumped from one to the next and scrolled past the stops (issue #1024).
                     Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        s.intermediateStops.forEach { StopLine(it, ink, dim, emphasize = false) }
+                        s.intermediateStops.forEach { StopLine(it, ink, dim, emphasize = false, modifier = Modifier.fillMaxWidth().dpadReadable()) }
                     }
                 }
             } else if (s.mode == TransitMode.BIKE_SHARE) {
@@ -2736,8 +2557,8 @@ private fun TransitStepRow(s: TransitStep, ink: Color, dim: Color, onWalkDirecti
 /** One stop in the transit drill-down: its call time, name, and (for board/alight) the agency
  *  stop code + any real-time delay. Emphasized for board/alight, lighter for the intermediate list. */
 @Composable
-private fun StopLine(stop: TransitStopTime, ink: Color, dim: Color, emphasize: Boolean, delay: String? = null) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+private fun StopLine(stop: TransitStopTime, ink: Color, dim: Color, emphasize: Boolean, delay: String? = null, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
         stop.timeText?.let {
             Text(
                 it,
@@ -3283,17 +3104,10 @@ private fun bikeShareTeal(): Color =
 internal fun BikeShareTripsChip() {
     val context = LocalContext.current
     val on = app.vela.ui.BikeShareTrips.on.value
-    FilterChip(
-        selected = on,
-        onClick = {
-            app.vela.ui.BikeShareTrips.set(context, !on)
-            app.vela.ui.RouteActions.bikeShareChanged?.invoke()
-        },
-        label = { Text(stringResource(R.string.map_layers_bike_share)) },
-        leadingIcon = { Icon(Sym.DirectionsBike, contentDescription = null, modifier = Modifier.size(18.dp)) },
-        shape = androidx.compose.foundation.shape.CircleShape,
-        modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-    )
+    RoutePill(stringResource(R.string.map_layers_bike_share), Sym.DirectionsBike, selected = on) {
+        app.vela.ui.BikeShareTrips.set(context, !on)
+        app.vela.ui.RouteActions.bikeShareChanged?.invoke()
+    }
 }
 
 /** A count's color on a bike-share trip: red at none, amber at [app.vela.ui.map.BikeShareCounts.FEW] or fewer. */
@@ -3784,10 +3598,9 @@ private fun MenuTab(place: Place, menuIndices: List<Int>, dim: Color, onOpen: (I
                             .dpadHighlight(RoundedCornerShape(12.dp))
                             .clickable { onOpen(i) },
                     ) {
-                        AsyncImage(
-                            model = place.photoUrls.getOrNull(i),
+                        PlacePhoto(
+                            url = place.photoUrls.getOrNull(i),
                             contentDescription = stringResource(R.string.place_photo_number, i + 1),
-                            contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
                         place.photoDates.getOrNull(i)?.let { date ->
@@ -4723,15 +4536,17 @@ private fun SharePill(place: Place) {
 
     Box {
         ActionPill(Sym.Share, stringResource(R.string.place_share)) { open = true }
+        // A business that hides its address has no point to send: only its name and Google link.
+        val located = !app.vela.core.search.UnlocatedPlaces.has(place)
         VelaMenu(expanded = open, onDismissRequest = { open = false }) {
             item(stringResource(R.string.place_open_web)) { openWeb() }
-            item(stringResource(R.string.place_open_other_app)) { openInOtherApp() }
+            if (located) item(stringResource(R.string.place_open_other_app)) { openInOtherApp() }
             item(stringResource(R.string.place_copy_name)) { copyName() }
             item(stringResource(R.string.place_copy_link)) { copyLink() }
             // A geo: URI opens in ANY maps app (incl. Vela) — no google.com, the
             // degoogled-friendly way to send a pin.
-            item(stringResource(R.string.place_share_map_pin)) { share("${place.name}\ngeo:$lat,$lng?q=$lat,$lng(${Uri.encode(place.name)})") }
-            item(stringResource(R.string.place_share_coordinates)) { share("$lat, $lng") }
+            if (located) item(stringResource(R.string.place_share_map_pin)) { share("${place.name}\n${app.vela.core.data.MapLinkParser.geoShareLink(lat, lng, place.name)}") }
+            if (located) item(stringResource(R.string.place_share_coordinates)) { share("$lat, $lng") }
             shareAddressText(place)?.let { text ->
                 item(stringResource(R.string.place_share_address)) { share(text) }
             }
@@ -5245,10 +5060,9 @@ private fun PhotosTab(
                             Modifier.weight(1f).height(110.dp).clip(RoundedCornerShape(8.dp))
                                 .background(dim.copy(alpha = 0.2f)).dpadHighlight(RoundedCornerShape(8.dp)).clickable { onOpen(i) },
                         ) {
-                            AsyncImage(
-                                model = place.photoUrls.getOrNull(i)?.atWidth(360),
+                            PlacePhoto(
+                                url = place.photoUrls.getOrNull(i)?.atWidth(360),
                                 contentDescription = stringResource(R.string.place_photo_number, i + 1),
-                                contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

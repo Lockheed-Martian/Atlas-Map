@@ -59,11 +59,12 @@ internal data class SearchGates(
             val pickingResults = picking && s.results.isNotEmpty() && !searchFocused && s.query.isNotBlank()
             val resultsOwn = s.results.isNotEmpty() && (s.selected == null || pickingResults) && (!searchOpen || pickingResults)
             val streetViewUp = s.streetView != null || s.streetViewLoading
-            val bottomFree = !s.navigating && !searchOpen && s.resumeNavLabel == null && !s.areaPicking && s.drawing == null &&
+            val bottomFree = !s.navigating && !searchOpen && !s.areaPicking && s.drawing == null &&
                 !s.directionsOpen && !s.showSteps && s.transitNav == null && !streetViewUp
             // The mode's chrome wants the whole bottom edge, so a place, a list, a pick and a replay
             // all put it away; it is back the moment they close.
-            val drivingChrome = driving && bottomFree && s.selected == null && s.results.isEmpty() && s.pickOnMap == null &&
+            // A saved drive is offered within the regular search dock. It only displaces driving mode.
+            val drivingChrome = driving && bottomFree && s.resumeNavLabel == null && s.selected == null && s.results.isEmpty() && s.pickOnMap == null &&
                 !s.replaying && !s.arrived && s.pendingImport == null
             drivingChromeLive.value = drivingChrome
             return SearchGates(

@@ -13,7 +13,6 @@ import java.io.File
 class FullPagesHideMapTest {
     /** Each page: its file, its composable, and the condition it passes (null: always). */
     private val pages = listOf(
-        Triple("ui/nav/NavOverlays.kt", "NavSearchChips", "!landscape"),
         Triple("ui/place/PlaceSheet.kt", "PhotoGalleryContent", null),
         Triple("ui/place/PlaceSheet.kt", "FullScreenReviewsContent", "atRest"),
         Triple("ui/place/PlaceSheet.kt", "RouteDetailSheet", "app.vela.ui.LocalSheetActive.current"),
@@ -33,6 +32,13 @@ class FullPagesHideMapTest {
     @Test
     fun searchCardKeepsItsVisibleMapDrawing() {
         assertTrue(!body("ui/map/MapScreen.kt", "SearchEntryHost").contains("CoversWholeMap("))
+    }
+
+    @Test
+    fun searchAlongRouteKeepsTheMapVisible() {
+        val search = body("ui/nav/NavOverlays.kt", "NavSearchChips")
+        assertTrue(search.contains("AtlasGlassCard("))
+        assertTrue(!search.contains("CoversWholeMap("))
     }
 
     @Test

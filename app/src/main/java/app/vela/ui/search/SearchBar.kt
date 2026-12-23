@@ -6,10 +6,9 @@ import app.vela.ui.icons.SymOutlined
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,10 +23,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 // D-pad-only operation (docs/dpad.md) — one import block so upstream merges stay clean.
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape as DpadRoundedCornerShape
@@ -51,16 +52,23 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import app.vela.R
 import app.vela.ui.theme.AtlasControls
+import app.vela.ui.theme.LocalAtlasHighContrast
 import app.vela.ui.theme.isAppInDarkTheme
+
+/** The bar's height. The layers button and the compass hang under it when the chips are gone
+ *  (`TopButtons`). */
+internal val SEARCH_BAR_HEIGHT = 52.dp
 
 @Composable
 fun SearchBar(
@@ -126,21 +134,52 @@ fun SearchBar(
             if (inputMode.inputMode == InputMode.Keyboard) keyboard?.hide() else keyboard?.show()
         }
     }
-    // The input keeps its own background so its bounds remain legible above the map glass.
+    // The inset field and the adjacent buttons share one material. Only their parent sheet
+    // samples the map, so typing and loading never create additional blur surfaces.
     val fieldColor = AtlasControls.field(isAppInDarkTheme())
+    val highContrast = LocalAtlasHighContrast.current
+    val inset = remember(fieldColor, highContrast) {
+        Brush.verticalGradient(listOf(fieldColor, fieldColor.copy(alpha = if (highContrast) 1f else .84f)))
+    }
     val searchLabel = stringResource(R.string.search_placeholder)
+    val close = onBack ?: onCloseResults
+    val canSubmit = query.isNotBlank() && onBack != null
+    val palette = MaterialTheme.colorScheme
     Row(modifier.fillMaxWidth().coversMap(withOthersOnly = true), verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).height(48.dp).clip(CircleShape)
-            .background(fieldColor)
-            .padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Sym.Search, null, modifier = Modifier.size(21.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.weight(1f).heightIn(min = SEARCH_BAR_HEIGHT).clip(CircleShape)
+            .background(inset).padding(end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Even with an existing query the offline marker remains a recheck action.
+            // Reuse the magnifier's slot so a connection change doesn't push the text aside.
+            when {
+                offline -> IconButton(
+                    onClick = { onOfflineTap?.invoke() }, enabled = onOfflineTap != null,
+                    modifier = Modifier.size(44.dp).dpadHighlight(CircleShape),
+                ) {
+                    Icon(Sym.PublicOff, stringResource(if (onOfflineTap != null) R.string.search_offline_recheck else R.string.search_offline),
+                        Modifier.size(21.dp), tint = palette.onSurfaceVariant)
+                }
+                canSubmit -> SearchSubmit(searching, onSearch)
+                // Extend the field's touch area through the decorative magnifier, without
+                // adding a redundant focus stop beside the editable text.
+                else -> Box(
+                    Modifier.size(44.dp).pointerInput(keyboard) {
+                        detectTapGestures {
+                            if (fieldArmed) keyboard?.show() else fieldArmed = true
+                        }
+                    },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (searching) CircularProgressIndicator(Modifier.size(19.dp), strokeWidth = 2.dp)
+                    else Icon(Sym.Search, null, Modifier.size(21.dp), tint = palette.onSurfaceVariant)
+                }
+            }
             // Placeholder and input share one centered Box so they line up exactly.
             // In dpadMode this text region is the "arm the field" focus stop (OK arms +
             // focuses the field); the gear / clear / back stay independently focusable.
             Box(
                 Modifier
                     .weight(1f)
-                    .padding(horizontal = 6.dp)
+                    .padding(end = 4.dp)
                     .then(
                         if (dpadMode) {
                             Modifier
@@ -166,9 +205,9 @@ fun SearchBar(
             ) {
                 if (query.isEmpty()) {
                     Text(
-                        stringResource(R.string.search_placeholder),
+                        searchLabel,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = palette.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 }
                 // The TEXT stays controlled by [query] (the shown value is always the caller's;
@@ -202,6 +241,9 @@ fun SearchBar(
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+                    decorationBox = { input ->
+                        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) { input() }
+                    },
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -250,84 +292,64 @@ fun SearchBar(
                         },
                 )
             }
-            if (query.isNotBlank() && onBack != null) {
-                IconButton(onClick = onSearch, modifier = Modifier.size(40.dp)) {
-                    Icon(Sym.Search, contentDescription = stringResource(R.string.atlas_submit_search),
-                        tint = MaterialTheme.colorScheme.primary)
-                }
+            if (offline && canSubmit) {
+                SearchSubmit(searching, onSearch)
+            } else if (offline && searching) {
+                CircularProgressIndicator(Modifier.padding(horizontal = 6.dp).size(18.dp), strokeWidth = 2.dp)
             }
             if (query.isNotEmpty() && onCloseResults == null) {
-                IconButton(onClick = onClear, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onClear, modifier = Modifier.size(44.dp).dpadHighlight(CircleShape)) {
                     Icon(
                         Sym.Close,
                         contentDescription = stringResource(R.string.search_clear_cd),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp).background(palette.onSurfaceVariant, CircleShape).padding(3.dp),
+                        tint = fieldColor,
                     )
                 }
             }
-            // Quiet offline indicator: a grayed globe-with-a-slash + "Offline", shown when there's no
-            // connection (replaces the old banner). Hidden while typing so it doesn't crowd the clear "X".
-            if (offline && query.isEmpty() && onBack == null) {
-                val recheckLabel = stringResource(R.string.search_offline_recheck)
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .then(if (onOfflineTap != null) Modifier.dpadHighlight(CircleShape).clip(CircleShape)
-                            .clickable(onClickLabel = recheckLabel) { onOfflineTap() } else Modifier)
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                ) {
-                    Icon(
-                        Sym.PublicOff,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        stringResource(R.string.search_offline),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                        modifier = Modifier.padding(end = 4.dp),
-                    )
-                }
-            }
-            // Voice search mic: only with the field empty (the clear "X" owns the typing state,
-            // Google-style) and only when something can service it (onMic != null). Sits just
-            // before the settings gear.
             if (onMic != null && query.isEmpty()) {
-                IconButton(onClick = onMic, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onMic, modifier = Modifier.size(44.dp).dpadHighlight(CircleShape)) {
                     Icon(
-                        SymOutlined.Mic,
+                        Sym.Mic,
                         contentDescription = stringResource(R.string.search_voice_cd),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(21.dp),
+                        tint = palette.onSurfaceVariant,
                     )
                 }
-            }
-            if (searching) {
-                // padding BEFORE size: sizing the indicator itself to 22dp keeps it a true circle.
-                // The old `.size(22.dp).padding(end=10.dp)` squeezed the arc into a 12x22 box, so it
-                // drew as an ellipse and looked like it was spinning off-axis (user report).
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-            }
-        }
-        if (onBack == null && onOpenLists != null && query.isEmpty()) {
-            IconButton(onClick = onOpenLists, modifier = Modifier.size(44.dp).dpadHighlight(CircleShape)) {
-                Icon(SymOutlined.Bookmarks, stringResource(R.string.mapscreen_section_lists), Modifier.size(21.dp),
-                    tint = MaterialTheme.colorScheme.primary)
             }
         }
         Spacer(Modifier.width(8.dp))
-        val close = onBack ?: onCloseResults
-        IconButton(onClick = close ?: onOpenSettings,
-            modifier = Modifier.size(46.dp).dpadHighlight(CircleShape).background(fieldColor, CircleShape)) {
-            Icon(if (close != null) Sym.Close else SymOutlined.Settings,
-                contentDescription = stringResource(when {
-                    onCloseResults != null -> R.string.mapscreen_close_results
-                    onBack != null -> R.string.search_close_cd
-                    else -> R.string.search_settings_cd
-                }),
-                tint = if (close != null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(21.dp))
+        Row(Modifier.clip(CircleShape).background(inset), verticalAlignment = Alignment.CenterVertically) {
+            val button = Modifier.size(48.dp).dpadHighlight(CircleShape)
+            if (close == null && onOpenLists != null && query.isEmpty()) {
+                IconButton(onClick = onOpenLists, modifier = button) {
+                    Icon(SymOutlined.Bookmarks, stringResource(R.string.mapscreen_section_lists), Modifier.size(21.dp),
+                        tint = palette.onSurface)
+                }
+            }
+            // Keep Settings reachable even if a lookup stalls while a results card is open.
+            if (close == null || searching) {
+                IconButton(onClick = onOpenSettings, modifier = button) {
+                    Icon(SymOutlined.Settings, stringResource(R.string.search_settings_cd),
+                        Modifier.size(22.dp), tint = palette.onSurface)
+                }
+            }
+            if (close != null) {
+                IconButton(onClick = close, modifier = button) {
+                    Icon(Sym.Close, stringResource(if (onCloseResults != null) R.string.mapscreen_close_results else R.string.search_close_cd),
+                        Modifier.size(21.dp), tint = palette.onSurface)
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun SearchSubmit(searching: Boolean, onSearch: () -> Unit) {
+    val label = stringResource(R.string.atlas_submit_search)
+    IconButton(onClick = onSearch, modifier = Modifier.size(44.dp).dpadHighlight(CircleShape)
+        .semantics { contentDescription = label }) {
+        if (searching) CircularProgressIndicator(Modifier.size(19.dp), strokeWidth = 2.dp)
+        else Icon(Sym.Search, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
     }
 }

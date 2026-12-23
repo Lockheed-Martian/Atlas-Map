@@ -568,7 +568,7 @@
     <string name="map_asr_offer_title">Голосовой поиск</string>
     <string name="map_asr_offer_body">Загрузите голос Vela, чтобы диктовать запросы. Он работает целиком на телефоне и ничего не выгружает.</string>
     <string name="nav_precise_title">Нужна точная геолокация</string>
-    <string name="nav_precise_body">Навигация следит за вами по GPS, для этого нужно точное местоположение. Сейчас Vela знает только ваш примерный район.</string>
+    <string name="nav_precise_body">Навигация следит за вами по GPS, для этого нужно точное местоположение. Сейчас Atlas Map знает только ваш примерный район.</string>
     <string name="nav_precise_allow">Разрешить точную</string>
     <string name="nav_precise_toast">Навигации нужна точная геолокация</string>
     <string name="loc_off_title">Геолокация выключена</string>
@@ -1048,7 +1048,7 @@
     <string name="settings_speech_preload_hint">Загружает модель голосового поиска при открытии Vela, чтобы микрофон слушал сразу. Она занимает около 300 МБ, пока не пройдут две минуты тишины. Если выключено, загружается при нажатии на строку поиска. По умолчанию включено на телефонах с памятью примерно от 8 ГБ.</string>
     <string name="settings_google_free_links">Открывать присланные ссылки Google Maps</string>
     <string name="settings_google_free_links_hint">Короткая ссылка Google Maps (maps.app.goo.gl) не говорит, куда ведёт. Если включено, Vela один раз обращается к сокращателю ссылок Google без cookie и открывает место по открытым источникам. Полные ссылки google.com/maps открываются без запроса. Для общих списков по-прежнему нужен Google.</string>
-    <string name="place_avoid_not_honored">Эти маршруты всё же могут проходить по платным дорогам, шоссе или паромам: Google недоступен, чтобы их объехать, а открытый маршрутизатор этого не умеет. В загруженной области Vela объезжает их офлайн.</string>
+    <string name="place_avoid_not_honored">Эти маршруты всё же могут проходить по платным дорогам, шоссе или паромам: Google недоступен, чтобы их объехать, а открытый маршрутизатор этого не умеет. В загруженной области Atlas Map объезжает их офлайн.</string>
     <string name="settings_road_label_inbar">Внутри нижней панели</string>
     <string name="settings_faster_auto">Выбирать более быстрые маршруты автоматически</string>
     <string name="settings_faster_auto_hint">Если в пути появляется более быстрый маршрут, он выбирается, когда вы не отвечаете в течение нескольких секунд. Если выключить, предложение без ответа просто закрывается. В любом случае оно не висит на карте в ожидании.</string>
@@ -1346,7 +1346,7 @@
     <string name="settings_project_github_button">Vela на GitHub</string>
     <string name="mapvm_rechecking_connection">Проверка подключения…</string>
     <string name="mapvm_back_online">Связь восстановлена</string>
-    <string name="mapvm_still_offline">Связи всё ещё нет. Vela заметит, как только подключение вернётся.</string>
+    <string name="mapvm_still_offline">Связи всё ещё нет. Atlas Map заметит, как только подключение вернётся.</string>
     <string name="search_offline_recheck">Офлайн. Нажмите, чтобы проверить снова</string>
     <string name="settings_turn_declutter">Упрощать карту на поворотах</string>
     <string name="settings_turn_declutter_hint">Пока карта разворачивается на повороте, на ней остаются только названия улиц. Места, знаки и камеры возвращаются, как только она успокоится. Повороты остаются плавными на медленных телефонах.</string>

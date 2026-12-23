@@ -110,4 +110,14 @@ class SearchGatesTest {
         assertFalse(SearchGates.of(MapUiState(replaying = true), false, false, driving = true).drivingChrome)
         assertFalse(SearchGates.of(MapUiState(arrived = true), false, false, driving = true).drivingChrome)
     }
+
+    @Test fun `an interrupted drive uses the browse dock until a new panel takes over`() {
+        val saved = MapUiState(resumeNavLabel = "Ferry Building")
+        val dock = SearchGates.of(saved, false, false, driving = true)
+        assertTrue(dock.bareMap && dock.fabChromeOk && dock.mapControls)
+        assertFalse(dock.drivingChrome)
+        assertFalse(SearchGates.of(saved, true, false).fabChromeOk)
+        assertFalse(SearchGates.of(saved.copy(selected = place), false, false).bareMap)
+        assertFalse(SearchGates.of(saved.copy(directionsOpen = true), false, false).fabChromeOk)
+    }
 }

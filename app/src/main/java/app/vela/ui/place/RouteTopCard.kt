@@ -11,25 +11,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,24 +40,18 @@ import androidx.compose.ui.unit.dp
 import app.vela.R
 import app.vela.ui.dpadHighlight
 import app.vela.ui.dpadFieldEscape
-import app.vela.ui.map.coversMap
+import app.vela.ui.SheetPalette
+import app.vela.ui.theme.isAppInDarkTheme
 
 // The map result pins' red (PoiIcons.RESULT_RED) — the destination pin on this card is the same
 // species as the pin the route ends at on the map, so the two must stay the same ink.
-private val DestinationRed = Color(0xFFDB4437)
+internal val DestinationRed = Color(0xFFDB4437)
 
-// One endpoint row's height; the connector dots between rows key off it too.
-private val ENDPOINT_ROW = 44.dp
+// Keep both rows aligned with their trailing circular controls.
+private val ENDPOINT_ROW = 48.dp
 private val GLYPH_RAIL = 26.dp
 
-/**
- * Google's directions header: while the route chooser is open the search bar swaps for this card —
- * origin row, stops, destination row down a glyph rail (origin ring, connector dots, red pin),
- * back arrow on the left, swap on the right. The rows moved OUT of the bottom chooser (which keeps
- * mode chips / leave-now / routes / Start), so the endpoints stay visible and editable even while
- * the chooser is collapsed to its Start bar — and the whole thing reads like gmaps on a small
- * screen. Every control is a D-pad focus stop with a ring (docs/dpad.md).
- */
+/** Editable endpoints inside the directions sheet, including partially resolved trip links. */
 @Composable
 fun RouteTopCard(
     originName: String,
@@ -81,10 +64,6 @@ fun RouteTopCard(
     onEditStops: () -> Unit = {},
     onAddStop: (() -> Unit)? = null,
     onSwap: () -> Unit,
-    onClose: () -> Unit,
-    // The Google-style chooser experiment: no visible Add stop row; a menu on the top right holds
-    // Edit stops and Add stop instead, with the swap under it, as Google lays the card out.
-    googleStyle: Boolean = false,
     // Saving the picked route (issue #622) under a name; null hides the item (no route yet, transit).
     onSaveRoute: ((String, Boolean) -> Unit)? = null,
     defaultRouteName: String = "",
@@ -93,214 +72,159 @@ fun RouteTopCard(
     onUpdateRoute: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val ink = MaterialTheme.colorScheme.onSurface
-    val dim = MaterialTheme.colorScheme.onSurfaceVariant
-    // A trip from a link: while its places are looked up the card lists them as the link names
-    // them, and nothing on it can be edited until they have all answered.
+    val dark = isAppInDarkTheme()
+    val ink = SheetPalette.ink(dark)
+    val dim = SheetPalette.dim(dark)
     val link = LinkTrip.view.value
     val resolving = link?.resolving == true
-    Card(
-        modifier.coversMap().fillMaxWidth(),
-        shape = RoundedCornerShape(26.dp),
-        // Same tone as the search bar it replaces, so the top chrome reads as one family.
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+    // One inset surface, with the same hit areas and trailing controls for every mode.
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+            .background(SheetPalette.bg(dark).copy(alpha = if (dark) .88f else .78f))
+            .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, end = 2.dp, top = 6.dp, bottom = 6.dp)) {
-            IconButton(onClick = onClose, modifier = Modifier.size(44.dp).dpadHighlight(CircleShape)) {
-                Icon(
-                    Sym.Close,
-                    contentDescription = stringResource(R.string.place_close_directions),
-                    tint = dim,
-                )
+        if (resolving) Column(Modifier.weight(1f)) {
+            LinkTripRows(link, meName = originName, ink = ink, dim = dim)
+        } else Column(Modifier.weight(1f)) {
+            EndpointRow(
+                text = originName,
+                textColor = if (originIsMe) MaterialTheme.colorScheme.primary else ink,
+                editable = onEditOrigin != null,
+                editLabel = stringResource(R.string.place_change_start),
+                onClick = onEditOrigin,
+            ) {
+                OriginMark(originIsMe, dim)
             }
-            if (resolving && link != null) Column(Modifier.weight(1f)) {
-                LinkTripRows(link, meName = originName, ink = ink, dim = dim)
-            } else Column(Modifier.weight(1f).clip(RoundedCornerShape(17.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 10.dp)) {
+            ConnectorRow(dim)
+            if (stops.isNotEmpty() && showStopControls) {
+                // The handle matches the stops editor. The card's own
+                // controls were a swap and a plus, so nothing said stops can be reordered.
+                // The handle is the same glyph the stops editor drags by; tapping the row
+                // opens that editor.
                 EndpointRow(
-                    text = originName,
-                    // Blue only for "Your location", as on Google's card; a named place reads in plain ink.
-                    textColor = if (originIsMe) MaterialTheme.colorScheme.primary else ink,
-                    editable = onEditOrigin != null,
-                    editLabel = stringResource(R.string.place_change_start),
-                    onClick = onEditOrigin,
-                ) {
-                    // Origin = a ring, teal when it's literally you (the app's "this is me" ink;
-                    // gmaps uses its location blue the same way).
-                    Box(
-                        Modifier
-                            .size(12.dp)
-                            .border(2.dp, if (originIsMe) MaterialTheme.colorScheme.primary else dim, CircleShape),
-                    )
-                }
-                ConnectorRow(dim)
-                if (stops.isNotEmpty() && showStopControls) {
-                    // Google's double-dot handle on stop rows (issue #405): the card's own
-                    // controls were a swap and a plus, so nothing said stops can be reordered.
-                    // The handle is the same glyph the stops editor drags by; tapping the row
-                    // opens that editor.
-                    EndpointRow(
-                        text = stops.first(),
-                        textColor = ink,
-                        editable = true,
-                        editLabel = stringResource(R.string.stops_edit),
-                        onClick = onEditStops,
-                        trailing = { Icon(Sym.DragHandle, contentDescription = null, tint = dim, modifier = Modifier.size(20.dp).padding(end = 2.dp)) },
-                    ) {
-                        Box(Modifier.size(8.dp).clip(CircleShape).background(dim))
-                    }
-                    // Extra stops read as their own quiet line under the first (the old inline
-                    // "+N" was easy to miss, user 2026-07-14) - a second door into the stops editor
-                    // (user 2026-07-14). Its pencil went the same way as the endpoint rows' (issue
-                    // #255); the row carries the label instead.
-                    if (stops.size > 1) {
-                        val editStopsLabel = stringResource(R.string.stops_edit)
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .dpadHighlight(RoundedCornerShape(8.dp))
-                                .semantics { contentDescription = editStopsLabel }
-                                .clickable { onEditStops() },
-                        ) {
-                            Spacer(Modifier.width(GLYPH_RAIL + 8.dp))
-                            Text(
-                                pluralStringResource(R.plurals.topcard_more_stops, stops.size - 1, stops.size - 1),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = dim,
-                            )
-                            Spacer(Modifier.weight(1f))
-                            Icon(Sym.DragHandle, contentDescription = null, tint = dim, modifier = Modifier.size(20.dp).padding(end = 2.dp))
-                        }
-                    }
-                    ConnectorRow(dim)
-                }
-                EndpointRow(
-                    text = destinationName,
+                    text = stops.first(),
                     textColor = ink,
-                    bold = true,
-                    editable = onEditDestination != null,
-                    editLabel = stringResource(R.string.place_change_destination),
-                    onClick = onEditDestination,
+                    editable = true,
+                    editLabel = stringResource(R.string.stops_edit),
+                    onClick = onEditStops,
+                    trailing = { Icon(Sym.DragHandle, contentDescription = null, tint = dim, modifier = Modifier.size(20.dp).padding(end = 2.dp)) },
                 ) {
-                    Icon(Sym.Place, contentDescription = null, tint = DestinationRed, modifier = Modifier.size(20.dp))
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(dim))
                 }
-                // Add stop keeps its own quiet row (gmaps buries it in an overflow menu; a
-                // visible row is the discoverable version and the card has the room).
-                if (!googleStyle && showStopControls && onAddStop != null && stops.isEmpty()) {
+                // Extra stops read as their own quiet line under the first (the old inline
+                // "+N" was easy to miss, user 2026-07-14) - a second door into the stops editor
+                // (user 2026-07-14). Its pencil went the same way as the endpoint rows' (issue
+                // #255); the row carries the label instead.
+                if (stops.size > 1) {
+                    val editStopsLabel = stringResource(R.string.stops_edit)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .dpadHighlight(RoundedCornerShape(8.dp))
-                            .clickable { onAddStop() }
-                            .padding(vertical = 4.dp),
+                            .semantics { contentDescription = editStopsLabel }
+                            .clickable { onEditStops() },
                     ) {
-                        Box(Modifier.width(GLYPH_RAIL), contentAlignment = Alignment.Center) {
-                            Icon(Sym.Add, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
-                        }
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.place_add_stop), style = MaterialTheme.typography.bodyMedium, color = dim)
-                    }
-                }
-                // A place from the link that found nothing stays named here until the trip is edited.
-                link?.takeIf { it.notFound.isNotEmpty() }?.let { v ->
-                    NotFoundNote(v)
-                    // A dialog of its own for each place, so the next one is announced as new.
-                    LinkTrip.asking.value?.let { ask -> androidx.compose.runtime.key(ask) { LinkTripDialog(v, ask) } }
-                }
-            }
-            if (!resolving) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if ((googleStyle && showStopControls) || onSaveRoute != null) {
-                    var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-                    var naming by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-                    var pinning by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-                    if (pinning) TripShortcutDialog(destinationName, travelModeKey = app.vela.ui.RouteActions.modeKey?.invoke() ?: "drive", onDismiss = { pinning = false })
-                    if (naming && onSaveRoute != null) {
-                        var draft by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(defaultRouteName) }
-                        var keepStops by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
-                        app.vela.ui.VelaDialog(
-                            onDismissRequest = { naming = false },
-                            title = stringResource(R.string.route_save_title),
-                            confirmText = stringResource(R.string.list_save),
-                            onConfirm = { naming = false; onSaveRoute(draft, keepStops && stops.isNotEmpty()) },
-                            dismissText = stringResource(R.string.list_cancel),
-                            onDismiss = { naming = false },
-                        ) {
-                            androidx.compose.material3.OutlinedTextField(
-                                value = draft,
-                                onValueChange = { draft = it.take(60) },
-                                singleLine = true,
-                                label = { Text(stringResource(R.string.route_save_hint)) },
-                                modifier = Modifier.fillMaxWidth().dpadHighlight().dpadFieldEscape(),
-                            )
-                            // A trip with stops: are they places you stop at (a run), or only the
-                            // points that bent the route (a shape)?
-                            if (stops.isNotEmpty()) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                ) {
-                                    Text(stringResource(R.string.route_save_keep_stops), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                                    androidx.compose.material3.Switch(checked = keepStops, onCheckedChange = { keepStops = it }, modifier = Modifier.dpadHighlight(CircleShape))
-                                }
-                                if (!keepStops) Text(stringResource(R.string.route_save_keep_stops_hint), style = MaterialTheme.typography.bodySmall, color = dim)
-                            }
-                        }
-                    }
-                    Box {
-                        IconButton(onClick = { menu = true }, modifier = Modifier.size(40.dp).dpadHighlight(CircleShape)) {
-                            Icon(
-                                Sym.MoreVert,
-                                contentDescription = stringResource(R.string.exp_chooser_more),
-                                tint = dim,
-                            )
-                        }
-                        app.vela.ui.VelaMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            if (googleStyle && showStopControls) {
-                                item(stringResource(R.string.stops_edit)) { menu = false; onEditStops() }
-                                if (onAddStop != null) item(stringResource(R.string.place_add_stop)) { menu = false; onAddStop() }
-                            }
-                            if (editingRouteName != null && onUpdateRoute != null) {
-                                item(stringResource(R.string.route_update, editingRouteName)) { menu = false; onUpdateRoute(stops.isNotEmpty()) }
-                            }
-                            if (onSaveRoute != null) item(stringResource(R.string.route_save)) { menu = false; naming = true }
-                            item(stringResource(R.string.trip_shortcut_add)) { menu = false; pinning = true }
-                        }
-                    }
-                }
-                IconButton(onClick = onSwap, modifier = Modifier.size(40.dp).dpadHighlight(CircleShape)) {
-                    Icon(
-                        Sym.SwapVert,
-                        contentDescription = stringResource(R.string.place_swap_start_destination),
-                        tint = dim,
-                    )
-                }
-                // With stops in play the labeled Add-stop row is gone (the stops summary row took
-                // its slot), so adding ANOTHER stop gets this compact + under the swap.
-                if (!googleStyle && showStopControls && onAddStop != null && stops.isNotEmpty()) {
-                    IconButton(onClick = onAddStop, modifier = Modifier.size(40.dp).dpadHighlight(CircleShape)) {
-                        Icon(
-                            Sym.Add,
-                            contentDescription = stringResource(R.string.place_add_stop),
-                            tint = dim,
+                        Spacer(Modifier.width(GLYPH_RAIL + 8.dp))
+                        Text(
+                            pluralStringResource(R.plurals.topcard_more_stops, stops.size - 1, stops.size - 1),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = dim,
                         )
+                        Spacer(Modifier.weight(1f))
+                        Icon(Sym.DragHandle, contentDescription = null, tint = dim, modifier = Modifier.size(20.dp).padding(end = 2.dp))
+                    }
+                }
+                ConnectorRow(dim)
+            }
+            EndpointRow(
+                text = destinationName,
+                textColor = ink,
+                bold = true,
+                editable = onEditDestination != null,
+                editLabel = stringResource(R.string.place_change_destination),
+                onClick = onEditDestination,
+            ) {
+                Icon(Sym.Place, contentDescription = null, tint = DestinationRed, modifier = Modifier.size(20.dp))
+            }
+            // A place from the link that found nothing stays named here until the trip is edited.
+            link?.takeIf { it.notFound.isNotEmpty() }?.let { v ->
+                NotFoundNote(v)
+                // A dialog of its own for each place, so the next one is announced as new.
+                LinkTrip.asking.value?.let { ask -> androidx.compose.runtime.key(ask) { LinkTripDialog(v, ask) } }
+            }
+        }
+        // Separate adjacent touch targets even when accessibility expands smaller icons.
+        if (!resolving) Column(Modifier.padding(start = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (showStopControls || onSaveRoute != null) {
+                var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+                var naming by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+                var pinning by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+                if (pinning) TripShortcutDialog(destinationName, travelModeKey = app.vela.ui.RouteActions.modeKey?.invoke() ?: "drive", onDismiss = { pinning = false })
+                if (naming && onSaveRoute != null) {
+                    var draft by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(defaultRouteName) }
+                    var keepStops by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
+                    app.vela.ui.VelaDialog(
+                        onDismissRequest = { naming = false },
+                        title = stringResource(R.string.route_save_title),
+                        confirmText = stringResource(R.string.list_save),
+                        onConfirm = { naming = false; onSaveRoute(draft, keepStops && stops.isNotEmpty()) },
+                        dismissText = stringResource(R.string.list_cancel),
+                        onDismiss = { naming = false },
+                    ) {
+                        androidx.compose.material3.OutlinedTextField(
+                            value = draft,
+                            onValueChange = { draft = it.take(60) },
+                            singleLine = true,
+                            label = { Text(stringResource(R.string.route_save_hint)) },
+                            modifier = Modifier.fillMaxWidth().dpadHighlight().dpadFieldEscape(),
+                        )
+                        // A trip with stops: are they places you stop at (a run), or only the
+                        // points that bent the route (a shape)?
+                        if (stops.isNotEmpty()) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            ) {
+                                Text(stringResource(R.string.route_save_keep_stops), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                androidx.compose.material3.Switch(checked = keepStops, onCheckedChange = { keepStops = it }, modifier = Modifier.dpadHighlight(CircleShape))
+                            }
+                            if (!keepStops) Text(stringResource(R.string.route_save_keep_stops_hint), style = MaterialTheme.typography.bodySmall, color = dim)
+                        }
+                    }
+                }
+                Box {
+                    HeaderCircleButton(Sym.MoreHoriz, stringResource(R.string.exp_chooser_more), ink, dim, size = ENDPOINT_ROW) { menu = true }
+                    app.vela.ui.VelaMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        if (showStopControls) {
+                            item(stringResource(R.string.stops_edit)) { menu = false; onEditStops() }
+                            if (onAddStop != null) item(stringResource(R.string.place_add_stop)) { menu = false; onAddStop() }
+                        }
+                        if (editingRouteName != null && onUpdateRoute != null) {
+                            item(stringResource(R.string.route_update, editingRouteName)) { menu = false; onUpdateRoute(stops.isNotEmpty()) }
+                        }
+                        if (onSaveRoute != null) item(stringResource(R.string.route_save)) { menu = false; naming = true }
+                        item(stringResource(R.string.trip_shortcut_add)) { menu = false; pinning = true }
                     }
                 }
             }
+            HeaderCircleButton(Sym.SwapVert, stringResource(R.string.place_swap_start_destination), ink, dim, size = ENDPOINT_ROW, onClick = onSwap)
         }
     }
 }
 
-/**
- * One endpoint line: fixed glyph rail + the name, gmaps' row grammar.
- *
- * [editable] no longer draws a pencil (issue #255): the whole row is the control, the glyph rail
- * already says what each line is, and a pencil per line was three of them stacked on one small card
- * saying nothing the tap target did not. It still decides the row's accessibility name, since that
- * is the one thing the icon was carrying.
- */
+@Composable
+internal fun OriginMark(isMe: Boolean, dim: Color) {
+    val color = if (isMe) MaterialTheme.colorScheme.primary else dim
+    Box(
+        Modifier.size(18.dp).background(color.copy(alpha = .16f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(12.dp).background(color, CircleShape).border(1.5.dp, Color.White, CircleShape))
+    }
+}
+
 @Composable
 private fun EndpointRow(
     text: String,
@@ -340,9 +264,9 @@ private fun EndpointRow(
             color = textColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.weight(1f),
         )
-        if (trailing != null) { Spacer(Modifier.weight(1f)); trailing() }
+        trailing?.invoke()
     }
 }
 
@@ -352,7 +276,7 @@ private const val LINK_ROWS_MAX = 6
 /**
  * The card while a link's places are looked up: the start (or you), every stop and the end, each
  * by the name or address the link carries, with a mark for where its lookup stands. Nothing here
- * is a control; the back arrow beside it still cancels.
+ * is a control; the sheet’s close button still cancels.
  */
 @Composable
 private fun LinkTripRows(link: LinkTrip.View, meName: String, ink: Color, dim: Color) {
@@ -363,7 +287,7 @@ private fun LinkTripRows(link: LinkTrip.View, meName: String, ink: Color, dim: C
         editable = false, editLabel = "", onClick = null,
         trailing = link.origin?.lookup?.let { l -> @Composable { LookupMark(l) } },
     ) {
-        Box(Modifier.size(12.dp).border(2.dp, if (me) MaterialTheme.colorScheme.primary else dim, CircleShape))
+        OriginMark(me, dim)
     }
     ConnectorRow(dim)
     for (s in link.stops.take(LINK_ROWS_MAX)) {
@@ -470,16 +394,13 @@ private fun LinkTripDialog(link: LinkTrip.View, ask: Int) {
     }
 }
 
-/** The dots between glyphs plus a hairline under the text side — gmaps' rail connector. */
 @Composable
 private fun ConnectorRow(dim: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(5.dp)) {
-        Box(Modifier.width(GLYPH_RAIL), contentAlignment = Alignment.Center) {
-            Box(Modifier.width(1.5.dp).height(5.dp).background(dim.copy(alpha = 0.35f)))
-        }
-        Spacer(Modifier.width(8.dp))
-        HorizontalDivider(Modifier.weight(1f), color = dim.copy(alpha = 0.18f))
-    }
+    HorizontalDivider(
+        modifier = Modifier.padding(start = GLYPH_RAIL + 8.dp, end = 6.dp),
+        color = dim.copy(alpha = .18f),
+        thickness = .5.dp,
+    )
 }
 
 private val SHORTCUT_GLYPHS: Map<String, androidx.compose.ui.graphics.vector.ImageVector> = mapOf(

@@ -7,21 +7,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +55,7 @@ import app.vela.ui.theme.isAppInDarkTheme
 private val ROW_HEIGHT = 56.dp
 
 /**
- * The dedicated stops editor (Google-style): origin at the top, each intermediate stop as a
+ * The dedicated stops editor keeps the origin at the top, each intermediate stop as a
  * draggable row (grab the handle, drag past a neighbor's midpoint to swap), the destination
  * pinned at the bottom, and Add stop / Done under the list. Edits are LOCAL until Done — one
  * reroute per visit, not one per micro-change; back / X discards. Under D-pad (no drag) each
@@ -90,14 +88,9 @@ fun StopsEditorSheet(
         order = list
     }
 
-    Card(
-        modifier.mapCardBounds(),
-        shape = MapCardShape,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface, contentColor = ink),
-    ) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    app.vela.ui.theme.AtlasGlassCard(modifier.mapCardBounds(), shape = MapCardShape, contentColor = ink) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 14.dp)) {
+            Row(Modifier.padding(start = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.stops_editor_title),
                     style = MaterialTheme.typography.headlineSmall,
@@ -105,23 +98,14 @@ fun StopsEditorSheet(
                     color = ink,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
-                    Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
-                }
+                HeaderCircleButton(Sym.Close, stringResource(R.string.mapscreen_cancel), dim, dim, onClick = onDismiss)
             }
             Column(Modifier.weight(1f, fill = false).fillMaxWidth().clip(RoundedCornerShape(18.dp))
                 .background(SheetPalette.row(dark)).verticalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 4.dp)) {
             // Origin — fixed (the trip starts where it starts; edit it from the panel's From row).
             Row(Modifier.fillMaxWidth().height(ROW_HEIGHT), verticalAlignment = Alignment.CenterVertically) {
-                // Same glyph grammar as the panel: PIN = where you start (LOCATION-BLUE when it's
-                // your current position — the non-verbal "this is you"), checkered FLAG = finish.
-                Icon(
-                    Sym.Place,
-                    contentDescription = null,
-                    tint = if (originIsMe) MaterialTheme.colorScheme.primary else dim,
-                    modifier = Modifier.size(18.dp),
-                )
+                OriginMark(originIsMe, dim)
                 Spacer(Modifier.width(14.dp))
                 Text(originName, style = MaterialTheme.typography.bodyLarge, color = dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -150,7 +134,7 @@ fun StopsEditorSheet(
                             contentDescription = stringResource(R.string.stops_drag_reorder),
                             tint = dim,
                             modifier = Modifier
-                                .size(24.dp)
+                                .size(if (dpadMode) 24.dp else 48.dp)
                                 .pointerInput(Unit) {
                                     detectDragGestures(
                                         onDragStart = { dragIdx = idx; dragDy = 0f },
@@ -169,7 +153,8 @@ fun StopsEditorSheet(
                                         onDragEnd = { dragIdx = -1; dragDy = 0f },
                                         onDragCancel = { dragIdx = -1; dragDy = 0f },
                                     )
-                                },
+                                }
+                                .padding(if (dpadMode) 0.dp else 12.dp),
                         )
                         Spacer(Modifier.width(10.dp))
                         Box(
@@ -204,7 +189,7 @@ fun StopsEditorSheet(
                         }
                         IconButton(
                             onClick = { order = order.filterIndexed { j, _ -> j != i } },
-                            modifier = Modifier.size(36.dp).dpadHighlight(RoundedCornerShape(6.dp)),
+                            modifier = Modifier.size(if (dpadMode) 36.dp else 48.dp).dpadHighlight(CircleShape),
                         ) {
                             Icon(Sym.Close, contentDescription = stringResource(R.string.place_remove_stop), tint = dim, modifier = Modifier.size(18.dp))
                         }
@@ -213,7 +198,7 @@ fun StopsEditorSheet(
             }
             // Destination — pinned last.
             Row(Modifier.fillMaxWidth().height(ROW_HEIGHT), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Sym.SportsScore, contentDescription = null, tint = ink, modifier = Modifier.size(18.dp))
+                Icon(Sym.Place, contentDescription = null, tint = DestinationRed, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(14.dp))
                 Text(
                     destinationName,
@@ -239,11 +224,7 @@ fun StopsEditorSheet(
             }
             }
             Spacer(Modifier.height(10.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Button(onClick = { onApply(order) }) {
-                    Text(stringResource(R.string.nav_done))
-                }
-            }
+            EditorDone(onClick = { onApply(order) })
         }
     }
 }
@@ -251,12 +232,21 @@ fun StopsEditorSheet(
 /** One point of a trip in [TripEditorSheet]: a place, or null for "your location". */
 data class TripPoint(val place: Place?)
 
+/** The trip editor's remove rule: a row goes only while the trip keeps a start and a destination. */
+internal object TripRows {
+    fun canRemove(count: Int): Boolean = count > 2
+
+    fun <T> removeAt(rows: List<T>, index: Int): List<T> =
+        if (!canRemove(rows.size) || index !in rows.indices) rows else rows.filterIndexed { j, _ -> j != index }
+}
+
 /**
- * The trip editor as Google Maps lays it out (issue #516, the Google-style chooser experiment):
+ * The full trip editor also lets the user reorder the origin and destination (issue #516).
  * EVERY row - start, stops and destination - has a drag handle and a remove button, so the start
  * can be moved down the list or dropped and the destination moved up, not just the stops between
  * them. The first row wears the start ring, the last the destination flag, the ones between are
- * numbered; removing is disabled once only two points are left. Edits stay local until Done.
+ * numbered; the remove buttons are left out once only two points are left. Edits stay local until
+ * Done.
  */
 @Composable
 fun TripEditorSheet(
@@ -283,14 +273,9 @@ fun TripEditorSheet(
         val t = list[a]; list[a] = list[b]; list[b] = t
         order = list
     }
-    Card(
-        modifier.mapCardBounds(),
-        shape = MapCardShape,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface, contentColor = ink),
-    ) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    app.vela.ui.theme.AtlasGlassCard(modifier.mapCardBounds(), shape = MapCardShape, contentColor = ink) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 14.dp)) {
+            Row(Modifier.padding(start = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.stops_editor_title),
                     style = MaterialTheme.typography.headlineSmall,
@@ -298,9 +283,7 @@ fun TripEditorSheet(
                     color = ink,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
-                    Icon(Sym.Close, contentDescription = stringResource(R.string.mapscreen_cancel), tint = dim)
-                }
+                HeaderCircleButton(Sym.Close, stringResource(R.string.mapscreen_cancel), dim, dim, onClick = onDismiss)
             }
             Column(Modifier.weight(1f, fill = false).fillMaxWidth().clip(RoundedCornerShape(18.dp))
                 .background(SheetPalette.row(dark)).verticalScroll(rememberScrollState())
@@ -328,11 +311,8 @@ fun TripEditorSheet(
                         // the bottom row the destination, whatever was dragged there.
                         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
                             when {
-                                first -> Box(
-                                    Modifier.size(12.dp).clip(CircleShape)
-                                        .background(if (row.point.place == null) MaterialTheme.colorScheme.primary else dim),
-                                )
-                                last -> Icon(Sym.Place, contentDescription = null, tint = androidx.compose.ui.graphics.Color(0xFFEA4335), modifier = Modifier.size(20.dp))
+                                first -> OriginMark(row.point.place == null, dim)
+                                last -> Icon(Sym.Place, contentDescription = null, tint = DestinationRed, modifier = Modifier.size(20.dp))
                                 else -> Box(
                                     Modifier.size(20.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
                                     contentAlignment = Alignment.Center,
@@ -364,8 +344,7 @@ fun TripEditorSheet(
                             contentDescription = stringResource(R.string.stops_drag_reorder),
                             tint = dim,
                             modifier = Modifier
-                                .size(40.dp)
-                                .padding(8.dp)
+                                .size(if (dpadMode) 24.dp else 48.dp)
                                 .pointerInput(Unit) {
                                     detectDragGestures(
                                         onDragStart = { dragIdx = idx; dragDy = 0f },
@@ -382,19 +361,21 @@ fun TripEditorSheet(
                                         onDragEnd = { dragIdx = -1; dragDy = 0f },
                                         onDragCancel = { dragIdx = -1; dragDy = 0f },
                                     )
-                                },
+                                }
+                                .padding(if (dpadMode) 0.dp else 12.dp),
                         )
-                        IconButton(
-                            onClick = { order = order.filterIndexed { j, _ -> j != i } },
-                            enabled = order.size > 2,
-                            modifier = Modifier.size(36.dp).dpadHighlight(RoundedCornerShape(6.dp)),
-                        ) {
-                            Icon(
-                                Sym.Close,
-                                contentDescription = stringResource(R.string.place_remove_stop),
-                                tint = if (order.size > 2) dim else dim.copy(alpha = 0.3f),
-                                modifier = Modifier.size(18.dp),
-                            )
+                        // A trip keeps two points. With only the start and the destination left
+                        // the button is left out, its space kept, rather than shown gray: a gray X
+                        // that does nothing reads as broken.
+                        if (TripRows.canRemove(order.size)) {
+                            IconButton(
+                                onClick = { order = TripRows.removeAt(order, i) },
+                                modifier = Modifier.size(if (dpadMode) 36.dp else 48.dp).dpadHighlight(CircleShape),
+                            ) {
+                                Icon(Sym.Close, contentDescription = stringResource(R.string.place_remove_stop), tint = dim, modifier = Modifier.size(18.dp))
+                            }
+                        } else {
+                            Spacer(Modifier.width(if (dpadMode) 36.dp else 48.dp))
                         }
                     }
                 }
@@ -437,11 +418,19 @@ fun TripEditorSheet(
             }
             }
             Spacer(Modifier.height(10.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Button(onClick = { onApply(order.map { it.point }) }, modifier = Modifier.focusRequester(doneFocus).dpadHighlight(androidx.compose.material3.ButtonDefaults.shape)) {
-                    Text(stringResource(R.string.nav_done))
-                }
-            }
+            EditorDone(Modifier.focusRequester(doneFocus)) { onApply(order.map { it.point }) }
         }
+    }
+}
+
+
+@Composable
+private fun EditorDone(modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).dpadHighlight(CircleShape),
+        shape = CircleShape,
+    ) {
+        Text(stringResource(R.string.nav_done), style = MaterialTheme.typography.titleMedium)
     }
 }

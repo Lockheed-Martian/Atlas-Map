@@ -39,6 +39,31 @@ internal object RouteBubblePoints {
         }
     }
 
+    /** The additional corners needed when comparing routes. A compact, single-route
+     *  preview keeps the original camera bounds. Scan each detour only once and
+     *  avoid allocating another map point for every vertex in every alternative. */
+    fun comparisonBounds(
+        bubbles: List<RouteBubble>,
+        alternates: List<Pair<Int, List<LatLng>>>,
+    ): Pair<LatLng, LatLng>? {
+        if (bubbles.none { it.sub != null }) return null
+        var south = Double.POSITIVE_INFINITY
+        var west = Double.POSITIVE_INFINITY
+        var north = Double.NEGATIVE_INFINITY
+        var east = Double.NEGATIVE_INFINITY
+        for ((_, line) in alternates) {
+            if (line.size < 2) continue
+            for (point in line) {
+                south = minOf(south, point.lat)
+                north = maxOf(north, point.lat)
+                west = minOf(west, point.lng)
+                east = maxOf(east, point.lng)
+            }
+        }
+        if (south > north) return null
+        return LatLng(south, west) to LatLng(north, east)
+    }
+
     internal fun distM(a: LatLng, b: LatLng): Double {
         val dy = (a.lat - b.lat) * 111_320.0
         val dx = (a.lng - b.lng) * 111_320.0 * kotlin.math.cos(Math.toRadians(a.lat))

@@ -38,6 +38,7 @@ object MapLayerOrder {
     const val NAV_LABELS = "vela-nav-roadlabels"
     const val NAV_LABELS_MINOR = "vela-nav-roadlabels-minor"
     const val NAV_TURN = "vela-nav-turn"
+    const val NAV_TURN_CARD = "vela-nav-turn-card"
     const val NAV_SHIELDS = "vela-nav-shields"
     const val TURN_ARROWS_CASING = "vela-turn-arrows-casing"
     const val ROAD_SHIELD_US = "road_shield_us"
@@ -58,6 +59,14 @@ object MapLayerOrder {
         "vela-car-piece", "vela-car-piece-b",
     )
     val CAR_ARROWS = listOf("vela-car-arrow-edge", "vela-car-arrow-head-edge", "vela-car-arrow-body", "vela-car-arrow-head")
+
+    /** The car map's drive shields (`RouteShields`), over the turn arrows and under the labels,
+     *  where the phone seats its own. */
+    const val CAR_SHIELDS = "vela-car-shields"
+
+    /** The basemap's road number layers (Liberty's, Bright's and Positron's three, Fiord's
+     *  `highway_ref`), hidden in a drive on the phone and the car. */
+    val BASEMAP_SHIELDS = listOf("highway-shield-non-us", "highway-shield-us-interstate", ROAD_SHIELD_US, "highway_ref")
 
     /** The car map's corridor marks and destination, bottom to top, over everything, where the
      *  snapshots draw them. */
@@ -140,14 +149,14 @@ object MapLayerOrder {
         ),
         Group("route", 76, ROUTE_PIECES.toSet() + setOf("vela-route-traffic", "vela-route-dash") + CAR_ROUTE.drop(1)),
         Group("turn arrows", 78, CAR_ARROWS.toSet(), listOf("vela-turn-arrows")),
-        Group("route shields", 80, setOf(NAV_SHIELDS)),
+        Group("route shields", 80, setOf(NAV_SHIELDS, CAR_SHIELDS)),
         Group("traffic controls", 82, setOf(CONTROLS)),
         Group("basemap places", 100, setOf("vela-osm-parking"), listOf("poi")),
         Group(
             "road names", 110,
             setOf("highway-name-path", "highway-name-minor", "highway-name-major", "highway_name_other", "highway_name_motorway"),
         ),
-        Group("shields", 115, setOf("highway-shield-non-us", "highway-shield-us-interstate", ROAD_SHIELD_US, "highway_ref")),
+        Group("shields", 115, BASEMAP_SHIELDS.toSet()),
         Group("exit numbers", 115, setOf(EXIT_SHIELD)),
         Group("place labels", 120, setOf("airport"), listOf("label_", "place_")),
         // MapLibre's own, for the annotation API Vela does not use; added with the style.
@@ -165,7 +174,7 @@ object MapLayerOrder {
         Group("drawing labels and points", 175, setOf("vela-shapes-label", "vela-shapes-area-label", "vela-shapes-dots")),
         Group("stations", 180, setOf("vela-osm-stations", "vela-bikeshare", TRANSIT_STOPS)),
         Group("location", 185, setOf("vela-me-accuracy", "vela-me-accuracy-edge", "vela-me-arrow", "vela-me")),
-        Group("on top", 190, setOf("vela-preview", "vela-route-bubbles", "vela-nav-exit", NAV_TURN, "vela-nav-roadlabels-fade")),
+        Group("on top", 190, setOf("vela-preview", "vela-route-bubbles", "vela-nav-exit", NAV_TURN, NAV_TURN_CARD, "vela-nav-roadlabels-fade")),
         Group("car map marks", 190, CAR_MARKS.toSet()),
     )
 

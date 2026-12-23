@@ -1259,7 +1259,7 @@
     <string name="settings_voice_volume_louder">بلندتر</string>
     <string name="settings_voice_volume_loudest">بلندترین</string>
     <string name="settings_voice_volume_hint">میزان بلندی راهنمای صوتی روی صدای رسانه شما، با صدای Vela یا صدایی از گوشی شما.</string>
-    <string name="place_avoid_not_honored">این مسیرها ممکن است همچنان شامل عوارضی، بزرگراه‌ها یا کشتی‌های مسافربری باشند: امکان دسترسی به گوگل برای دور زدن آن‌ها وجود نداشت و مسیریاب باز نیز قادر به این کار نیست. در محدوده دانلودشده، Vela به‌صورت آفلاین از آن‌ها پرهیز می‌کند.</string>
+    <string name="place_avoid_not_honored">این مسیرها ممکن است همچنان شامل عوارضی، بزرگراه‌ها یا کشتی‌های مسافربری باشند: امکان دسترسی به گوگل برای دور زدن آن‌ها وجود نداشت و مسیریاب باز نیز قادر به این کار نیست. در محدوده دانلودشده، Atlas Map به‌صورت آفلاین از آن‌ها پرهیز می‌کند.</string>
     <string name="settings_lists_export_hint">از فهرست‌های خود در یک فایل نسخهٔ پشتیبان تهیه کنید یا آن‌ها را روی دستگاه دیگری بازیابی کنید. درون‌ریزی همچنین فهرستی از پوشهٔ Saved در Google Takeout را می‌پذیرد (یک فایل CSV برای هر فهرست)؛ هر مکان موجود در آن جست‌وجو می‌شود، بنابراین به اتصال اینترنت نیاز دارد.</string>
     <string name="settings_lists_imported">%1$d فهرست درون‌ریزی شد</string>
     <string name="settings_takeout_list_default">فهرست درون‌ریزی‌شده</string>
@@ -1401,7 +1401,7 @@
     <string name="settings_map_names_hint">نام‌های لاتین‌شده در مواردی که OpenStreetMap نام انگلیسی ندارد به‌صورت ماشینی ساخته می‌شوند و در خط عبری و برخی خط‌های دیگر بد خوانده می‌شوند. زبان برنامه و صدا تغییر نمی‌کند.</string>
     <string name="mapvm_rechecking_connection">در حال بررسی اتصال…</string>
     <string name="mapvm_back_online">دوباره آنلاین شدید</string>
-    <string name="mapvm_still_offline">همچنان آفلاین است. به محض برقراری مجدد اتصال، Vela متوجه می‌شود.</string>
+    <string name="mapvm_still_offline">همچنان آفلاین است. به محض برقراری مجدد اتصال، Atlas Map متوجه می‌شود.</string>
     <string name="search_offline_recheck">آفلاین. برای بررسی مجدد ضربه بزنید</string>
     <string name="map_zoom_mode_hint">بزرگ‌نمایی: ◀ دورتر · نزدیک‌تر ▶\nبرای خروج، کلید بازگشت را فشار دهید.</string>
     <string name="map_move_mode_hint">جابه‌جایی نقشه: ◀ ▲ ▼ ▶\nبرای خروج، کلید بازگشت را فشار دهید.</string>

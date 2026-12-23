@@ -3,20 +3,26 @@ package app.vela.ui.map
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -30,7 +36,6 @@ import app.vela.R
 import app.vela.ui.LayersButton
 import app.vela.ui.dpadHighlight
 import app.vela.ui.icons.Sym
-import app.vela.ui.icons.SymOutlined
 import app.vela.ui.theme.AtlasGlass
 import org.maplibre.android.maps.MapLibreMap
 import kotlin.math.roundToInt
@@ -55,24 +60,34 @@ internal fun StreetViewMapControls(
     }
 }
 
-/** A single layout reserves a distinct hit target for each action and for the live compass. */
+private class CameraAngles {
+    var bearing by mutableFloatStateOf(0f)
+    var pitched by mutableStateOf(false)
+}
+
+/** Sample both angles together so extending the compass with a 3D button costs no extra map reads. */
 @Composable
-internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapViewModel, locate: () -> Unit, horizontal: Boolean) {
-    val map = controller.map
-    var bearing by remember { mutableFloatStateOf(0f) }
-    var pitched by remember { mutableStateOf(false) }
-    var layers by remember { mutableStateOf(false) }
+private fun rememberCameraAngles(map: MapLibreMap?): CameraAngles {
+    val angles = remember(map) { CameraAngles() }
     DisposableEffect(map) {
         fun position() {
             val camera = map?.cameraPosition ?: return
-            bearing = camera.bearing.toFloat()
-            pitched = camera.tilt > 1.0
+            angles.bearing = camera.bearing.toFloat()
+            angles.pitched = camera.tilt > 1.0
         }
         val listener = MapLibreMap.OnCameraMoveListener { position() }
         position()
         map?.addOnCameraMoveListener(listener)
         onDispose { map?.removeOnCameraMoveListener(listener) }
     }
+    return angles
+}
+
+/** A single layout reserves a distinct hit target for each action and for the live compass. */
+@Composable
+internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapViewModel, locate: () -> Unit, horizontal: Boolean) {
+    val angles = rememberCameraAngles(controller.map)
+    var layers by remember { mutableStateOf(false) }
     val placement = Modifier.align(Alignment.TopEnd)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))
         .padding(top = 10.dp, end = 12.dp)
@@ -80,47 +95,19 @@ internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapVie
         ControlCapsule(horizontal) {
             if (LayersButton.on.value) {
                 RailButton(stringResource(R.string.map_layers), { layers = true }) {
-                    Icon(Sym.Map, null, Modifier.size(23.dp))
+                    Icon(Sym.Map, null, Modifier.size(22.dp))
                 }
             }
             RailButton(stringResource(R.string.mapscreen_center_on_my_location), locate) {
-                Icon(SymOutlined.Navigation, null, Modifier.size(25.dp).rotate(42f))
+                LocationPointer()
             }
         }
         ControlCapsule {
-            RailButton(stringResource(if (pitched) R.string.atlas_flat else R.string.atlas_tilt), { controller.onTogglePerspective?.invoke() }) {
-                Text(if (pitched) "2D" else "3D", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            RailButton(stringResource(if (angles.pitched) R.string.atlas_flat else R.string.atlas_tilt), { controller.onTogglePerspective?.invoke() }) {
+                RailLabel(if (angles.pitched) "2D" else "3D", size = 17, maxHeight = 22.dp)
             }
         }
-        val heading = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")[(bearing / 45f).roundToInt().mod(8)]
-        // The scroll viewport ends flush with the compass and would cut off a drop shadow.
-        ControlCapsule(elevation = 0.dp) {
-            RailButton(stringResource(R.string.atlas_reset_compass), { controller.onResetCompass?.invoke() },
-                Modifier.semantics { stateDescription = heading }) {
-                val ticks = MaterialTheme.colorScheme.onSurface.copy(alpha = .68f)
-                val northColor = app.vela.ui.SheetPalette.statusRed(app.vela.ui.theme.isAppInDarkTheme())
-                Canvas(Modifier.size(42.dp)) {
-                    rotate(-bearing) {
-                        for (tick in 0 until 24) rotate(tick * 15f) {
-                            if (tick == 0) {
-                                val north = Path().apply {
-                                    moveTo(center.x, 1.dp.toPx())
-                                    lineTo(center.x-2.2.dp.toPx(), 6.dp.toPx())
-                                    lineTo(center.x+2.2.dp.toPx(), 6.dp.toPx())
-                                    close()
-                                }
-                                drawPath(north, northColor)
-                            } else {
-                                val major = tick % 3 == 0
-                                drawLine(ticks, Offset(center.x, 1.5.dp.toPx()),
-                                    Offset(center.x, (if (major) 5.dp else 3.5.dp).toPx()), (if (major) 1.7.dp else 1.dp).toPx())
-                            }
-                        }
-                    }
-                }
-                Text(heading, fontSize = if (heading.length == 1) 16.sp else 12.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
+        AtlasCompass(controller, stringResource(R.string.atlas_reset_compass), angles)
     }
     if (horizontal) {
         Row(placement, horizontalArrangement = Arrangement.spacedBy(8.dp)) { controls() }
@@ -131,6 +118,74 @@ internal fun BoxScope.AtlasMapControls(controller: MapDpadController, vm: MapVie
         ) { controls() }
     }
     if (layers) AtlasLayersSheet(vm) { layers = false }
+}
+
+/** The same compass is available independently beside the navigation controls. */
+@Composable
+internal fun AtlasCompass(controller: MapDpadController, label: String = stringResource(R.string.atlas_reset_compass)) {
+    AtlasCompass(controller, label, rememberCameraAngles(controller.map))
+}
+
+private val headings = arrayOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
+@Composable
+private fun AtlasCompass(controller: MapDpadController, label: String, angles: CameraAngles) {
+    val heading by remember(angles) {
+        derivedStateOf { headings[(angles.bearing / 45f).roundToInt().mod(headings.size)] }
+    }
+    // The scroll viewport ends flush with the compass and would cut off a drop shadow.
+    ControlCapsule(elevation = 0.dp) {
+        RailButton(label, { controller.onResetCompass?.invoke() },
+            Modifier.semantics { stateDescription = heading }) {
+            val ticks = MaterialTheme.colorScheme.onSurface
+            val red = app.vela.ui.SheetPalette.statusRed(app.vela.ui.theme.isAppInDarkTheme())
+            // Bearing changes transform the dial layer only. The heading stays upright.
+            Canvas(Modifier.size(42.dp).graphicsLayer { rotationZ = -angles.bearing }) {
+                val north = Path().apply {
+                    moveTo(center.x, .4.dp.toPx())
+                    lineTo(center.x - 2.5.dp.toPx(), 6.dp.toPx())
+                    lineTo(center.x + 2.5.dp.toPx(), 6.dp.toPx())
+                    close()
+                }
+                drawPath(north, red)
+                for (tick in 1 until 24) rotate(tick * 15f) {
+                    val major = tick % 3 == 0
+                    drawLine(
+                        ticks.copy(alpha = if (major) .7f else .46f),
+                        Offset(center.x, 1.5.dp.toPx()),
+                        Offset(center.x, (if (major) 4.6.dp else 3.2.dp).toPx()),
+                        strokeWidth = (if (major) 1.6.dp else 1.dp).toPx(),
+                        cap = StrokeCap.Round,
+                    )
+                }
+            }
+            if (heading.length == 1) RailLabel(heading, size = 17, maxHeight = 21.dp)
+            else RailLabel(heading, size = 12, maxHeight = 14.dp)
+        }
+    }
+}
+
+@Composable
+private fun RailLabel(text: String, size: Int, maxHeight: Dp) {
+    // Zoom with the text setting until the label would cover the compass ticks.
+    val opticalSize = with(LocalDensity.current) { size.sp.toDp().coerceAtMost(maxHeight).toSp() }
+    Text(text, fontSize = opticalSize, lineHeight = opticalSize * 1.16f, maxLines = 1,
+        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+}
+
+@Composable
+internal fun LocationPointer(modifier: Modifier = Modifier) {
+    val ink = LocalContentColor.current
+    Canvas(modifier.size(22.dp)) {
+        val arrow = Path().apply {
+            moveTo(2.dp.toPx(), 10.7.dp.toPx())
+            lineTo(19.8.dp.toPx(), 2.2.dp.toPx())
+            lineTo(11.3.dp.toPx(), 20.dp.toPx())
+            lineTo(10.7.dp.toPx(), 11.3.dp.toPx())
+            close()
+        }
+        drawPath(arrow, ink, style = Stroke(width = 1.95.dp.toPx(), join = StrokeJoin.Round))
+    }
 }
 
 @Composable
@@ -147,8 +202,13 @@ private fun ControlCapsule(
 
 @Composable
 private fun RailButton(label: String, action: () -> Unit, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    Box(modifier.size(48.dp).dpadHighlight(CircleShape)
-        .semantics { contentDescription = label }.clickable(role = Role.Button, onClick = action),
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    Box(modifier.size(48.dp).dpadHighlight(CircleShape).clip(CircleShape)
+        .then(if (pressed) Modifier.background(MaterialTheme.colorScheme.onSurface.copy(alpha = .1f)) else Modifier)
+        .semantics { contentDescription = label }.clickable(
+            role = Role.Button, onClick = action, interactionSource = interaction, indication = null,
+        ),
         contentAlignment = Alignment.Center) {
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { content() }
     }

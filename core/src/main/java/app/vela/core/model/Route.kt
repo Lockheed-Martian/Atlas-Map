@@ -101,10 +101,20 @@ data class Maneuver(
  *  which side it leaves on ([left]; null when Google's icon does not say). */
 data class ExitSign(val at: LatLng, val number: String?, val dest: String?, val left: Boolean? = null)
 
-/** A road leaving a freeway the route stays on, where the route does not take it: the ramp or
- *  fork branch's point ([at]) and side ([left]). Read from the open router's junctions between
- *  steps (`RouteGeometry.parseOsrmRoute`), for `NavEngine`'s lane advice. */
-data class Diverge(val at: LatLng, val left: Boolean)
+/** A road leaving the route's road near straight on, where the route does not take it: the ramp
+ *  or fork branch's point ([at]) and side ([left]), and whether the road the route stays on there
+ *  is a freeway ([freeway]). Read from the open router's junctions between steps
+ *  (`RouteGeometry.divergesOf`); one the router gives no road class for becomes a freeway one when
+ *  the matcher's road piece at the junction is a motorway (`RouteGeometry.freewayDiverges`).
+ *  `NavEngine`'s lane advice reads the freeway ones only. */
+data class Diverge(val at: LatLng, val left: Boolean, val freeway: Boolean = true)
+
+/** The lanes at a junction a step of the open router passes straight through (OSRM's
+ *  `intersections[1..]`), where some go the route's way and some do not: the junction's point
+ *  ([at]) and its [lanes], valid where they go the route's way. Read by
+ *  `RouteGeometry.parseOsrmRoute`, for the lanes of a keep of Google's put in there
+ *  (`GoogleKeepFill`). */
+data class PassLanes(val at: LatLng, val lanes: List<Lane>)
 
 /** One of Google's steps: its point ([at]), the street it goes onto ([road], as Google writes it,
  *  "E 8th St"), the side it turns ([left]; null when the step does not say), what its words say it
@@ -398,11 +408,17 @@ data class Route(
      *  on-device obf router). Empty for every other source: the drive samples those ahead of the
      *  car instead ([app.vela.core.nav.LimitDrops.sample]). */
     val limitSpans: List<LimitSpan> = emptyList(),
-    /** The ramps and fork branches that leave a freeway along [polyline] where the route goes on,
-     *  from the open router's junctions ([Diverge]). Empty for a route with none or a router that
-     *  gives no junctions. A lane phrase is not spoken while one to the same side lies between
-     *  the car and its step (`NavEngine.divergeBefore`). */
+    /** The roads that leave the route's road near straight on along [polyline] where the route
+     *  goes on, from the open router's junctions ([Diverge]), the ones on a freeway marked. Empty
+     *  for a route with none or a router that gives no junctions. A lane phrase is not spoken
+     *  while a freeway one to the same side lies between the car and its step
+     *  (`NavEngine.divergeBefore`). */
     val diverges: List<Diverge> = emptyList(),
+    /** The open router's lanes at the junctions along [polyline] that its steps pass straight
+     *  through, where the lanes split ([PassLanes]). Empty for a route with none or a router that
+     *  gives none. A keep of Google's put in at such a junction takes its lanes
+     *  (`GoogleKeepFill`). */
+    val passLanes: List<PassLanes> = emptyList(),
 ) {
     val hasLiveTraffic: Boolean get() = durationInTrafficSeconds != null
 

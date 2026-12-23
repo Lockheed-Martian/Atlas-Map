@@ -601,7 +601,7 @@
     <string name="map_asr_offer_title">חיפוש קולי</string>
     <string name="map_asr_offer_body">הורד את Vela Voice כדי לחפש בדיבור. הוא פועל כולו בטלפון שלך ולא מעלה דבר.</string>
     <string name="nav_precise_title">נדרש מיקום מדויק</string>
-    <string name="nav_precise_body">ניווט מונחה עוקב אחריך עם GPS, שדורש מיקום מדויק. כרגע Vela יודע רק את האזור המשוער שלך.</string>
+    <string name="nav_precise_body">ניווט מונחה עוקב אחריך עם GPS, שדורש מיקום מדויק. כרגע Atlas Map יודע רק את האזור המשוער שלך.</string>
     <string name="nav_precise_allow">אפשר מדויק</string>
     <string name="nav_precise_toast">ניווט מונחה דורש מיקום מדויק</string>
     <string name="loc_off_title">המיקום כבוי</string>
@@ -945,7 +945,7 @@
     <string name="settings_voice_volume_louder">חזק יותר</string>
     <string name="settings_voice_volume_loudest">הכי חזק</string>
     <string name="settings_voice_volume_hint">כמה חזק ההוראות המדוברות מושמעות מעל המדיה שלך. הרמות החזקות יותר חלות על Vela Voice; קולות מערכת אפשר רק להחליש.</string>
-    <string name="place_avoid_not_honored">המסלולים האלה עדיין עשויים לעבור בכבישי אגרה, כבישים מהירים או מעבורות: לא ניתן היה להגיע ל-Google כדי לעקוף אותם, והנתב הפתוח לא יכול לעשות זאת. באזור שהורד Vela נמנע מהם ללא חיבור.</string>
+    <string name="place_avoid_not_honored">המסלולים האלה עדיין עשויים לעבור בכבישי אגרה, כבישים מהירים או מעבורות: לא ניתן היה להגיע ל-Google כדי לעקוף אותם, והנתב הפתוח לא יכול לעשות זאת. באזור שהורד Atlas Map נמנע מהם ללא חיבור.</string>
     <string name="settings_asr_engines_title">מנוע זיהוי במכשיר</string>
     <string name="voice_capture_examples_title">דברים שאפשר להגיד</string>
     <string name="voice_capture_example_home">\"קח אותי הביתה\" או \"קח אותי לעבודה\"</string>
@@ -1296,7 +1296,7 @@
     <string name="settings_project_github_button">Vela ב-GitHub</string>
     <string name="mapvm_rechecking_connection">בודק את החיבור…</string>
     <string name="mapvm_back_online">החיבור חזר</string>
-    <string name="mapvm_still_offline">עדיין לא מקוון. Vela יזהה מיד כשהחיבור יחזור.</string>
+    <string name="mapvm_still_offline">עדיין לא מקוון. Atlas Map יזהה מיד כשהחיבור יחזור.</string>
     <string name="search_offline_recheck">לא מקוון. הקש כדי לבדוק שוב</string>
     <string name="settings_turn_declutter">פשט את המפה בפניות</string>
     <string name="settings_turn_declutter_hint">בזמן שהמפה מסתובבת בפנייה, נשארים עליה רק שמות הרחובות. מקומות, שלטים ומצלמות חוזרים ברגע שהיא מתייצבת. שומר על פניות חלקות בטלפונים איטיים.</string>

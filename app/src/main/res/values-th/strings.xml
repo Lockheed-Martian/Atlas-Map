@@ -1072,7 +1072,7 @@
     <string name="settings_voice_volume_louder">ดังขึ้น</string>
     <string name="settings_voice_volume_loudest">ดังที่สุด</string>
     <string name="settings_voice_volume_hint">ความดังของเสียงบอกทางเมื่อเล่นทับสื่อของคุณ ระดับที่ดังขึ้นใช้ได้กับเสียง Vela ส่วนเสียงของระบบปรับได้เพียงให้เบาลง</string>
-    <string name="place_avoid_not_honored">เส้นทางเหล่านี้อาจยังผ่านทางที่เก็บค่าผ่านทาง ทางหลวง หรือเรือข้ามฟาก: ติดต่อ Google เพื่อวางเส้นทางเลี่ยงไม่ได้ และระบบหาเส้นทางแบบเปิดเลี่ยงไม่ได้ ในพื้นที่ที่ดาวน์โหลดไว้ Vela จะเลี่ยงให้แบบออฟไลน์</string>
+    <string name="place_avoid_not_honored">เส้นทางเหล่านี้อาจยังผ่านทางที่เก็บค่าผ่านทาง ทางหลวง หรือเรือข้ามฟาก: ติดต่อ Google เพื่อวางเส้นทางเลี่ยงไม่ได้ และระบบหาเส้นทางแบบเปิดเลี่ยงไม่ได้ ในพื้นที่ที่ดาวน์โหลดไว้ Atlas Map จะเลี่ยงให้แบบออฟไลน์</string>
     <string name="settings_lists_export_hint">สำรองรายการของคุณเป็นไฟล์ หรือกู้คืนบนอุปกรณ์อื่น การนำเข้ายังรับรายการจากโฟลเดอร์ Saved ของ Google Takeout ได้ (หนึ่งไฟล์ CSV ต่อหนึ่งรายการ) แต่ละสถานที่ในรายการจะถูกค้นหา จึงต้องเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="settings_lists_imported">นำเข้า %1$d รายการแล้ว</string>
     <string name="settings_takeout_list_default">รายการที่นำเข้า</string>
@@ -1153,7 +1153,7 @@
     <string name="voice_cmd_eta">เวลาถึง ขณะขับรถ</string>
     <string name="voice_cmd_hint">คำสั่งเหล่านี้ใช้ได้ทั้งพูดหรือพิมพ์ในแถบค้นหา เป็นภาษาอังกฤษ (ยังไม่รองรับคำสั่งภาษาไทย) คำอื่นๆ จะค้นหาตามปกติ</string>
     <string name="nav_precise_title">ต้องใช้ตำแหน่งที่แม่นยำ</string>
-    <string name="nav_precise_body">การนำทางแบบเลี้ยวต่อเลี้ยวติดตามคุณด้วย GPS ซึ่งต้องใช้ตำแหน่งที่แม่นยำ ตอนนี้ Vela รู้เพียงบริเวณคร่าวๆ ที่คุณอยู่</string>
+    <string name="nav_precise_body">การนำทางแบบเลี้ยวต่อเลี้ยวติดตามคุณด้วย GPS ซึ่งต้องใช้ตำแหน่งที่แม่นยำ ตอนนี้ Atlas Map รู้เพียงบริเวณคร่าวๆ ที่คุณอยู่</string>
     <string name="nav_precise_allow">อนุญาตตำแหน่งที่แม่นยำ</string>
     <string name="nav_precise_toast">การนำทางแบบเลี้ยวต่อเลี้ยวต้องใช้ตำแหน่งที่แม่นยำ</string>
     <string name="loc_off_title">ตำแหน่งปิดอยู่</string>
@@ -1309,7 +1309,7 @@
     <string name="settings_project_github_button">Vela บน GitHub</string>
     <string name="mapvm_rechecking_connection">กำลังตรวจสอบการเชื่อมต่อ…</string>
     <string name="mapvm_back_online">กลับมาออนไลน์แล้ว</string>
-    <string name="mapvm_still_offline">ยังออฟไลน์อยู่ Vela จะรู้ทันทีที่การเชื่อมต่อกลับมา</string>
+    <string name="mapvm_still_offline">ยังออฟไลน์อยู่ Atlas Map จะรู้ทันทีที่การเชื่อมต่อกลับมา</string>
     <string name="search_offline_recheck">ออฟไลน์ แตะเพื่อตรวจสอบอีกครั้ง</string>
     <string name="settings_turn_declutter">ลดรายละเอียดแผนที่ขณะเลี้ยว</string>
     <string name="settings_turn_declutter_hint">ขณะแผนที่หมุนตามการเลี้ยว จะแสดงเฉพาะชื่อถนน สถานที่ ป้าย และกล้องจะกลับมาทันทีที่แผนที่นิ่ง ช่วยให้การเลี้ยวลื่นไหลในโทรศัพท์ที่ช้ากว่า</string>

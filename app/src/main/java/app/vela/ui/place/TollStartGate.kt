@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
@@ -28,6 +29,12 @@ import app.vela.ui.VelaDialog
 import app.vela.ui.dpadHighlight
 import kotlinx.coroutines.flow.filter
 
+/** One shared warning dialog for all the Go buttons in a preview. */
+internal class RouteStarter(
+    val active: () -> Unit,
+    val forRoute: (Route, String?) -> Unit,
+)
+
 /**
  * The route chooser's Start, asking first when [TollWarning] says to (issue #909). The dialog says
  * the route may have tolls, or has them with the price when the toll file has one ([routeTollText]),
@@ -38,16 +45,16 @@ import kotlinx.coroutines.flow.filter
  * ask ([TollWarning.askNow]) shows the same question here.
  */
 @Composable
-fun tollCheckedStart(
+internal fun tollCheckedStart(
     mode: TravelMode,
     route: Route?,
     avoidTolls: Boolean,
     onAvoidTollsThisTrip: () -> Unit,
     onStartNav: () -> Unit,
-): () -> Unit {
+): RouteStarter {
     // The price is worked out only while the setting is on and the trip is a drive with tolls allowed.
     val armed = TollWarning.on.value && mode == TravelMode.DRIVE && !avoidTolls && route != null
-    val price = if (armed && route != null) routeTollText(route) else null
+    val price = if (armed) key(System.identityHashCode(route.polyline)) { routeTollText(route) } else null
     var asking by remember { mutableStateOf(false) }
     // A question left open when the trip stops qualifying (Avoid tolls chosen, another mode) is
     // dropped, so it does not come back by itself later.
@@ -93,9 +100,15 @@ fun tollCheckedStart(
             asking = true
         }
     }
-    if (!armed) return onStartNav
-    return {
-        if (TollWarning.shouldAsk(TollWarning.on.value, mode, avoidTolls, route?.tolls, price != null)) asking = true
-        else onStartNav()
+    // The view model selects an alternative synchronously. Check that row's own tolls
+    // and price before starting, even if the previous selection was toll-free.
+    fun start(picked: Route?, pickedPrice: String?) {
+        if (TollWarning.shouldAsk(TollWarning.on.value, mode, avoidTolls, picked?.tolls, pickedPrice != null)) {
+            asking = true
+        } else onStartNav()
     }
+    return RouteStarter(
+        active = { if (armed) start(route, price) else onStartNav() },
+        forRoute = { picked, pickedPrice -> start(picked, pickedPrice) },
+    )
 }

@@ -562,7 +562,7 @@
     <string name="map_asr_offer_title">Röstsökning</string>
     <string name="map_asr_offer_body">Ladda ner Vela-rösten för att tala in dina sökningar. Den körs helt på telefonen och laddar inte upp något.</string>
     <string name="nav_precise_title">Exakt plats krävs</string>
-    <string name="nav_precise_body">Navigeringen följer dig via GPS, vilket kräver exakt plats. Just nu känner Vela bara till ditt ungefärliga område.</string>
+    <string name="nav_precise_body">Navigeringen följer dig via GPS, vilket kräver exakt plats. Just nu känner Atlas Map bara till ditt ungefärliga område.</string>
     <string name="nav_precise_allow">Tillåt exakt</string>
     <string name="nav_precise_toast">Navigering kräver exakt plats</string>
     <string name="loc_off_title">Platsen är av</string>
@@ -1036,7 +1036,7 @@
     <string name="settings_speech_preload_hint">Laddar röstsökningsmodellen när Vela öppnas, så att mikrofonen lyssnar direkt. Den använder cirka 300 MB tills två tysta minuter har gått. Av = den laddas när du trycker i sökfältet. På som standard på telefoner med cirka 8 GB minne eller mer.</string>
     <string name="settings_google_free_links">Öppna delade Google Maps-länkar</string>
     <string name="settings_google_free_links_hint">En kort Google Maps-länk (maps.app.goo.gl) säger inte vart den pekar. Med detta på frågar Vela Googles länkförkortare en gång, utan cookies, och öppnar platsen med de öppna källorna. Fullständiga google.com/maps-länkar öppnas utan att fråga. Delade listor behöver fortfarande Google.</string>
-    <string name="place_avoid_not_honored">Dessa rutter kan ändå gå via vägtullar, motorvägar eller färjor: Google gick inte att nå för att runda dem, och den öppna ruttjänsten kan inte. I ett hämtat område undviker Vela dem offline.</string>
+    <string name="place_avoid_not_honored">Dessa rutter kan ändå gå via vägtullar, motorvägar eller färjor: Google gick inte att nå för att runda dem, och den öppna ruttjänsten kan inte. I ett hämtat område undviker Atlas Map dem offline.</string>
     <string name="settings_road_label_inbar">Inuti nedre fältet</string>
     <string name="settings_faster_auto">Ta snabbare rutter automatiskt</string>
     <string name="settings_faster_auto_hint">När en snabbare rutt dyker upp under körning väljs den om du inte svarar inom några sekunder. Stäng av detta så avfärdas ett obesvarat erbjudande i stället. Hur som helst ligger erbjudandet aldrig kvar och väntar på kartan.</string>
@@ -1320,7 +1320,7 @@
     <string name="settings_project_github_button">Vela på GitHub</string>
     <string name="mapvm_rechecking_connection">Kontrollerar anslutningen…</string>
     <string name="mapvm_back_online">Online igen</string>
-    <string name="mapvm_still_offline">Fortfarande offline. Vela märker det så fort anslutningen är tillbaka.</string>
+    <string name="mapvm_still_offline">Fortfarande offline. Atlas Map märker det så fort anslutningen är tillbaka.</string>
     <string name="search_offline_recheck">Offline. Tryck för att kontrollera igen</string>
     <string name="settings_turn_declutter">Förenkla kartan i svängar</string>
     <string name="settings_turn_declutter_hint">Medan kartan vrider sig genom en sväng ligger bara gatunamnen kvar. Platser, skyltar och kameror kommer tillbaka så fort den stannat upp. Håller svängarna mjuka på långsammare telefoner.</string>

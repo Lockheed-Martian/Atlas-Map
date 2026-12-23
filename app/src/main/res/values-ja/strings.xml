@@ -617,7 +617,7 @@
     <string name="map_asr_offer_title">音声検索</string>
     <string name="map_asr_offer_body">Vela 音声をダウンロードすると、話して検索できるようになります。完全に端末上で動作し、何もアップロードしません。</string>
     <string name="nav_precise_title">正確な位置情報が必要です</string>
-    <string name="nav_precise_body">ターンバイターン案内は GPS で現在地を追跡するため、正確な位置情報が必要です。今の Vela はおおよそのエリアしか分かりません。</string>
+    <string name="nav_precise_body">ターンバイターン案内は GPS で現在地を追跡するため、正確な位置情報が必要です。今の Atlas Map はおおよそのエリアしか分かりません。</string>
     <string name="nav_precise_allow">正確な位置情報を許可</string>
     <string name="nav_precise_toast">ターンバイターン案内には正確な位置情報が必要です</string>
     <string name="loc_off_title">位置情報がオフです</string>
@@ -1080,7 +1080,7 @@
     <string name="settings_speech_preload_hint">Vela を開いたときに音声検索のモデルを読み込み、マイクがすぐに聞き取れるようにします。音声のない状態が 2 分続くまで、約 300 MB を使用します。オフの場合は、検索ボックスをタップしたときに読み込みます。メモリが約 8 GB 以上の端末では初期状態でオンです。</string>
     <string name="settings_google_free_links">共有された Google マップのリンクを開く</string>
     <string name="settings_google_free_links_hint">Google マップの短縮リンク（maps.app.goo.gl）だけでは行き先が分かりません。オンにすると、Vela が Cookie なしで Google のリンク短縮サービスに 1 回だけ問い合わせ、オープンなデータでその場所を開きます。google.com/maps の完全なリンクは問い合わせなしで開きます。共有されたリストには引き続き Google が必要です。</string>
-    <string name="place_avoid_not_honored">これらのルートは有料道路、高速道路、フェリーを通る可能性があります。Google に接続できず回避ルートを検索できなかったためで、オープンな経路検索では回避できません。ダウンロード済みのエリアでは、Vela がオフラインで回避します。</string>
+    <string name="place_avoid_not_honored">これらのルートは有料道路、高速道路、フェリーを通る可能性があります。Google に接続できず回避ルートを検索できなかったためで、オープンな経路検索では回避できません。ダウンロード済みのエリアでは、Atlas Map がオフラインで回避します。</string>
     <string name="settings_road_label_inbar">下部バーの中</string>
     <string name="settings_faster_auto">より速いルートに自動で切り替える</string>
     <string name="settings_faster_auto_hint">走行中により速いルートが見つかったとき、数秒以内に応答しなければそのルートに切り替えます。オフにすると、応答しなかった提案は取り消されます。どちらの場合も、提案が地図上に残り続けることはありません。</string>
@@ -1357,7 +1357,7 @@
     <string name="settings_project_github_button">GitHubのVela</string>
     <string name="mapvm_rechecking_connection">接続を確認しています…</string>
     <string name="mapvm_back_online">オンラインに戻りました</string>
-    <string name="mapvm_still_offline">まだオフラインです。接続が戻りしだい、Vela が自動で検知します。</string>
+    <string name="mapvm_still_offline">まだオフラインです。接続が戻りしだい、Atlas Map が自動で検知します。</string>
     <string name="search_offline_recheck">オフラインです。タップして再確認</string>
     <string name="settings_turn_declutter">曲がるときは地図を簡略化</string>
     <string name="settings_turn_declutter_hint">曲がり角で地図が回転している間は、道路名だけを表示します。回転が落ち着くと、場所、標識、カメラがすぐに戻ります。処理の遅い端末でも曲がり角の動きが滑らかになります。</string>

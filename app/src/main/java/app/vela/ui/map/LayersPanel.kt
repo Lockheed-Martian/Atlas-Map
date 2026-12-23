@@ -1,5 +1,7 @@
 package app.vela.ui.map
 
+import androidx.compose.ui.draw.alpha
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -142,37 +144,11 @@ private class Tile(
 internal fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val firstTile = rememberDpadAutoFocus()
-    val satellite = SatelliteLayer.on.value
-    val look = MapLook.style.value
-    val placesSource = MapPoiPrefs.placesSource.value
+    val googleFree = GoogleFree.on.value
+    val placesSource = MapPoiPrefs.effectiveSource
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 16.dp)) {
-        // Map type is one choice: a look, or satellite over it. Picking a look while satellite is
-        // on turns satellite off, which is what choosing a map type means; the satellite tile
-        // itself toggles, so a second press returns to the look.
         GroupTitle(stringResource(R.string.map_layers_type))
-        TileRows(
-            MapStyle.entries.mapIndexed { i, s ->
-                Tile(
-                    label = stringResource(lookLabel(s)),
-                    on = !satellite && look == s,
-                    focus = firstTile.takeIf { i == 0 },
-                    onClick = {
-                        if (look != s) MapLook.set(ctx, s)
-                        if (satellite) {
-                            SatelliteLayer.set(ctx, false)
-                            vm.onSatelliteToggled()
-                        }
-                    },
-                ) { LookSwatch(s) }
-            } + Tile(
-                label = stringResource(R.string.map_layers_satellite),
-                on = satellite,
-                onClick = {
-                    SatelliteLayer.set(ctx, !satellite)
-                    vm.onSatelliteToggled()
-                },
-            ) { SatelliteSwatch() },
-        )
+        MapTypeTiles(firstTile) { vm.onSatelliteToggled() }
         GroupTitle(stringResource(R.string.map_layers_details))
         SettingsGroup {
             LayerToggle(Sym.Traffic, stringResource(R.string.map_layers_traffic), Traffic.on.value) { Traffic.set(ctx, !Traffic.on.value) }
@@ -195,11 +171,16 @@ internal fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
                 if (index > 0) GroupDivider(52.dp)
                 val chosen = placesSource == id
                 LayerRow(glyph, stringResource(label), Modifier.semantics { selected = chosen; role = Role.RadioButton },
-                    onClick = { MapPoiPrefs.setPlacesSource(ctx, id) }) {
+                    enabled = !googleFree || id == MapPoiPrefs.SOURCE_OPEN,
+                    onClick = { if (!googleFree) MapPoiPrefs.setPlacesSource(ctx, id) }) {
                     if (chosen) Icon(Sym.Check, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
                 }
             }
             GroupDivider(52.dp)
+            if (googleFree) {
+                Text(stringResource(R.string.settings_places_source_no_google), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+            }
             LayerToggle(Sym.Shield, stringResource(R.string.settings_google_free), GoogleFree.on.value) {
                 GoogleFree.set(ctx, !GoogleFree.on.value)
             }
@@ -215,12 +196,57 @@ internal fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
     }
 }
 
+
+@Composable
+private fun MapTypeTiles(firstTile: FocusRequester?, onSatellite: () -> Unit) {
+    val ctx = LocalContext.current
+    val satellite = SatelliteLayer.on.value
+    val look = MapLook.style.value
+    TileRows(
+        MapStyle.entries.mapIndexed { i, s ->
+            Tile(
+                label = stringResource(lookLabel(s)),
+                on = !satellite && look == s,
+                focus = firstTile.takeIf { i == 0 },
+                onClick = {
+                    if (look != s) MapLook.set(ctx, s)
+                    if (satellite) {
+                        SatelliteLayer.set(ctx, false)
+                        onSatellite()
+                    }
+                },
+            ) { LookSwatch(s) }
+        } + Tile(
+            label = stringResource(R.string.map_layers_satellite),
+            on = satellite,
+            onClick = {
+                SatelliteLayer.set(ctx, !satellite)
+                onSatellite()
+            },
+        ) { SatelliteSwatch() },
+    )
+}
+
+@Composable
+internal fun DriveLayerTiles(onSatellite: () -> Unit) {
+    val ctx = LocalContext.current
+    MapTypeTiles(null, onSatellite)
+    LayerToggle(Sym.Traffic, stringResource(R.string.map_layers_traffic), Traffic.on.value) {
+        Traffic.set(ctx, !Traffic.on.value)
+    }
+}
+
+@Composable
+internal fun SwitchRow(text: String, checked: Boolean, onToggle: (Boolean) -> Unit) {
+    LayerToggle(Sym.DirectionsCar, text, checked) { onToggle(!checked) }
+}
+
 @Composable
 private fun LayerRow(
     icon: ImageVector, text: String, modifier: Modifier = Modifier,
-    onClick: () -> Unit, accessory: @Composable () -> Unit = {},
+    enabled: Boolean = true, onClick: () -> Unit, accessory: @Composable () -> Unit = {},
 ) {
-    Row(modifier.fillMaxWidth().dpadHighlight(RoundedCornerShape(12.dp)).dpadClickable(onClick = onClick)
+    Row(modifier.fillMaxWidth().alpha(if (enabled) 1f else .46f).dpadHighlight(RoundedCornerShape(12.dp)).dpadClickable(enabled = enabled, onClick = onClick)
         .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
@@ -237,7 +263,7 @@ private fun LayerToggle(icon: ImageVector, text: String, checked: Boolean, onTog
         onClick = onToggle) { SettingsSwitch(checked) }
 }
 
-private fun lookLabel(look: MapStyle): Int = when (look) {
+internal fun lookLabel(look: MapStyle): Int = when (look) {
     MapStyle.LIBERTY -> R.string.settings_map_look_liberty
     MapStyle.BRIGHT -> R.string.settings_map_look_bright
     MapStyle.POSITRON -> R.string.settings_map_look_positron

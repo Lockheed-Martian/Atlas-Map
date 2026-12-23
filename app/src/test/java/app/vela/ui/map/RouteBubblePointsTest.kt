@@ -1,6 +1,8 @@
 package app.vela.ui.map
 
 import app.vela.core.model.LatLng
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -27,5 +29,20 @@ class RouteBubblePointsTest {
         val r = line(38.54 to -121.74, 38.50 to -121.50)
         assertTrue(RouteBubblePoints.of(listOf(r)).single() != null)
         assertTrue(RouteBubblePoints.of(listOf(r, r)).all { it != null })
+    }
+
+    @Test
+    fun `only detailed route bubbles expand the camera to contain all detours`() {
+        val start = LatLng(38.5, -121.7)
+        val end = LatLng(38.5, -121.5)
+        val north = LatLng(38.6, -121.4)
+        val south = LatLng(38.3, -121.8)
+        val detours = listOf(1 to listOf(start, north, end), 2 to listOf(start, south, end))
+        val compact = RouteBubble(1, north, "6 min", selected = false)
+        val detailed = compact.copy(sub = "0.8 mi")
+        assertNull(RouteBubblePoints.comparisonBounds(emptyList(), detours))
+        assertNull(RouteBubblePoints.comparisonBounds(listOf(compact), detours))
+        assertNull(RouteBubblePoints.comparisonBounds(listOf(detailed), emptyList()))
+        assertEquals(south to north, RouteBubblePoints.comparisonBounds(listOf(detailed), detours))
     }
 }

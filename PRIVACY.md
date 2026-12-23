@@ -8,10 +8,11 @@ You can use Atlas Map without creating an account. Saved places, history and set
 | Search and autocomplete | Search text as you type, the area in view and, when relevant, a location used for nearby results. |
 | Directions | A starting point, destination and any stops. Traffic updates can send new requests during a trip. |
 | Place details and Street View | A place identifier, coordinates or the panorama and image tiles you open. |
+| Network checks and map updates | Atlas can request configuration and map resources from GitHub. Tapping the offline globe checks whether the connection has returned. |
 | Offline downloads | The regions and files you choose to download. |
 
 Google can provide search, place information, directions and Street View. Your choices in the app affect which providers it contacts. You can switch on **Use Atlas Map without Google** under **Settings → Privacy**. Check **Open shared Google Maps links** there as well if you want to prevent lookups of short links. Other map, routing and download services may still receive requests. An offline map download alone doesn’t turn off online features.
 
-Atlas uses the Vela provider code. See [Vela’s provider-by-provider description](https://github.com/PimpinPumpkin/Vela/blob/003af1046718c2df3df5a7e9ed2b0a998522e850/PRIVACY.md) for more detail. Vela’s app update instructions apply to Vela. Atlas APK updates come from [this repository](https://github.com/Lockheed-Martian/Atlas-Map/releases).
+Atlas uses the Vela provider code. See [Vela’s provider-by-provider description](https://github.com/PimpinPumpkin/Vela/blob/v0.5.3476/PRIVACY.md) for more detail. Vela’s app update instructions apply to Vela. Atlas APK updates come from [this repository](https://github.com/Lockheed-Martian/Atlas-Map/releases).
 
 Issue reports are public. Before attaching a screenshot or log, remove addresses, coordinates, saved places, license plates and anything else you wouldn’t want posted on GitHub.

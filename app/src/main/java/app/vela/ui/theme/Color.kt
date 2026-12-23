@@ -8,7 +8,9 @@ internal val AtlasBlueNight = Color(0xFF98CBFF)
 
 internal object AtlasControls {
     val direction = Color(0xFF005EC9)
-    val go = Color(0xFF107338)
+    val go = Color(0xFF008342)
+    val end = Color(0xFFD92836)
+    fun turnPanel(dark: Boolean) = if (dark) Color(0xFF181A20) else Color(0xFF25272C)
     val previewScrim = Color(0xAE000000)
 
     fun secondary(dark: Boolean) = if (dark) Color(0xFF394456) else Color(0xFFE1EAF8)

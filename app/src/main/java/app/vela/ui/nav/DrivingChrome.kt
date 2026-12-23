@@ -7,21 +7,17 @@ import android.content.pm.PackageManager
 import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,20 +37,20 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import app.vela.R
 import app.vela.ui.Clock24
 import app.vela.ui.FollowMe
-import app.vela.ui.SheetPalette
 import app.vela.ui.dpadHighlight
 import app.vela.ui.formatClock
 import app.vela.ui.icons.Sym
+import app.vela.ui.map.LocationPointer
 import app.vela.ui.map.MapUiState
 import app.vela.ui.map.MapViewModel
 import app.vela.ui.map.NAV_FAB_EDGE_DP
@@ -63,7 +59,8 @@ import app.vela.ui.map.coversMap
 import app.vela.ui.map.landscapeColumn
 import app.vela.ui.map.popIn
 import app.vela.ui.map.sidePanelWidth
-import app.vela.ui.theme.isAppInAmoled
+import app.vela.ui.map.usesMapSidebar
+import app.vela.ui.theme.AtlasGlassCard
 import kotlin.math.roundToInt
 
 /**
@@ -105,12 +102,9 @@ internal fun BoxScope.DrivingChrome(state: MapUiState, vm: MapViewModel) {
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000 - System.currentTimeMillis() % 60_000 + 20); clockTick++ } }
 
     if (!SearchGates.drivingChromeLive.value) return
-    val cfg = LocalConfiguration.current
-    val landscape = cfg.screenWidthDp > cfg.screenHeightDp
+    val landscape = usesMapSidebar(LocalConfiguration.current)
     val look = navBarLook()
-    val amoled = isAppInAmoled()
     val density = LocalDensity.current
-    val rootView = LocalView.current
     DisposableEffect(Unit) {
         onDispose { DrivingBar.heightPx.intValue = 0; DrivingBar.rightPx.intValue = 0 }
     }
@@ -133,49 +127,48 @@ internal fun BoxScope.DrivingChrome(state: MapUiState, vm: MapViewModel) {
 
     val clock = remember(clockTick, Clock24.on.value) { formatClock(System.currentTimeMillis()) }
 
-    // The bar: the drive's card, flush on the bottom edge in portrait, in the left column in
-    // landscape, with the way out where End sits during a drive.
-    Card(
+    // The bar floats over the map in the same column as turn-by-turn guidance.
+    val bottomGap = 10.dp
+    AtlasGlassCard(
         shape = navBarShape(),
-        border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = look.bg, contentColor = look.ink),
+        contentColor = look.ink,
         modifier = Modifier
             .align(if (landscape) Alignment.BottomStart else Alignment.BottomCenter)
             .landscapeColumn(landscape, sidePanelWidth())
-            .then(if (landscape) Modifier.padding(start = DRIVING_LAND_EDGE_DP, end = 16.dp) else Modifier)
+            .navigationBarsPadding()
+            .padding(start = if (landscape) DRIVING_LAND_EDGE_DP else 12.dp, end = 12.dp, bottom = bottomGap)
             .fillMaxWidth()
             .coversMap() // docs/dpad.md, map keys
             .onGloballyPositioned {
-                // The card holds the system bar's space itself; what sits above the bar wants the
-                // height above that.
-                val inset = ViewCompat.getRootWindowInsets(rootView)?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
-                DrivingBar.heightPx.intValue = (it.size.height - inset).coerceAtLeast(1)
+                // The inset is already outside this measurement. The speed and voice controls
+                // add their own navigationBarsPadding, so include only the card and bottom gap.
+                DrivingBar.heightPx.intValue = it.size.height + with(density) { bottomGap.roundToPx() }
                 DrivingBar.rightPx.intValue = it.boundsInWindow().right.roundToInt()
             },
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            NavBarButton(onClick = vm::leaveDrivingMode, end = true) {
-                Icon(Sym.Close, contentDescription = stringResource(R.string.driving_mode_leave), modifier = Modifier.size(30.dp))
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Sym.DirectionsCar, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    clock,
+                    style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+                    fontWeight = FontWeight.Bold,
+                    color = look.ink,
+                )
                 Text(
                     stringResource(R.string.driving_mode),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = look.ink,
-                    maxLines = 1,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = look.dim, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
-                Text(clock, style = MaterialTheme.typography.labelLarge, color = look.dim, maxLines = 1)
             }
-            // The width of the button on the left, so the title sits centered on the bar.
-            Spacer(Modifier.size(60.dp))
+            NavBarButton(onClick = vm::leaveDrivingMode, end = true) {
+                Icon(Sym.Close, contentDescription = stringResource(R.string.driving_mode_leave), modifier = Modifier.size(24.dp))
+            }
         }
-        if (navBarFlush()) Spacer(Modifier.navigationBarsPadding())
     }
 
     // The right-edge column, where the drive keeps its buttons: locate, then the voice.
@@ -190,7 +183,8 @@ internal fun BoxScope.DrivingChrome(state: MapUiState, vm: MapViewModel) {
             .popIn(),
     ) {
         NavFab(onClick = locate, modifier = Modifier.dpadHighlight(CircleShape)) {
-            Icon(Sym.MyLocation, contentDescription = stringResource(R.string.mapscreen_center_on_my_location))
+            val label = stringResource(R.string.mapscreen_center_on_my_location)
+            LocationPointer(Modifier.semantics { contentDescription = label })
         }
         NavVoiceButton(muted = state.voiceMuted, onVoice = vm::setVoiceMode)
     }

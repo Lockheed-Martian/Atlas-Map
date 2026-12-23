@@ -617,7 +617,7 @@
     <string name="map_asr_offer_title">語音搜尋</string>
     <string name="map_asr_offer_body">下載 Vela 語音，用說的就能搜尋。它完全在你的手機上執行，不會上傳任何內容。</string>
     <string name="nav_precise_title">需要精確位置</string>
-    <string name="nav_precise_body">導航會透過 GPS 跟著你移動，因此需要精確位置。目前 Vela 只知道你的概略區域。</string>
+    <string name="nav_precise_body">導航會透過 GPS 跟著你移動，因此需要精確位置。目前 Atlas Map 只知道你的概略區域。</string>
     <string name="nav_precise_allow">允許精確位置</string>
     <string name="nav_precise_toast">導航需要精確位置</string>
     <string name="loc_off_title">位置資訊已關閉</string>
@@ -1080,7 +1080,7 @@
     <string name="settings_speech_preload_hint">在開啟 Vela 時載入語音搜尋模型，讓麥克風立刻就能聆聽。在連續兩分鐘沒有聲音之前，會占用約 300 MB 記憶體。關閉時，會在你點按搜尋框時才載入。記憶體約 8 GB 以上的手機預設開啟。</string>
     <string name="settings_google_free_links">開啟分享的 Google 地圖連結</string>
     <string name="settings_google_free_links_hint">Google 地圖短網址（maps.app.goo.gl）本身看不出指向哪裡。開啟後，Vela 會在不帶 Cookie 的情況下向 Google 的短網址服務查詢一次，再用開放資料來源開啟該地點。完整的 google.com/maps 連結不需查詢就能開啟。分享的清單仍需要 Google。</string>
-    <string name="place_avoid_not_honored">這些路線仍可能經過收費路段、高速公路或渡輪：無法連上 Google 來避開它們，而開放路線規劃服務做不到。在已下載的區域內，Vela 可以離線避開。</string>
+    <string name="place_avoid_not_honored">這些路線仍可能經過收費路段、高速公路或渡輪：無法連上 Google 來避開它們，而開放路線規劃服務做不到。在已下載的區域內，Atlas Map 可以離線避開。</string>
     <string name="settings_road_label_inbar">底部列內</string>
     <string name="settings_faster_auto">自動改走更快的路線</string>
     <string name="settings_faster_auto_hint">行車途中出現更快的路線時，如果你幾秒內沒有回應，就會自動改走。關閉後，沒有回應的提示會直接略過。無論哪一種，提示都不會一直停留在地圖上等待。</string>
@@ -1357,7 +1357,7 @@
     <string name="settings_project_github_button">GitHub 上的 Vela</string>
     <string name="mapvm_rechecking_connection">正在檢查連線…</string>
     <string name="mapvm_back_online">已恢復連線</string>
-    <string name="mapvm_still_offline">仍然離線。連線一恢復，Vela 就會立刻察覺。</string>
+    <string name="mapvm_still_offline">仍然離線。連線一恢復，Atlas Map 就會立刻察覺。</string>
     <string name="search_offline_recheck">離線。點按即可重新檢查</string>
     <string name="settings_turn_declutter">轉彎時簡化地圖</string>
     <string name="settings_turn_declutter_hint">地圖在轉彎中旋轉時，只保留街道名稱。地圖一穩定下來，地點、標誌和攝影機就會重新顯示。可讓較慢的手機轉彎時保持流暢。</string>

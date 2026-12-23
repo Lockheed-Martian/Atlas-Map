@@ -11,6 +11,8 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 
@@ -19,6 +21,9 @@ private val AtlasShapes = Shapes(
     medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(24.dp),
     extraLarge = RoundedCornerShape(30.dp),
 )
+
+// All map overlays share the same platform listener, even during screen transitions.
+internal val LocalAtlasHighContrast = compositionLocalOf { false }
 
 private val LightColors = lightColorScheme(
     background = Color(0xFFF2F2F7), onBackground = Color(0xFF1C1C1E),
@@ -114,7 +119,9 @@ fun VelaTheme(
         onSurfaceVariant = colorScheme.onSurface, outline = colorScheme.onSurface,
         outlineVariant = colorScheme.outline,
     ) else colorScheme
-    MaterialTheme(colorScheme = accessibleColors, typography = typography, shapes = AtlasShapes, content = content)
+    CompositionLocalProvider(LocalAtlasHighContrast provides contrast) {
+        MaterialTheme(colorScheme = accessibleColors, typography = typography, shapes = AtlasShapes, content = content)
+    }
 }
 
 /** True only while the wallpaper's colors are really in use: the setting is on AND the phone's

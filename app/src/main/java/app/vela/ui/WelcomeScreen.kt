@@ -3,6 +3,9 @@ package app.vela.ui
 import app.vela.ui.icons.Sym
 import app.vela.ui.icons.SymOutlined
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,20 +20,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.background
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,24 +46,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.vela.R
-import app.vela.ui.rememberDpadFirstDevice
-import app.vela.ui.dpadHighlight
 
-/** First run: what Vela is, then the one choice that decides what leaves the phone. Nothing
+/** First run: what Atlas Map is, then the one choice that decides what leaves the phone. Nothing
  *  behind this screen is composed until both are done, so no request is made before the answer. */
 @Composable
 fun WelcomeScreen(vm: app.vela.ui.map.MapViewModel, onGetStarted: () -> Unit) {
@@ -124,16 +119,30 @@ private fun GoogleUsesPage(vm: app.vela.ui.map.MapViewModel, onBack: () -> Unit,
     }
 }
 
-/** What Vela is and why, then a single Get-started button. */
+/** Pair the setup background with its foreground, including headings without explicit colors.
+ * Measure inside the system insets so a full page never scrolls just because of the status bar. */
+@Composable
+private fun WelcomePage(scroll: ScrollState, content: @Composable () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+    ) {
+        Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.Center) {
+            Column(
+                Modifier.widthIn(max = 540.dp).fillMaxSize()
+                    .verticalScroll(scroll)
+                    .padding(horizontal = 28.dp, vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) { content() }
+        }
+    }
+}
+
 @Composable
 private fun WelcomeIntro(onNext: () -> Unit) {
-    // Scrollable so the Get-started button is always reachable — on a small D-pad screen
-    // (e.g. 480×640 keypad phone) the fixed layout pushed the button off the bottom with no
-    // way to scroll to it, so a D-pad user couldn't SEE it (it was focusable-when-clipped,
-    // but invisible — docs/dpad.md). heightIn(min = screen height) keeps the weight spacers
-    // centring the content on tall screens; on short ones the column grows and scrolls.
     val scroll = rememberScrollState()
-    val minH = LocalConfiguration.current.screenHeightDp.dp
     // D-pad-first (docs/dpad.md): reveal the Get-started button (below the fold on a tiny screen)
     // so it can hold focus + be seen on open. scrollTo(maxValue) is a no-op on a normal phone
     // where it already fits (maxValue 0). No-op under touch.
@@ -144,46 +153,41 @@ private fun WelcomeIntro(onNext: () -> Unit) {
             kotlinx.coroutines.delay(50)
         }
     }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier
-                .widthIn(max = 540.dp).fillMaxSize()
-                .windowInsetsPadding(WindowInsets.systemBars)
-                .verticalScroll(scroll)
-                .heightIn(min = minH)
-                .padding(horizontal = 28.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.height(24.dp))
-            VelaMark(76.dp)
-            Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                stringResource(R.string.welcome_tagline),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(40.dp))
-            WelcomeFeature(
-                SymOutlined.VisibilityOff,
-                stringResource(R.string.welcome_feature_no_tracking_title),
-                stringResource(R.string.welcome_feature_private_body),
-            )
-            WelcomeFeature(
-                SymOutlined.Place,
-                stringResource(R.string.welcome_feature_places_title),
-                stringResource(R.string.welcome_feature_places_body),
-            )
-            WelcomeFeature(
-                SymOutlined.Favorite,
-                stringResource(R.string.welcome_feature_open_source_title),
-                stringResource(R.string.welcome_feature_open_source_body),
-            )
-            Spacer(Modifier.height(40.dp))
-            WelcomeButton(stringResource(R.string.welcome_get_started), onGetStarted = onNext)
-            Spacer(Modifier.height(8.dp))
-        }
+    WelcomePage(scroll) {
+        AtlasMark(76.dp)
+        Spacer(Modifier.height(16.dp))
+        Text(
+            stringResource(R.string.app_name),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.welcome_tagline),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(40.dp))
+        WelcomeFeature(
+            SymOutlined.VisibilityOff,
+            stringResource(R.string.welcome_feature_no_tracking_title),
+            stringResource(R.string.welcome_feature_private_body),
+        )
+        WelcomeFeature(
+            SymOutlined.Place,
+            stringResource(R.string.welcome_feature_places_title),
+            stringResource(R.string.welcome_feature_places_body),
+        )
+        WelcomeFeature(
+            SymOutlined.Favorite,
+            stringResource(R.string.welcome_feature_open_source_title),
+            stringResource(R.string.welcome_feature_open_source_body),
+        )
+        Spacer(Modifier.height(40.dp))
+        WelcomeButton(stringResource(R.string.welcome_get_started), onGetStarted = onNext)
     }
 }
 
@@ -207,63 +211,52 @@ private fun GoogleChoice(
 ) {
     var useGoogle by rememberSaveable { mutableStateOf(true) }
     val scroll = rememberScrollState()
-    val minH = LocalConfiguration.current.screenHeightDp.dp
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier
-                .widthIn(max = 540.dp).fillMaxSize()
-                .windowInsetsPadding(WindowInsets.systemBars)
-                .verticalScroll(scroll)
-                .heightIn(min = minH)
-                .padding(horizontal = 28.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.height(24.dp))
-            VelaMark(56.dp)
-            Spacer(Modifier.height(20.dp))
-            Text(
-                stringResource(R.string.welcome_google_title),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                stringResource(R.string.welcome_google_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-            Spacer(Modifier.height(28.dp))
-            ChoiceCard(
-                selected = useGoogle,
-                title = stringResource(R.string.welcome_google_on_title),
-                gives = stringResource(R.string.welcome_google_on_gives),
-                sends = stringResource(R.string.welcome_google_on_sends),
-                onClick = { useGoogle = true },
-            )
-            Spacer(Modifier.height(12.dp))
-            ChoiceCard(
-                selected = !useGoogle,
-                title = stringResource(R.string.welcome_google_off_title),
-                gives = stringResource(R.string.welcome_google_off_gives),
-                sends = stringResource(R.string.welcome_google_off_sends),
-                onClick = { useGoogle = false },
-            )
-            Spacer(Modifier.height(20.dp)) // wider than between the two answers above: this is another question
-            CameraChoices(avoidCameras, warnCameras, onAvoidCameras, onWarnCameras)
-            Spacer(Modifier.height(12.dp))
-            TripChoices(saveTrips, clearTrips, onSaveTrips, onClearTrips)
-            Spacer(Modifier.height(24.dp))
-            WelcomeButton(stringResource(R.string.welcome_continue)) { onContinue(useGoogle) }
-            // Only with Google on: with it off there is nothing left to choose.
-            if (useGoogle) {
-                Spacer(Modifier.height(4.dp))
-                androidx.compose.material3.TextButton(
-                    onClick = onCustomize,
-                    modifier = Modifier.dpadHighlight(RoundedCornerShape(24.dp)),
-                ) { Text(stringResource(R.string.welcome_google_customize)) }
-            }
-            Spacer(Modifier.height(8.dp))
+    WelcomePage(scroll) {
+        AtlasMark(56.dp)
+        Spacer(Modifier.height(20.dp))
+        Text(
+            stringResource(R.string.welcome_google_title),
+            modifier = Modifier.semantics { heading() },
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.welcome_google_intro),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(28.dp))
+        ChoiceCard(
+            selected = useGoogle,
+            title = stringResource(R.string.welcome_google_on_title),
+            gives = stringResource(R.string.welcome_google_on_gives),
+            sends = stringResource(R.string.welcome_google_on_sends),
+            onClick = { useGoogle = true },
+        )
+        Spacer(Modifier.height(12.dp))
+        ChoiceCard(
+            selected = !useGoogle,
+            title = stringResource(R.string.welcome_google_off_title),
+            gives = stringResource(R.string.welcome_google_off_gives),
+            sends = stringResource(R.string.welcome_google_off_sends),
+            onClick = { useGoogle = false },
+        )
+        Spacer(Modifier.height(20.dp)) // wider than between the two answers above: this is another question
+        CameraChoices(avoidCameras, warnCameras, onAvoidCameras, onWarnCameras)
+        Spacer(Modifier.height(12.dp))
+        TripChoices(saveTrips, clearTrips, onSaveTrips, onClearTrips)
+        Spacer(Modifier.height(24.dp))
+        WelcomeButton(stringResource(R.string.welcome_continue)) { onContinue(useGoogle) }
+        // Only with Google on: with it off there is nothing left to choose.
+        if (useGoogle) {
+            Spacer(Modifier.height(4.dp))
+            androidx.compose.material3.TextButton(
+                onClick = onCustomize,
+                modifier = Modifier.dpadHighlight(RoundedCornerShape(24.dp)),
+            ) { Text(stringResource(R.string.welcome_google_customize)) }
         }
     }
 }
@@ -279,7 +272,6 @@ private fun CameraChoices(avoid: Boolean, warn: Boolean, onAvoid: (Boolean) -> U
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
-        
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 6.dp)) {
@@ -313,7 +305,6 @@ private fun TripChoices(save: Boolean, clear: Boolean, onSave: (Boolean) -> Unit
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
-        
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 6.dp)) {
@@ -341,6 +332,7 @@ private fun CameraSwitch(label: String, checked: Boolean, onChange: (Boolean) ->
             .dpadHighlight(shape)
             .clip(shape)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .heightIn(min = 48.dp)
             .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -391,34 +383,18 @@ private fun ChoiceCard(selected: Boolean, title: String, gives: String, sends: S
     }
 }
 
-/** The Vela mark as the launcher draws it: the two-tone sail on the brand gradient. The launcher
- *  foreground keeps its art inside the adaptive icon's safe zone, so it is drawn 1.5 times the
- *  box and clipped. */
+/** Show both Atlas launcher layers in the same 72 dp viewport as the adaptive icon.
+ * The outer 18 dp on each side of the 108 dp artwork is launcher motion padding. */
 @Composable
-private fun VelaMark(size: androidx.compose.ui.unit.Dp) {
-    Box(
-        Modifier
-            .size(size)
-            .clip(RoundedCornerShape(percent = 27))
-            .background(
-                androidx.compose.ui.graphics.Brush.linearGradient(
-                    listOf(androidx.compose.ui.graphics.Color(0xFF004787), androidx.compose.ui.graphics.Color(0xFF1889EE)),
-                ),
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = null,
-            modifier = Modifier.size(size),
-        )
+private fun AtlasMark(size: Dp) {
+    Box(Modifier.size(size).clip(RoundedCornerShape(percent = 23)), contentAlignment = Alignment.Center) {
+        val layer = Modifier.requiredSize(size * (108f / 72f))
+        Image(painterResource(R.drawable.ic_launcher_background), contentDescription = null, modifier = layer)
+        Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = layer)
     }
 }
 
-/** The filled primary button of a first-run page, which takes focus on a D-pad device. A Material
- *  `Button` would not take requestFocus here (its nested focusable is not reachable, the same as
- *  dialog buttons), so this is a directly `.focusable()` box with OK via `.onKeyEvent` and touch
- *  via `pointerInput`, styled like the filled Button it replaces. */
+/** Keep the focus requester directly on the clickable node so a D-pad can activate it. */
 @Composable
 private fun WelcomeButton(label: String, autoFocus: Boolean = true, onGetStarted: () -> Unit) {
     val fr = remember { FocusRequester() }
@@ -432,26 +408,20 @@ private fun WelcomeButton(label: String, autoFocus: Boolean = true, onGetStarted
     Box(
         Modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .heightIn(min = 52.dp)
             .focusRequester(fr)
             .dpadHighlight(RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.primary)
-            .onKeyEvent { ev ->
-                if ((ev.key == Key.DirectionCenter || ev.key == Key.Enter) && ev.type == KeyEventType.KeyUp) {
-                    onGetStarted(); true
-                } else {
-                    false
-                }
-            }
-            .focusable()
-            .pointerInput(Unit) { detectTapGestures { onGetStarted() } },
+            .clickable(role = Role.Button, onClick = onGetStarted)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onPrimary,
+            textAlign = TextAlign.Center,
         )
     }
 }

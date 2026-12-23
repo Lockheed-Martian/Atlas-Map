@@ -2,7 +2,7 @@ package app.vela.ui.map
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +17,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import app.vela.R
 import app.vela.ui.dpadHighlight
 import app.vela.ui.theme.AtlasGlass
+import app.vela.ui.theme.atlasPanelShadow
 import kotlin.math.abs
 
 /** The same text field stays mounted while this container moves between its detents. */
@@ -67,7 +67,11 @@ internal fun AtlasSearchSheet(
         var peek by remember { mutableStateOf(120.dp) }
         var dragHeight by remember { mutableStateOf<Dp?>(null) }
         val target = if (!expanded) peek else if (tall || focused) tallHeight else regularHeight
-        val animated by animateDpAsState(dragHeight ?: target, if (dragHeight == null) tween(210) else snap(), label = "Search sheet height")
+        val animated by animateDpAsState(
+            targetValue = dragHeight ?: target,
+            animationSpec = if (dragHeight == null) spring(dampingRatio = 1f, stiffness = 650f) else snap(),
+            label = "Search sheet height",
+        )
         val close by rememberUpdatedState(onCollapse)
         val open by rememberUpdatedState(onExpand)
         val active by rememberUpdatedState(expanded)
@@ -86,7 +90,7 @@ internal fun AtlasSearchSheet(
                     panel -> Modifier.padding(horizontal = 8.dp, vertical = margin).fillMaxWidth()
                     else -> Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
                 })
-                .then(if (panel) edge.clip(shape).coversMap() else Modifier)
+                .then(if (panel) edge.atlasPanelShadow(shape).coversMap() else Modifier)
                 .then(if (panel) Modifier.pointerInput(Unit) {
                     // Wait for the dominant axis before taking the gesture: sideways swipes stay
                     // with the category carousel. An expanded card leaves its list free to scroll.
@@ -144,9 +148,10 @@ internal fun AtlasSearchSheet(
                 .padding(bottom = if (panel && expanded) 14.dp else 0.dp)) {
                 if (panel) {
                     val label = stringResource(if (expanded) R.string.atlas_collapse_menu else R.string.atlas_expand_menu)
-                    AtlasSheetHandle(Modifier.fillMaxWidth().height(30.dp), label) {
+                    AtlasSheetHandle(Modifier.fillMaxWidth().height(36.dp), label) {
                         if (expanded) close() else open()
                     }
+                    Spacer(Modifier.height(6.dp))
                 }
                 content()
                 if (panel && !expanded) Spacer(Modifier.height(8.dp))
@@ -165,6 +170,11 @@ internal fun AtlasSheetHandle(
 ) {
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
+    val gripWidth by animateDpAsState(
+        if (pressed) 43.dp else 36.dp,
+        animationSpec = spring(dampingRatio = .9f, stiffness = 980f),
+        label = "Sheet grip",
+    )
     Box(
         modifier.dpadHighlight(CircleShape)
             .semantics { if (label != null) contentDescription = label }
@@ -175,8 +185,8 @@ internal fun AtlasSheetHandle(
         contentAlignment = Alignment.Center,
     ) {
         Spacer(
-            Modifier.width(if (pressed) 42.dp else 36.dp).height(5.dp)
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = if (pressed) .52f else .28f), CircleShape),
+            Modifier.width(gripWidth).height(5.dp)
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = if (pressed) .62f else .32f), CircleShape),
         )
     }
 }

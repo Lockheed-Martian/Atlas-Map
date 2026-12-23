@@ -1028,7 +1028,7 @@
     <string name="settings_voice_volume_louder">Lebih keras</string>
     <string name="settings_voice_volume_loudest">Paling keras</string>
     <string name="settings_voice_volume_hint">Seberapa keras petunjuk arah lisan diputar melebihi media Anda. Tingkat yang lebih keras berlaku untuk suara Vela; suara sistem hanya dapat dibuat lebih pelan.</string>
-    <string name="place_avoid_not_honored">Rute ini mungkin masih menggunakan jalan tol, jalan bebas hambatan, atau feri: Google tidak dapat dihubungi untuk menghindari hal tersebut, dan open router juga tidak dapat melakukannya. Di area yang diunduh, Vela menghindarinya secara offline.</string>
+    <string name="place_avoid_not_honored">Rute ini mungkin masih menggunakan jalan tol, jalan bebas hambatan, atau feri: Google tidak dapat dihubungi untuk menghindari hal tersebut, dan open router juga tidak dapat melakukannya. Di area yang diunduh, Atlas Map menghindarinya secara offline.</string>
     <string name="settings_lists_export_hint">Cadangkan daftar Anda ke file, atau pulihkan di perangkat lain. Impor juga dapat mengambil daftar dari folder Tersimpan Google Takeout (satu CSV per daftar); setiap tempat di dalamnya akan dicari, sehingga memerlukan koneksi.</string>
     <string name="settings_lists_imported">Mengimpor %1$d daftar</string>
     <string name="settings_takeout_list_default">Daftar diimpor</string>
@@ -1105,7 +1105,7 @@
     <string name="voice_cmd_eta">Waktu kedatangan, saat berkendara</string>
     <string name="voice_cmd_hint">Perintah ini berfungsi jika diucapkan atau diketik ke kolom penelusuran, dalam bahasa aplikasi atau bahasa Inggris. Perintah lainnya akan berjalan sebagai penelusuran normal.</string>
     <string name="nav_precise_title">Lokasi akurat diperlukan</string>
-    <string name="nav_precise_body">Navigasi belokan demi belokan melacak Anda menggunakan GPS, yang memerlukan lokasi akurat. Saat ini Vela hanya mengetahui area kasar Anda.</string>
+    <string name="nav_precise_body">Navigasi belokan demi belokan melacak Anda menggunakan GPS, yang memerlukan lokasi akurat. Saat ini Atlas Map hanya mengetahui area kasar Anda.</string>
     <string name="nav_precise_allow">Izinkan akurat</string>
     <string name="nav_precise_toast">Navigasi belokan demi belokan memerlukan lokasi akurat</string>
     <string name="loc_off_title">Lokasi nonaktif</string>
@@ -1261,7 +1261,7 @@
     <string name="settings_project_github_button">Vela di GitHub</string>
     <string name="mapvm_rechecking_connection">Memeriksa koneksi…</string>
     <string name="mapvm_back_online">Kembali online</string>
-    <string name="mapvm_still_offline">Masih offline. Vela akan langsung mendeteksi saat koneksi kembali tersedia.</string>
+    <string name="mapvm_still_offline">Masih offline. Atlas Map akan langsung mendeteksi saat koneksi kembali tersedia.</string>
     <string name="search_offline_recheck">Offline. Ketuk untuk memeriksa lagi</string>
     <string name="settings_turn_declutter">Sederhanakan peta saat berbelok</string>
     <string name="settings_turn_declutter_hint">Saat peta berputar mengikuti belokan, hanya nama jalan yang tetap ditampilkan. Tempat, rambu, dan kamera kembali muncul segera setelah peta berhenti berputar. Menjaga tampilan belokan tetap lancar pada ponsel yang lebih lambat.</string>

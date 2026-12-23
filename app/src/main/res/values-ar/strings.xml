@@ -1078,7 +1078,7 @@
     <string name="settings_voice_volume_louder">أعلى</string>
     <string name="settings_voice_volume_loudest">الأعلى</string>
     <string name="settings_voice_volume_hint">مدى ارتفاع الإرشادات المنطوقة فوق الوسائط التي تشغّلها. المستويات الأعلى تنطبق على صوت Vela؛ أما أصوات النظام فلا يمكن إلا خفضها.</string>
-    <string name="place_avoid_not_honored">قد تستمر هذه المسارات في استخدام طرق ذات رسوم أو طرق سريعة أو عبّارات: تعذّر الوصول إلى Google لتوجيهك بعيداً عنها، والموجّه المفتوح لا يستطيع ذلك. في المنطقة المنزّلة يتجنبها Vela دون اتصال.</string>
+    <string name="place_avoid_not_honored">قد تستمر هذه المسارات في استخدام طرق ذات رسوم أو طرق سريعة أو عبّارات: تعذّر الوصول إلى Google لتوجيهك بعيداً عنها، والموجّه المفتوح لا يستطيع ذلك. في المنطقة المنزّلة يتجنبها Atlas Map دون اتصال.</string>
     <string name="settings_lists_export_hint">انسخ قوائمك احتياطياً إلى ملف، أو استعدها على جهاز آخر. يقبل الاستيراد أيضاً قائمة من مجلد «Saved» في Google Takeout (ملف CSV لكل قائمة)؛ ويُبحث عن كل مكان فيها، لذا يتطلب اتصالاً.</string>
     <string name="settings_lists_imported">تم استيراد %1$d قائمة</string>
     <string name="settings_takeout_list_default">قائمة مستوردة</string>

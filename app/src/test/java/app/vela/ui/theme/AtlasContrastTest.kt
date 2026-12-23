@@ -18,6 +18,7 @@ class AtlasContrastTest {
     @Test fun actionLabels() {
         checkInk(Color.White, AtlasControls.direction)
         checkInk(Color.White, AtlasControls.go)
+        checkInk(Color.White, AtlasControls.end)
         // The brightest possible Street View photo is white, even before the tile loads.
         checkInk(Color.White, AtlasControls.previewScrim.compositeOver(Color.White))
         for (dark in listOf(false, true)) {
@@ -25,6 +26,14 @@ class AtlasContrastTest {
             checkInk(SheetPalette.ink(dark), AtlasControls.field(dark))
             checkInk(SheetPalette.dim(dark), AtlasControls.field(dark))
             checkInk(if (dark) AtlasBlueNight else AtlasBlue, AtlasControls.field(dark))
+        }
+    }
+
+    @Test fun guidancePanelAndSecondaryInstructions() {
+        for (dark in listOf(false, true)) {
+            val panel = AtlasControls.turnPanel(dark)
+            checkInk(Color.White, panel)
+            checkInk(Color.White.copy(alpha = .8f).compositeOver(panel), panel)
         }
     }
 

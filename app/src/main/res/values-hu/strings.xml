@@ -659,7 +659,7 @@
     <string name="settings_voice_volume_louder">Hangosabb</string>
     <string name="settings_voice_volume_loudest">Leghangosabb</string>
     <string name="settings_voice_volume_hint">Milyen hangosan szól a hangos útvonalvezetés a médialejátszás felett. A hangosabb szintek csak a Vela hangra vonatkoznak; a rendszerhangok csak halkíthatók.</string>
-    <string name="place_avoid_not_honored">Ezek az útvonalak továbbra is tartalmazhatnak díjköteles utakat, autópályákat vagy kompokat: a Google nem volt elérhető a kikerülésükhöz, a nyílt útvonaltervező pedig erre nem képes. Letöltött területen a Vela offline is elkerüli őket.</string>
+    <string name="place_avoid_not_honored">Ezek az útvonalak továbbra is tartalmazhatnak díjköteles utakat, autópályákat vagy kompokat: a Google nem volt elérhető a kikerülésükhöz, a nyílt útvonaltervező pedig erre nem képes. Letöltött területen a Atlas Map offline is elkerüli őket.</string>
     <string name="settings_lists_export_hint">Mentsd el a listáidat egy fájlba, vagy állítsd vissza egy másik eszközön.</string>
     <string name="settings_lists_imported">%1$d lista importálva</string>
     <string name="settings_places_imported">%1$d hely importálva</string>
@@ -734,7 +734,7 @@
     <string name="voice_error_recording">A felvétel váratlanul leállt. Próbáld újra.</string>
     <string name="no_browser_installed">Az eszközödön nincs böngésző telepítve</string>
     <string name="nav_precise_title">Pontos helyzet szükséges</string>
-    <string name="nav_precise_body">Az útvonalvezetés GPS-szel követ, amihez pontos helyzet kell. A Vela jelenleg csak a hozzávetőleges körzetedet ismeri.</string>
+    <string name="nav_precise_body">Az útvonalvezetés GPS-szel követ, amihez pontos helyzet kell. A Atlas Map jelenleg csak a hozzávetőleges körzetedet ismeri.</string>
     <string name="nav_precise_allow">Pontos engedélyezése</string>
     <string name="nav_precise_toast">Az útvonalvezetéshez pontos helyzet szükséges</string>
     <string name="loc_off_title">A helyadatok ki vannak kapcsolva</string>
@@ -1278,7 +1278,7 @@
     <string name="settings_project_github_button">Vela a GitHubon</string>
     <string name="mapvm_rechecking_connection">Kapcsolat ellenőrzése…</string>
     <string name="mapvm_back_online">Újra online</string>
-    <string name="mapvm_still_offline">Még mindig offline. A Vela azonnal észreveszi, amint visszatér a kapcsolat.</string>
+    <string name="mapvm_still_offline">Még mindig offline. A Atlas Map azonnal észreveszi, amint visszatér a kapcsolat.</string>
     <string name="search_offline_recheck">Offline. Koppints az újraellenőrzéshez</string>
     <string name="settings_turn_declutter">Térkép egyszerűsítése kanyarokban</string>
     <string name="settings_turn_declutter_hint">Amíg a térkép elfordul egy kanyarban, csak az utcanevek maradnak rajta. A helyek, táblák és kamerák visszatérnek, amint megnyugszik. Lassabb telefonokon is simán tartja a kanyarokat.</string>

@@ -623,7 +623,7 @@
     <string name="map_asr_offer_title">Ricerca vocale</string>
     <string name="map_asr_offer_body">Scarica la voce Vela per dettare le ricerche. Gira interamente sul telefono e non carica nulla.</string>
     <string name="nav_precise_title">Serve la posizione precisa</string>
-    <string name="nav_precise_body">La navigazione ti segue con il GPS, che richiede la posizione precisa. Al momento Vela conosce solo la tua zona approssimativa.</string>
+    <string name="nav_precise_body">La navigazione ti segue con il GPS, che richiede la posizione precisa. Al momento Atlas Map conosce solo la tua zona approssimativa.</string>
     <string name="nav_precise_allow">Consenti precisa</string>
     <string name="nav_precise_toast">La navigazione richiede la posizione precisa</string>
     <string name="loc_off_title">La posizione è disattivata</string>
@@ -966,7 +966,7 @@
     <string name="settings_voice_volume_louder">Più alto</string>
     <string name="settings_voice_volume_loudest">Massimo</string>
     <string name="settings_voice_volume_hint">Quanto forte si sentono le indicazioni vocali sopra la tua musica. I livelli più alti valgono per la voce Vela; le voci di sistema si possono solo abbassare.</string>
-    <string name="place_avoid_not_honored">Questi percorsi potrebbero comunque includere pedaggi, autostrade o traghetti: non è stato possibile raggiungere Google per evitarli, e il router aperto non può farlo. In un\'area scaricata Vela li evita offline.</string>
+    <string name="place_avoid_not_honored">Questi percorsi potrebbero comunque includere pedaggi, autostrade o traghetti: non è stato possibile raggiungere Google per evitarli, e il router aperto non può farlo. In un\'area scaricata Atlas Map li evita offline.</string>
     <string name="settings_asr_engines_title">Motore di riconoscimento sul dispositivo</string>
     <string name="voice_capture_examples_title">Cosa puoi dire</string>
     <string name="voice_capture_example_home">\"Portami a casa\" o \"portami al lavoro\"</string>
@@ -1317,7 +1317,7 @@
     <string name="settings_project_github_button">Vela su GitHub</string>
     <string name="mapvm_rechecking_connection">Controllo della connessione…</string>
     <string name="mapvm_back_online">Di nuovo online</string>
-    <string name="mapvm_still_offline">Ancora offline. Vela se ne accorgerà appena torna la connessione.</string>
+    <string name="mapvm_still_offline">Ancora offline. Atlas Map se ne accorgerà appena torna la connessione.</string>
     <string name="search_offline_recheck">Offline. Tocca per ricontrollare</string>
     <string name="settings_turn_declutter">Semplifica la mappa nelle svolte</string>
     <string name="settings_turn_declutter_hint">Mentre la mappa ruota in una svolta restano visibili solo i nomi delle strade. Luoghi, segnali e telecamere tornano appena si stabilizza. Mantiene fluide le svolte sui telefoni più lenti.</string>

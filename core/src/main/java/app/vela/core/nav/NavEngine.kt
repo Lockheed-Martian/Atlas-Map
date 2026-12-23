@@ -30,6 +30,16 @@ object NavEngine {
     private const val ARRIVE_RADIUS_M = 25.0
     /** The step advances no farther than this from its turn at a crawl or a standstill. */
     private const val ADVANCE_MIN_M = 5.0
+
+    /** Meters out from a turn at which its line at the turn plays: about 2.5 s at [v] m/s. */
+    internal fun turnNowM(v: Double): Double = (v * 2.5).coerceIn(ARRIVE_RADIUS_M, 90.0)
+
+    /** Meters out from a turn at which the step moves on to the next one, at [v] m/s. */
+    internal fun advanceM(v: Double): Double = (v * 2.5).coerceIn(ADVANCE_MIN_M, 90.0)
+
+    /** Meters out from a turn inside which a point at [v] m/s counts as at the turn: its line at
+     *  the turn plays, or the step moves on. Blind travel holds short of it (#745). */
+    fun atTurnM(v: Double): Double = maxOf(turnNowM(v), advanceM(v))
     /** In [NavState.spoken]: the turn-now line of the step has been said (0 and 1 are the bands). */
     const val TURN_NOW_SLOT = 2
     /** In [NavState.spoken]: the step's turn-now WORDS were already said as the "then" of the line
@@ -769,7 +779,7 @@ object NavEngine {
         }
         // The line at the turn, ~2.5 s before it (the fixed 25 m fired ≤1 s before a 75 mph gore
         // point). Needed by the approach prompts too, which must end before it cuts in.
-        val turnNowM = (v * 2.5).coerceIn(ARRIVE_RADIUS_M, 90.0)
+        val turnNowM = turnNowM(v)
 
         // The next stop is said after the last maneuver before it ("Turn left onto Covell
         // Boulevard, then Davis Food Co-op will be on your right"), and "into the parking lot"
@@ -1068,7 +1078,7 @@ object NavEngine {
         // voice says it. Both used to happen 25 m out, so a car waiting at a stop line 20 m short
         // of its left turn was shown the turn after it, 0.9 miles on, and the road name under the
         // car was the next road's (a real drive, 2026-10-07). At speed the two still coincide.
-        val advanceM = (v * 2.5).coerceIn(ADVANCE_MIN_M, 90.0)
+        val advanceM = advanceM(v)
         // Parked just short of the last turn (the lot's entrance, a driveway round the corner):
         // the step stays on that turn until the car is at it, so without this the arrival test
         // below, which runs on the last step, is never reached and the drive never ends.
@@ -2103,7 +2113,7 @@ object NavEngine {
         val far = farBand(speedMps, trackRide)
         val near = nearBand(speedMps, trackRide)
         val pace = speedMps.coerceAtLeast(MIN_PACE_MPS)
-        val turnNowM = (speedMps * 2.5).coerceIn(ARRIVE_RADIUS_M, 90.0)
+        val turnNowM = turnNowM(speedMps)
         val detail = SpokenDetail.mode
         fun bandsOf(k: Int): List<Double> {
             val f = minOf(if (k == fromStep) maxOf(far, heldFarM) else far, exitFarM(ms, k, cornerQuiet, trackRide))
@@ -2140,7 +2150,7 @@ object NavEngine {
             val entries = when {
                 i != fromStep -> {
                     val v = if (turnLeftOf(ms[prev].type) != null) minOf(pace, TURN_PACE_MPS) else pace
-                    val adv = (v * 2.5).coerceIn(ADVANCE_MIN_M, 90.0)
+                    val adv = advanceM(v)
                     // Past a quiet corner the first line waits until the car is clear of it.
                     if (cornerQuiet && !trackRide && driveQuiet(ms, prev)) listOf(legM - CORNER_CLEAR_M, legM - CORNER_CLEAR_M - v)
                     else listOf(legM + adv - v, legM + adv - 2 * v)
@@ -2616,6 +2626,58 @@ object NavEngine {
      *  ([stopMarks]); off, the nearest pass of the whole line. */
     fun stopMarksByLeg(): Boolean = app.vela.core.config.CalibrationStore.latest.tune("stopMarksByLeg", 1.0) >= 0.5
 
+    /**
+     * [marks] ([stopMarks]) with a place on [route] for each stop that has no mark, for the drive
+     * bar's figures only ([NavSession.nextStop]); the cues and the counting of stops keep [marks].
+     * A pin farther than [STOP_ON_ROUTE_M] from the line (the middle of a mall or a park) gets no
+     * mark, though the router was asked through it and its line goes there. With one leg per stop
+     * the place is the end of the stop's leg, where the router's line arrives at it: the line cut
+     * at the stops ([Route.legs], `StopLegs`), else the router's leg lengths ([Route.legTimes])
+     * stretched onto the line, as [legEndingAt] reads them. Without, it is the point of the line
+     * nearest the pin past the mark before, when that is within `RouteGeometry.STOP_ON_LINE_M`
+     * (250 m), the distance at which a router's line counts as passing a stop
+     * (`RouteGeometry.stopsOnLine`). Farther, the route may not go to the stop at all (a reroute
+     * that could not fit the stops) and it stays without a place. Each place lies between the
+     * marks either side of it.
+     */
+    fun stopFigureMarks(route: Route, stops: List<LatLng>, marks: List<Double?>): List<Double?> {
+        if (marks.size != stops.size || marks.none { it == null } || route.polyline.size < 2) return marks
+        figureCache?.let { if (it.route === route && it.marks === marks && it.stops == stops) return it.out }
+        val cum = geomFor(route).cum
+        val total = cum.last()
+        val n = stops.size
+        val lengths = route.legs.takeIf { it.size == n + 1 }?.map { it.distanceMeters }?.takeIf { it.sum() > 0.0 }
+            ?: route.legTimes.takeIf { it.size == n + 1 }?.map { it.distanceMeters }?.takeIf { it.sum() > 0.0 }
+        val ends = lengths?.let { ls ->
+            val k = total / ls.sum()
+            var at = 0.0
+            DoubleArray(n) { i -> at += ls[i] * k; at }
+        }
+        val out = marks.toMutableList()
+        var before = 0.0
+        for (i in 0 until n) {
+            val m = marks[i]
+            if (m != null) { before = maxOf(before, m); continue }
+            val after = maxOf(before, (i + 1 until n).firstNotNullOfOrNull { marks[it] } ?: total)
+            val place = if (ends != null) ends[i] else {
+                val (along, off) = projectAlong(route.polyline, cum, stops[i], before + 0.5, after)
+                along.takeIf { off <= app.vela.core.data.RouteGeometry.STOP_ON_LINE_M }
+            }
+            if (place != null) {
+                out[i] = place.coerceIn(before, after)
+                before = out[i]!!
+            }
+        }
+        return out.also { figureCache = FigureMarks(route, marks, stops, it) }
+    }
+
+    private class FigureMarks(val route: Route, val marks: List<Double?>, val stops: List<LatLng>, val out: List<Double?>)
+    @Volatile private var figureCache: FigureMarks? = null
+
+    /** Switch `stopBarUnmarked`, on: the drive bar gives a stop with no mark its figures from
+     *  [stopFigureMarks]; off, such a stop leaves the bar on the whole trip. */
+    fun stopBarUnmarked(): Boolean = app.vela.core.config.CalibrationStore.latest.tune("stopBarUnmarked", 1.0) >= 0.5
+
     /** How many of the stops the drive has passed at [traveledM], counting on from [from] ([marks]
      *  from [stopMarks], [tolM] the arrival tolerance). A stop with no mark is not on this route: it
      *  counts as passed only once a LATER stop with a mark is passed, so it never blocks the cues
@@ -2659,7 +2721,7 @@ object NavEngine {
      *  One slot keyed by route identity: nav follows a single route and a reroute is a new object. */
     private class RouteGeom(
         val route: Route, val cum: DoubleArray, val manAlong: DoubleArray,
-        /** [Route.diverges] on the line: meters along it and side, in order. */
+        /** The freeway ones of [Route.diverges] on the line: meters along it and side, in order. */
         val divergeAlong: DoubleArray = DoubleArray(0), val divergeLeft: BooleanArray = BooleanArray(0),
     )
     @Volatile private var geomCache: RouteGeom? = null
@@ -2668,9 +2730,11 @@ object NavEngine {
         geomCache?.let { if (it.route === route) return it }
         val cum = cumulative(route.polyline)
         // A diverge more than DIVERGE_ON_LINE_M from the line is on a road the route is not on (a
-        // hybrid's open route where Google's line goes another way).
-        val grid = if (route.diverges.isEmpty() || route.polyline.size < 2) null else app.vela.core.data.RouteGeometry.SegmentGrid(route.polyline, cum)
-        val on = route.diverges.mapNotNull { d -> grid?.along(d.at, DIVERGE_ON_LINE_M)?.let { it to d.left } }.sortedBy { it.first }
+        // hybrid's open route where Google's line goes another way). Only freeway ones count: a
+        // town street's side roads are not ramps.
+        val freeway = route.diverges.filter { it.freeway }
+        val grid = if (freeway.isEmpty() || route.polyline.size < 2) null else app.vela.core.data.RouteGeometry.SegmentGrid(route.polyline, cum)
+        val on = freeway.mapNotNull { d -> grid?.along(d.at, DIVERGE_ON_LINE_M)?.let { it to d.left } }.sortedBy { it.first }
         return RouteGeom(route, cum, placeSteps(route, cum), DoubleArray(on.size) { on[it].first }, BooleanArray(on.size) { on[it].second }).also { geomCache = it }
     }
 

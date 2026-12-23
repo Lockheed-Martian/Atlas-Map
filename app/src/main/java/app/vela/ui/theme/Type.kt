@@ -10,7 +10,8 @@ import androidx.compose.ui.unit.sp
 import app.vela.R
 
 // One bundled variable font. Pin the real weight of each face to avoid synthetic bold.
-// Keep Open Sans at full width for small text and slightly narrow larger headings.
+// Compact captions keep their full counters. Use progressively closer fitting faces
+// for the search field, route totals and place names, without scaling a rendered glyph.
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 private fun openSans(width: Float) = FontFamily(
     listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold).map { weight ->
@@ -25,16 +26,21 @@ private fun openSans(width: Float) = FontFamily(
     },
 )
 
-private val openSansText = openSans(100f)
-private val openSansDisplay = openSans(97.5f)
+private val openSansCaption = openSans(100f)
+private val openSansText = openSans(98f)
+private val openSansDisplay = openSans(96f)
 
 /**
- * An explicit [app.vela.ui.AppFont] choice replaces both widths and keeps its own spacing.
+ * An explicit [app.vela.ui.AppFont] choice replaces all widths and keeps its own spacing.
  * Android supplies missing glyphs from the system fallback chain. All metrics scale with text size.
  */
 fun velaTypography(family: FontFamily? = null): Typography = Typography().run {
     fun TextStyle.sized(size: Int, leading: Int, weight: FontWeight, tracking: Float = 0f) = copy(
-        fontFamily = family ?: if (size >= 22) openSansDisplay else openSansText,
+        fontFamily = family ?: when {
+            size >= 22 -> openSansDisplay
+            size >= 15 -> openSansText
+            else -> openSansCaption
+        },
         fontSize = size.sp,
         lineHeight = leading.sp,
         fontWeight = weight,
@@ -49,9 +55,9 @@ fun velaTypography(family: FontFamily? = null): Typography = Typography().run {
         headlineMedium = headlineMedium.sized(28, 34, FontWeight.Bold, -0.5f),
         headlineSmall = headlineSmall.sized(22, 28, FontWeight.Bold, -0.35f),
         titleLarge = titleLarge.sized(22, 28, FontWeight.Bold, -0.35f),
-        titleMedium = titleMedium.sized(17, 22, FontWeight.SemiBold, -0.25f),
+        titleMedium = titleMedium.sized(17, 22, FontWeight.SemiBold, -0.32f),
         titleSmall = titleSmall.sized(15, 20, FontWeight.SemiBold, -0.15f),
-        bodyLarge = bodyLarge.sized(17, 22, FontWeight.Normal, -0.25f),
+        bodyLarge = bodyLarge.sized(17, 22, FontWeight.Normal, -0.3f),
         bodyMedium = bodyMedium.sized(15, 20, FontWeight.Normal, -0.15f),
         bodySmall = bodySmall.sized(13, 18, FontWeight.Normal),
         labelLarge = labelLarge.sized(16, 21, FontWeight.SemiBold, -0.2f),

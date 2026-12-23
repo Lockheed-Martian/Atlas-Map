@@ -50,6 +50,16 @@ internal fun atlasSymbol(name: String, autoMirror: Boolean, outlined: Boolean): 
                     line(arrow, 1.3f)
                 }
             }
+            // Compass-relative directions never mirror with the language of the UI.
+            "TurnRight" -> line("M5 20V12Q5 8 9 8H20 M15.4 3.4L20 8L15.4 12.6", 3.05f)
+            "TurnLeft" -> line("M19 20V12Q19 8 15 8H4 M8.6 3.4L4 8L8.6 12.6", 3.05f)
+            "Straight" -> line("M12 20V4 M6 10L12 4L18 10", 3.05f)
+            "TurnSlightRight" -> line("M6 20V15Q6 13.5 7.3 12.2L16 3.5 M8.8 3.5H16V10.7", 2.85f)
+            "TurnSlightLeft" -> line("M18 20V15Q18 13.5 16.7 12.2L8 3.5 M15.2 3.5H8V10.7", 2.85f)
+            "TurnSharpRight" -> line("M5 20V6Q5 2 8 5L19.5 16.5 M19.5 9.5V16.5H12.5", 2.8f)
+            "TurnSharpLeft" -> line("M19 20V6Q19 2 16 5L4.5 16.5 M4.5 9.5V16.5H11.5", 2.8f)
+            "UTurnLeft" -> line("M18.5 21V9.5C18.5 1.5 6 1.5 6 9.5V16 M2.4 12.4L6 16L9.6 12.4", 2.8f)
+            "ZoomOutMap" -> line("M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14", 2.45f)
             "Search" -> {
                 line(circle(10f, 10f, 7.15f), 2.45f)
                 line("M15.3 15.3L21.1 21.1", 2.85f)
